@@ -3,16 +3,16 @@
   "label": "애드블스 허브",
   "domain": "adbles.com",
   "repo": "psaksg-debug/teogisa",
-  "scannedAt": "2026-12-12T14:33:41.466Z",
+  "scannedAt": "2026-12-13T12:58:48.504Z",
   "pagesCrawled": 98,
   "sitemapUrls": 72,
   "externalChecked": 130,
   "summary": {
     "high": 1,
     "medium": 17,
-    "low": 4
+    "low": 3
   },
-  "occurrences": 47,
+  "occurrences": 46,
   "findings": [
     {
       "severity": "high",
@@ -213,15 +213,6 @@
       "refs": 2,
       "text": "국세청 3.3% 원천징수 안내",
       "note": "외부 링크가 죽었다. 대체 출처를 찾거나 링크를 걷어낸다"
-    },
-    {
-      "severity": "low",
-      "kind": "external-unreachable",
-      "page": "https://adbles.com/official-info",
-      "href": "https://www.work24.go.kr",
-      "status": 0,
-      "error": "fetch failed",
-      "note": "응답없음 — 일시적일 수 있어 다음 회차에 다시 본다"
     },
     {
       "severity": "low",

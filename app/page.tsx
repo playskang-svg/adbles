@@ -82,7 +82,7 @@ export default async function Home() {
           
           {/* Hero Section */}
           <section className="newsroom-hero" aria-labelledby="hero-title">
-            <h2 id="hero-title" className="sr-only" style={{display: 'none'}}>최신 주요 기사</h2>
+            <h1 id="hero-title" className="sr-only">퇴직 후 생활비·지원제도·새 수입 가이드</h1>
             
             <div className="newsroom-hero-main">
               {heroPost && (
@@ -110,7 +110,7 @@ export default async function Home() {
 
           {/* Categories Grid */}
           <section aria-labelledby="category-browse-title">
-            <h2 id="category-browse-title" className="sr-only" style={{display: 'none'}}>주제별로 모아보기</h2>
+            <h2 id="category-browse-title" className="sr-only">주제별로 모아보기</h2>
             
             {grouped.map(([category, items]) => {
               if (items.length === 0) return null;

@@ -1203,3 +1203,14 @@ html, body {
     padding: 20px 16px;
   }
 }
+
+/* 1차 수익화 CTA: 창업·부업 글 하단 및 계산기 결과 화면 (m.bizhelp.kr) */
+.startup-cta-box{margin:34px 0 0;padding:24px 26px;background:var(--mint);border:1px solid var(--line);border-left:4px solid var(--orange)}
+.startup-cta-kicker{margin:0 0 6px;color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.02em}
+.startup-cta-box h2{margin:0 0 8px;color:var(--navy);font:700 20px/1.35 "Noto Serif KR",serif}
+.startup-cta-box p{margin:0 0 16px;color:#4a6169;font-size:14px;line-height:1.7}
+.startup-cta-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;color:#fff;background:var(--navy);font-size:13.5px;font-weight:800;text-decoration:none}
+.startup-cta-btn:hover,.startup-cta-btn:focus-visible{background:var(--orange)}
+.calc-consult-wrap{margin-top:24px}
+.calc-consult-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:10px 18px;color:#fff;background:var(--orange);font-size:13.5px;font-weight:800;text-decoration:none;text-align:center}
+.calc-consult-btn:hover,.calc-consult-btn:focus-visible{background:#d94c1a}

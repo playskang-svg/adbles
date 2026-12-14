@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { CalculatorConsultButton } from "../../components/StartupBizhelpCta";
 
 function won(value:number){return new Intl.NumberFormat("ko-KR").format(value)+"원"}
 export default function RunwayCalculator(){
@@ -12,6 +13,6 @@ export default function RunwayCalculator(){
       <label>월 고정 수입 <span>{won(income)}</span><input aria-label="월 고정 수입" type="range" min="0" max="10000000" step="100000" value={income} onChange={e=>setIncome(Number(e.target.value))}/></label>
       <p className="calculator-privacy">입력값은 브라우저에서만 계산하며 저장하거나 전송하지 않습니다.</p>
     </div>
-    <div className="calculator-output" aria-live="polite"><span>예상 준비 기간</span>{result.months===Infinity?<><strong>계속 유지</strong><p>고정 수입이 필수생활비 이상입니다.</p></>:<><strong>{result.months}개월</strong><p>{result.years}년 {result.rest}개월 동안 월 부족액 {won(result.gap)}을 보완할 수 있습니다.</p></>}<div className="result-note"><b>다음 행동</b><p>{result.months<12?"1년 이내 현금흐름 확보가 우선입니다. 지출을 다시 나누고 받을 수 있는 지원부터 확인하세요.":result.months<36?"준비 기간을 월 단위로 배분하세요. 빠른 일 소득과 축적형 수입을 함께 시험할 수 있습니다.":"시간 여유가 있어도 생활비 계좌와 장기 자산을 분리하고 작은 수입 실험부터 검증하세요."}</p></div></div>
+    <div className="calculator-output" aria-live="polite"><span>예상 준비 기간</span>{result.months===Infinity?<><strong>계속 유지</strong><p>고정 수입이 필수생활비 이상입니다.</p></>:<><strong>{result.months}개월</strong><p>{result.years}년 {result.rest}개월 동안 월 부족액 {won(result.gap)}을 보완할 수 있습니다.</p></>}<div className="result-note"><b>다음 행동</b><p>{result.months<12?"1년 이내 현금흐름 확보가 우선입니다. 지출을 다시 나누고 받을 수 있는 지원부터 확인하세요.":result.months<36?"준비 기간을 월 단위로 배분하세요. 빠른 일 소득과 축적형 수입을 함께 시험할 수 있습니다.":"시간 여유가 있어도 생활비 계좌와 장기 자산을 분리하고 작은 수입 실험부터 검증하세요."}</p></div><CalculatorConsultButton tool="calculator_retirement_runway"/></div>
   </section>
 }

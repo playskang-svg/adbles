@@ -69,7 +69,7 @@ export default async function Health() {
                     marginBottom: "6px",
                   }}
                 >
-                  퇴직생활연구소 건강 가이드
+                  애드블스 블로그 건강 가이드
                 </p>
                 <h2
                   id="health-articles-title"

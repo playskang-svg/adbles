@@ -105,5 +105,5 @@ export const mainMenu = [
   { href: "/solutions/ads", label: "온라인광고대행" },
   { href: "/solutions/homepage", label: "검색형 홈페이지" },
   { href: "/solutions/automation", label: "자동화 컨설팅" },
-  { href: "/#magazine", label: "생활정보 매거진" },
+  { href: "/blog", label: "블로그" },
 ] as const;

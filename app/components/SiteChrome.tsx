@@ -22,7 +22,7 @@ export function SiteFooter() {
       <section className="footer-intro" aria-labelledby="footer-site-name">
         <Brand/>
         <h2 id="footer-site-name">검색에 걸리는 홈페이지,<br/>성과가 보이는 광고, 일이 줄어드는 자동화</h2>
-        <p>애드블스는 온라인광고대행, 검색형 홈페이지·맞춤형 그룹웨어, 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 생활정보 매거진 ‘퇴직생활연구소’에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
+        <p>애드블스는 온라인광고대행, 검색형 홈페이지·맞춤형 그룹웨어, 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 블로그에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
         <div className="footer-contact" aria-label="사이트 운영 및 문의 정보">
           <p><span>관리자</span><strong>어썸라이프</strong></p>
           <p><span>이메일 문의</span><a href="mailto:master@adbles.com">master@adbles.com</a></p>
@@ -39,8 +39,9 @@ export function SiteFooter() {
           <a href="https://web.adbles.com/" target="_blank" rel="noopener">홈페이지 제작 신청 ↗</a>
           <a href="https://auto.adbles.com/" target="_blank" rel="noopener">자동화·AI 챗봇 상담 ↗</a>
         </nav>
-        <nav aria-label="생활정보 매거진">
-          <strong>퇴직생활연구소</strong>
+        <nav aria-label="블로그">
+          <strong>블로그</strong>
+          <a href="/blog">블로그 전체</a>
           <a href="/tools">퇴직금 계산기</a>
           <a href="/official-info">실업급여·국민연금</a>
           <a href="/challenge">퇴직 후 부업</a>
@@ -59,7 +60,7 @@ export function SiteFooter() {
       </div>
     </div>
     <div className="footer-bottom">
-      <small>© 2026 {COMPANY_NAME}. All rights reserved. 생활정보 매거진 ‘퇴직생활연구소’는 애드블스가 운영합니다.</small>
+      <small>© 2026 {COMPANY_NAME}. All rights reserved. 애드블스 블로그의 정보성 글은 공식 자료를 기준으로 작성합니다.</small>
       <p>콘텐츠는 일반적인 정보 제공을 목적으로 하며 개인별 투자·세무·노무·법률·의료 자문을 대신하지 않습니다. 중요한 결정 전에는 글의 기준일과 공식 기관의 최신 원문을 확인하세요.</p>
     </div>
   </footer>;

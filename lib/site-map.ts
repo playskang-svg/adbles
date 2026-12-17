@@ -27,7 +27,7 @@ export const siteGroups = {
 } as const;
 
 export const siteRoot = {
-  name: "퇴직생활연구소",
+  name: "애드블스 블로그",
   domain: "adbles.com",
   href: "/",
   summary: "퇴직 이후의 생활비, 지원제도, 새 일과 건강을 다루는 본 사이트입니다.",

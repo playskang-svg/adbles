@@ -4,6 +4,8 @@
 // ORIGIN_HOST: 이 워커가 대신 받아 줄 원본 호스트. HOST_MAP: 응답 안에서 바꿔 쓸 주소 목록.
 // TEXT_MAP: HTML 화면에서만 바꿔 쓸 글자(사이트 이름 등). INJECT_CSS: HTML </head> 앞에 넣을 스타일.
 
+import { handlePrint, isPrintPath, printNav } from './print/server.js';
+
 const TEXT_TYPES = /^(text\/|application\/(javascript|json|xml|rss\+xml|atom\+xml|manifest\+json|ld\+json)|image\/svg\+xml)/i;
 
 function parseMap(env) {
@@ -63,6 +65,14 @@ export default {
     const url = new URL(request.url);
     const refFromUrl = (url.searchParams.get('ref') || '').toLowerCase();
     const refCode = REF_RE.test(refFromUrl) ? refFromUrl : cookieOf(request, 'adb_ref').toLowerCase();
+    // 명함·인쇄 주문(/print, /api/print/*, /admin/print)은 이 워커가 직접 처리한다(원본 m.bizhelp.kr 과 무관).
+    if (isPrintPath(url.pathname)) {
+      const pr = await handlePrint(request, env, ctx, REF_RE.test(refCode) ? refCode : '');
+      if (pr) {
+        if (request.method === 'GET' && REF_RE.test(refFromUrl)) pr.headers.append('set-cookie', refCookie(refFromUrl));
+        return pr;
+      }
+    }
     const isOrder = request.method === 'POST' && url.pathname === '/api/order' && REF_RE.test(refCode);
     const isLead = request.method === 'POST' && url.pathname === '/api/lead' && REF_RE.test(refCode);
     let orderBody = null;
@@ -109,7 +119,7 @@ export default {
       return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
     }
     let body = rewriteText(await res.text(), map);
-    if (/text\/html/i.test(type)) body = injectHtml(body, env);
+    if (/text\/html/i.test(type)) body = await printNav(injectHtml(body, env), env);
     if (isOrder && res.ok && orderBody) {
       let token = '';
       try { token = String(JSON.parse(body).token || ''); } catch { token = ''; }

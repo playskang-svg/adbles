@@ -1,5 +1,5 @@
 // 명함 주문 화면 HTML (서버에서 설정 JSON 을 심어서 내려준다). 동작은 /print/_a/app.js, 관리자는 /print/_a/admin.js
-const V = '20261217c';
+const V = '20261218a';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonTag = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 

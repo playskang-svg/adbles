@@ -159,7 +159,7 @@
       var s = r[0].settings, m = r[1];
       var f = function (k, label, hint) { return '<label>' + label + '<input id="s_' + k + '" value="' + e(s[k] || '') + '">' + (hint ? '<small>' + hint + '</small>' : '') + '</label>'; };
       view().innerHTML = '<div class="grid2"><div class="panel"><h3>금액</h3>' +
-        f('margin_rate', '기본 마진율', '0.2 = 20%') + f('ship_fee', '고객 배송비(원)') + f('ship_free_over', '고객 무료배송 기준(상품 금액, 원)') +
+        f('margin_rate', '기본 마진율', '0.2 = 20%') + f('ship_fee', '고객 배송비(원)') + f('ship_free_over', '고객 무료배송 기준(상품 금액, 원)', '0이면 무료배송 없이 항상 택배비를 받아요') +
         f('wow_ship_cost', '와우 택배비(원)') + f('wow_ship_free_over', '와우 무료배송 기준(원가, 원)') + '</div>' +
         '<div class="panel"><h3>노출</h3>' +
         '<label class="check"><input type="checkbox" id="s_nav_on"' + (s.nav_on === '1' ? ' checked' : '') + '> web.adbles.com 메뉴에 "명함 주문" 링크 보이기</label>' +

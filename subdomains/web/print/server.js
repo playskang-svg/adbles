@@ -74,7 +74,9 @@ async function rules(env) {
 function priceOf(rule, s) {
   const m = rule.margin_rate !== null && rule.margin_rate !== undefined ? Number(rule.margin_rate) : Number(s.margin_rate || 0.2);
   const sale = Math.ceil((rule.cost_price * (1 + m)) / 100) * 100;
-  const shipFee = sale >= Number(s.ship_free_over || 20000) ? 0 : Number(s.ship_fee || 3000);
+  // 고객 택배비는 항상 받는다. ship_free_over 를 0보다 크게 넣었을 때만 그 금액 이상 무료(2026-12-18 사용자 지시: 택배비는 받는다).
+  const freeOver = Number(s.ship_free_over || 0);
+  const shipFee = freeOver > 0 && sale >= freeOver ? 0 : Number(s.ship_fee || 3000);
   const shipCost = rule.cost_price >= Number(s.wow_ship_free_over || 20000) ? 0 : Number(s.wow_ship_cost || 2970);
   return { cost: rule.cost_price, margin: m, sale, shipFee, shipCost, total: sale + shipFee };
 }
@@ -83,7 +85,7 @@ async function publicConfig(env, admin) {
   return {
     open: isOpen(env), admin: !!admin,
     lead_days: s.lead_days || '', biz_info: s.biz_info || '', banner_text: s.banner_text || '',
-    ship_fee: Number(s.ship_fee || 3000), ship_free_over: Number(s.ship_free_over || 20000),
+    ship_fee: Number(s.ship_fee || 3000), ship_free_over: Number(s.ship_free_over || 0),
     rules: rs.filter((r) => r.active).map((r) => { const p = priceOf(r, s); return { product: r.product_code, key: r.option_key, label: r.label, sale: p.sale, ship: p.shipFee, total: p.total }; }),
   };
 }

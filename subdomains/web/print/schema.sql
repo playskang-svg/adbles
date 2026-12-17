@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS print_settings (
 INSERT OR IGNORE INTO print_settings (k, v) VALUES
   ('margin_rate', '0.2'),
   ('ship_fee', '3000'),
-  ('ship_free_over', '20000'),
+  ('ship_free_over', '0'),
   ('wow_ship_cost', '2970'),
   ('wow_ship_free_over', '20000'),
   ('nav_on', '0'),

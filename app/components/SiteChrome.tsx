@@ -1,5 +1,5 @@
 import { COMPANY_NAME, COMPANY_URL, SITE_NAME, SITE_TAGLINE, SITE_URL } from "../../lib/site";
-import { portalMenu } from "../../lib/portal";
+import { mainMenu } from "../../lib/solutions";
 import { MobileMenu } from "./MobileMenu";
 
 export function Brand() {
@@ -7,7 +7,7 @@ export function Brand() {
 }
 
 export function PortalNav({ className="portal-nav" }:{className?:string}){
-  return <nav className={className} aria-label="주요 서비스">{portalMenu.map(item=><a href={item.href} key={item.href}>{item.label}</a>)}</nav>;
+  return <nav className={className} aria-label="주요 서비스">{mainMenu.map(item=><a href={item.href} key={item.href}>{item.label}</a>)}</nav>;
 }
 
 export function InnerHeader({ eyebrow, title, description, path }:{ eyebrow:string; title:string; description?:string; path?:string }) {
@@ -21,8 +21,8 @@ export function SiteFooter() {
     <div className="footer-grid">
       <section className="footer-intro" aria-labelledby="footer-site-name">
         <Brand/>
-        <h2 id="footer-site-name">퇴직 이후의 생활을<br/>공식 자료로 확인합니다</h2>
-        <p>생활비와 제도를 점검하고, 내가 가진 경험으로 새로운 일을 시작할 수 있도록 검증 가능한 정보와 실행 도구를 제공합니다.</p>
+        <h2 id="footer-site-name">검색에 걸리는 홈페이지,<br/>성과가 보이는 광고, 일이 줄어드는 자동화</h2>
+        <p>애드블스는 온라인광고대행, 검색형 홈페이지·맞춤형 그룹웨어, 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 생활정보 매거진 ‘퇴직생활연구소’에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
         <div className="footer-contact" aria-label="사이트 운영 및 문의 정보">
           <p><span>관리자</span><strong>어썸라이프</strong></p>
           <p><span>이메일 문의</span><a href="mailto:master@adbles.com">master@adbles.com</a></p>
@@ -30,8 +30,17 @@ export function SiteFooter() {
         </div>
       </section>
       <div className="footer-links">
-        <nav aria-label="주요 콘텐츠">
-          <strong>살펴보기</strong>
+        <nav aria-label="웹솔루션">
+          <strong>웹솔루션</strong>
+          <a href="/solutions">솔루션 전체 보기</a>
+          <a href="/solutions/ads">온라인광고대행</a>
+          <a href="/solutions/homepage">검색형 홈페이지·그룹웨어</a>
+          <a href="/solutions/automation">업무 자동화 컨설팅</a>
+          <a href="https://web.adbles.com/" target="_blank" rel="noopener">홈페이지 제작 신청 ↗</a>
+          <a href="https://auto.adbles.com/" target="_blank" rel="noopener">자동화·AI 챗봇 상담 ↗</a>
+        </nav>
+        <nav aria-label="생활정보 매거진">
+          <strong>퇴직생활연구소</strong>
           <a href="/tools">퇴직금 계산기</a>
           <a href="/official-info">실업급여·국민연금</a>
           <a href="/challenge">퇴직 후 부업</a>
@@ -50,7 +59,7 @@ export function SiteFooter() {
       </div>
     </div>
     <div className="footer-bottom">
-      <small>© 2026 {COMPANY_NAME}. All rights reserved. ‘{SITE_NAME}’는 애드블스가 운영합니다.</small>
+      <small>© 2026 {COMPANY_NAME}. All rights reserved. 생활정보 매거진 ‘퇴직생활연구소’는 애드블스가 운영합니다.</small>
       <p>콘텐츠는 일반적인 정보 제공을 목적으로 하며 개인별 투자·세무·노무·법률·의료 자문을 대신하지 않습니다. 중요한 결정 전에는 글의 기준일과 공식 기관의 최신 원문을 확인하세요.</p>
     </div>
   </footer>;

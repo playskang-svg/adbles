@@ -1,3 +1,4 @@
+import { solutionPosts } from "./solution-posts";
 export type PostStatus = "draft" | "scheduled" | "published";
 export type Post = { id:number; title:string; slug:string; excerpt:string; body:string; category:string; tags:string[]; status:PostStatus; publishedAt:string; scheduledAt:string | null; readingMinutes:number; visual:string; authorName?:string; };
 
@@ -181,7 +182,7 @@ export const seedPosts: Post[] = [
 <p>이 글의 기준일은 2026년 8월 14일입니다. 개인별 자격과 금액은 자료 반영 시점에 따라 달라질 수 있으므로 국민건강보험공단에서 최종 확인해야 합니다.</p>
 <h2>퇴직하면 선택지가 세 갈래로 나뉩니다</h2>
 <table><thead><tr><th>경로</th><th>먼저 확인할 것</th><th>주의점</th></tr></thead><tbody><tr><td>가족의 직장보험 피부양자</td><td>가족관계·부양·소득·재산 요건</td><td>가족이라고 자동 등록되지 않음</td></tr><tr><td>지역가입자</td><td>세대 소득과 재산을 반영한 예상 보험료</td><td>퇴직 전 본인부담액과 산식이 다름</td></tr><tr><td>임의계속가입자</td><td>직장가입 기간과 신청기한</td><td>지역보험료보다 반드시 싼 것은 아님</td></tr></tbody></table>
-<figure class="article-image"><img src="/article-thumbnails/retirement-pension-life.webp" alt="퇴직 후 건강보험 가입 유형을 확인하는 중장년 부부 일러스트"><figcaption>퇴직 후에는 피부양자·지역가입자·임의계속가입 가운데 가능한 경로와 예상 보험료를 함께 확인해야 합니다. · 퇴직생활연구소 제작 일러스트</figcaption></figure>
+<figure class="article-image"><img src="/article-thumbnails/retirement-pension-life.webp" alt="퇴직 후 건강보험 가입 유형을 확인하는 중장년 부부 사진"><figcaption>퇴직 후에는 피부양자·지역가입자·임의계속가입 가운데 가능한 경로와 예상 보험료를 함께 확인해야 합니다. · AI 생성 이미지</figcaption></figure>
 <p>피부양자 요건을 충족하지 못하면 일반적으로 지역가입자로 보험료를 내게 됩니다. 임의계속가입은 신청 자격이 있는 퇴직자가 지역보험료와 비교해 선택할 수 있는 특례입니다. 세 경로를 동시에 적용받는 것이 아니라 내 자격에 맞는 경로를 확인하는 과정입니다.</p>
 <h2>1. 피부양자는 가족관계만으로 결정되지 않습니다</h2>
 <p>배우자나 자녀가 직장가입자라고 해서 곧바로 피부양자가 되는 것은 아닙니다. 국민건강보험공단은 가족관계와 부양요건뿐 아니라 소득과 재산요건을 함께 확인합니다. 연금·금융·임대·사업소득 등 소득의 종류와 반영 시점에 따라 판단이 달라질 수 있으므로 인터넷의 단순 기준표만 보고 확정하면 안 됩니다.</p>
@@ -205,7 +206,7 @@ export const seedPosts: Post[] = [
 <p>공식 확인: <a href="https://www.nhis.or.kr/static/alim/paper/oldpaper/202212/sub/18.html" target="_blank" rel="noreferrer">국민건강보험공단 임의계속가입 안내</a> · <a href="https://edi.nhis.or.kr/portal/images/popup/20251204_pop01longdesc.html" target="_blank" rel="noreferrer">2026년도 보험료율 안내</a> · <a href="https://www.nhis.or.kr/" target="_blank" rel="noreferrer">국민건강보험공단</a></p>
 <p><strong>노후 · 연금·보험 편집자</strong></p>`, category:"건강보험료·건강검진", tags:["퇴직 건강보험료","지역가입자","피부양자","임의계속가입","2026 건강보험"], status:"published", publishedAt:"2026-08-14", scheduledAt:null, readingMinutes:11, visual:"건보", authorName:"노후" },
   { id:1001, title:"예금자보호 1억이면 안심일까? 퇴직금 나누기 전 확인할 5가지", slug:"deposit-protection-100-million-retirement-money-checks", excerpt:"원금과 이자를 합쳐 금융회사별 1억원까지 보호되는 기준, 보호되지 않는 상품, 퇴직연금 별도 한도와 분산 예치표를 정리했습니다.", body:`<p><strong>2025년 9월 1일부터 예금보호한도는 금융회사별로 원금과 소정의 이자를 합해 1인당 1억원입니다.</strong> 계좌마다 1억원이 아니며, 같은 금융회사에 여러 예금이 있으면 합산해 계산합니다. 퇴직금을 옮기기 전에는 금리순으로 통장을 만들지 말고 <strong>보호 대상 여부 → 금융회사별 합계 → 만기와 중도해지 조건</strong> 순서로 확인하세요.</p>
-<figure class="article-image"><img src="/article-thumbnails/income-tax-calculation.webp" alt="예금보호한도와 퇴직금 분산 예치를 계산하는 표·계산기 일러스트" width="355" height="444" loading="lazy" decoding="async"><figcaption>보호한도만 보지 말고 금융회사별 원금·예상 이자 합계와 만기일을 함께 적어야 합니다. · 퇴직생활연구소 제작 일러스트</figcaption></figure>
+<figure class="article-image"><img src="/article-thumbnails/income-tax-calculation.webp" alt="예금보호한도와 퇴직금 분산 예치를 계산하는 표·계산기 사진" width="355" height="444" loading="lazy" decoding="async"><figcaption>보호한도만 보지 말고 금융회사별 원금·예상 이자 합계와 만기일을 함께 적어야 합니다. · AI 생성 이미지</figcaption></figure>
 <h2>1. 가입 화면에서 예금자보호 표시부터 확인합니다</h2>
 <p>금융위원회는 은행·저축은행의 예금뿐 아니라 보험회사의 일부 보험계약, 금융투자회사의 예탁금 등 보호 대상 금융상품에 한도가 적용된다고 안내합니다. 반면 펀드처럼 운용 실적에 따라 손익이 달라지는 상품은 보호 대상이 아닙니다. 상품 이름에 ‘저축’이나 ‘연금’이 들어가도 자동으로 보호된다고 생각하지 말고, 가입 화면과 상품설명서의 예금자보호 여부를 확인하세요.</p>
 <h2>2. 원금만 1억원을 채우지 않습니다</h2>
@@ -245,7 +246,7 @@ export const seedPosts: Post[] = [
 <p>기준일: 2026년 8월 14일. 무료 이용 여부와 기능 확인: <a href="https://proshot.adbles.com/" target="_blank" rel="noreferrer">ProShot 공식 화면</a></p>
 <p><strong>픽 · 유용한 도구 편집자</strong></p>`, category:"무료 도구 활용법", tags:["ProShot","AI 증명사진","프로필 사진","비즈니스 헤드샷","휴대폰 사진"], status:"published", publishedAt:"2026-08-15", scheduledAt:null, readingMinutes:8, visual:"PHOTO", authorName:"픽" },
   { id:1003, title:"IRP에 들어온 퇴직금, 해지 버튼을 누르기 전에 볼 5가지", slug:"retirement-pay-irp-five-checks-before-withdrawal", excerpt:"퇴직금이 IRP로 들어온 뒤 일시금과 연금 중 무엇을 선택할지, 과세이연·세율·수수료·생활비를 기준으로 확인합니다.", body:`<p><strong>퇴직금이 개인형퇴직연금(IRP)에 들어왔다고 바로 해지할 필요는 없습니다.</strong> IRP 입금은 세금이 없어진 것이 아니라 퇴직소득세 납부 시점을 뒤로 미룬 상태입니다. 생활비 때문에 일시금이 필요한지, 연금으로 나눠 받을 수 있는지, 계좌 안에 퇴직금 외 개인 납입금이 섞여 있는지를 먼저 확인해야 합니다.</p>
-<figure class="article-image"><img src="/article-thumbnails/application-process-timeline.webp" alt="퇴직금이 IRP에 입금된 뒤 일시금과 연금 수령 절차를 확인하는 서류·일정표 일러스트" width="355" height="444" loading="lazy" decoding="async"><figcaption>IRP는 해지 버튼부터 누르기보다 퇴직금의 출처, 필요한 시점과 수령 방식을 순서대로 확인해야 합니다. · 퇴직생활연구소 제작 일러스트</figcaption></figure>
+<figure class="article-image"><img src="/article-thumbnails/application-process-timeline.webp" alt="퇴직금이 IRP에 입금된 뒤 일시금과 연금 수령 절차를 확인하는 서류·일정표 사진" width="355" height="444" loading="lazy" decoding="async"><figcaption>IRP는 해지 버튼부터 누르기보다 퇴직금의 출처, 필요한 시점과 수령 방식을 순서대로 확인해야 합니다. · AI 생성 이미지</figcaption></figure>
 <h2>먼저 내 퇴직금이 왜 IRP로 들어왔는지 확인하세요</h2>
 <p>고용노동부 안내에 따르면 2022년 4월 14일부터 사용자는 원칙적으로 근로자가 지정한 IRP 계정에 퇴직급여를 지급해야 합니다. 다만 퇴직 당시 55세 이상이거나 퇴직급여액이 300만원 이하인 경우 등에는 의무이전 예외가 적용될 수 있습니다. 예외에 해당한다고 무조건 일반 통장으로 받아야 하는 것은 아니며, 실제 지급 방식은 회사와 퇴직연금사업자에 확인하세요.</p>
 <h2>IRP 입금은 비과세가 아니라 과세이연입니다</h2>
@@ -283,7 +284,7 @@ export const seedPosts: Post[] = [
 <h2>3. 건강검진 전후 5가지 주의사항</h2>
 <ol><li><strong>검진 8시간 전 금식:</strong> 검사 전날 저녁 9시 이후 금식하며, 수분 섭취도 최소화합니다.</li><li><strong>기저질환 약물 복용 확인:</strong> 고혈압 약은 검진 당일 아침 일찍 소량의 물과 복용하되, 당뇨약/인슐린은 저혈당 예방을 위해 복용을 금합니다.</li><li><strong>추가 선택 검사 꼭 필요한 것만:</strong> 뇌 MRI, PET-CT 등 고가 검사는 증상이나 가족력이 있을 때 전문의 상담 후 선택합니다.</li><li><strong>검진 결과표 이상 소견 재검진:</strong> 2차 검진 대상(고혈압·당뇨 의심) 통보 시 기한 내 지정 병원에서 무료 재검사를 받습니다.</li><li><strong>결과 기록 모바일 통합 관리:</strong> 공단 'The 건강보험' 앱을 통해 과거 검진 이력을 통합 관리하세요.</li></ol>
 <p><strong>케어 · 건강·예방 편집자</strong></p>`, category:"건강보험료·건강검진", tags:["건강검진","국가건강검진","중장년 건강","건강보험","예방의학"], status:"published", publishedAt:"2026-08-16", scheduledAt:null, readingMinutes:9, visual:"HEALTH", authorName:"케어" },
-  { id:1006, title:"자진퇴사면 실업급여 못 받는다? 인정되는 사유가 따로 있습니다", slug:"voluntary-resignation-unemployment-benefit-conditions", excerpt:"자발적 퇴사는 원칙적으로 실업급여 대상이 아니지만 고용보험법 시행규칙 별표2의 정당한 이직 사유에 해당하면 받을 수 있습니다. 2개월·3시간·30일 같은 인정 기준과 사유별 증빙 서류, 2026년 실제 수령액을 정리했습니다.", body:`<figure class="article-image"><img src="/article-thumbnail-sprite.png" alt="자발적 퇴사 실업급여 정당한 이직 사유와 증빙 서류를 정리한 퇴직생활연구소 시각자료" loading="lazy" decoding="async"></figure>
+  { id:1006, title:"자진퇴사면 실업급여 못 받는다? 인정되는 사유가 따로 있습니다", slug:"voluntary-resignation-unemployment-benefit-conditions", excerpt:"자발적 퇴사는 원칙적으로 실업급여 대상이 아니지만 고용보험법 시행규칙 별표2의 정당한 이직 사유에 해당하면 받을 수 있습니다. 2개월·3시간·30일 같은 인정 기준과 사유별 증빙 서류, 2026년 실제 수령액을 정리했습니다.", body:`<figure class="article-image"><img src="/article-thumbnail-sprite.jpg" alt="자발적 퇴사 실업급여 정당한 이직 사유와 증빙 서류를 정리한 퇴직생활연구소 시각자료" loading="lazy" decoding="async"></figure>
 <p><strong>결론부터 말하면, 자발적 퇴사도 실업급여를 받을 수 있습니다.</strong> 다만 "그만두고 싶어서 그만둔 경우"는 아니고, 「고용보험법 시행규칙」 제101조제2항 별표2가 정한 <strong>정당한 이직 사유</strong>에 해당해야 합니다. 그리고 실무에서 결과를 가르는 것은 사유 자체보다 <strong>그 사유를 서류로 증명할 수 있는지</strong>입니다.</p>
 <p>이 글의 기준일은 2026년 8월 18일이며, 고용노동부·국가법령정보센터·찾기쉬운 생활법령정보의 공개 자료를 근거로 정리했습니다. 개인별 최종 판단은 관할 고용센터가 하므로, 신청 전 확인이 필요합니다.</p>
 <h2>1. 사유보다 먼저 넘어야 하는 4가지 기본 요건</h2>
@@ -408,8 +409,8 @@ export const seedPosts: Post[] = [
   </tbody>
 </table>
 <figure class="article-image">
-  <img src="/article-thumbnails/layoff_illustration.jpg" alt="권고사직을 논의하는 회사 관계자와 근로자 일러스트" width="800" height="800" loading="lazy" decoding="async">
-  <figcaption>권고사직은 회사의 권유와 근로자의 동의로 이루어지며, 실업급여 수급의 중요한 요건이 됩니다. · 퇴직생활연구소 제작 일러스트</figcaption>
+  <img src="/article-thumbnails/layoff_illustration.jpg" alt="권고사직을 논의하는 회사 관계자와 근로자 사진" width="800" height="800" loading="lazy" decoding="async">
+  <figcaption>권고사직은 회사의 권유와 근로자의 동의로 이루어지며, 실업급여 수급의 중요한 요건이 됩니다. · AI 생성 이미지</figcaption>
 </figure>
 <h2>2. 권고사직(코드 23): 사직서 문구 한 줄에 실업급여가 날아가는 이유</h2>
 <p>권고사직은 회사가 퇴직을 권유하고 근로자가 이를 수용하여 근로계약을 합의 해지하는 형태입니다. 고용보험법상 ‘비자발적 이직’으로 분류되어 실업급여 수급 요건(피보험 단위기간 180일 이상 충족 시)을 갖추게 됩니다.</p>
@@ -422,8 +423,8 @@ export const seedPosts: Post[] = [
 <h3>회사가 권고사직을 꺼리는 이유와 대처법</h3>
 <p>회사가 권고사직 처리를 주저하는 가장 큰 이유는 <strong>고용유지지원금, 청년일자리도약장려금 등 정부지원금 수령에 제한(인위적 감원 제한 규정)</strong>이 걸리기 때문입니다. 만약 회사가 "개인 사정으로 나가되 실업급여는 맞춰주겠다"고 구두 약속을 한다면, 이는 부정수급(허위 신고) 리스크가 있으므로 위로금 협상이나 서면 합의서를 통해 권고사직 사유를 명확히 남겨야 합니다.</p>
 <figure class="article-image">
-  <img src="/article-thumbnails/voluntary_resignation.jpg" alt="자발적 퇴사를 결심하고 짐을 챙겨 나서는 직장인 일러스트" width="800" height="800" loading="lazy" decoding="async">
-  <figcaption>자발적 퇴사는 원칙적으로 실업급여 대상이 아니지만, 예외적인 9가지 사유에 해당하면 수급이 가능합니다. · 퇴직생활연구소 제작 일러스트</figcaption>
+  <img src="/article-thumbnails/voluntary_resignation.jpg" alt="자발적 퇴사를 결심하고 짐을 챙겨 나서는 직장인 사진" width="800" height="800" loading="lazy" decoding="async">
+  <figcaption>자발적 퇴사는 원칙적으로 실업급여 대상이 아니지만, 예외적인 9가지 사유에 해당하면 수급이 가능합니다. · AI 생성 이미지</figcaption>
 </figure>
 <h2>3. 자발적 퇴사(코드 11): 내 발로 나와도 실업급여 받는 9가지 예외</h2>
 <p>개인 사정으로 사표를 내는 자발적 퇴사는 원칙적으로 실업급여 대상이 아닙니다. 하지만 고용보험법 시행규칙 제101조 제2항 [별표 2]에 따라, <strong>‘통상적인 근로자라도 이직할 수밖에 없는 정당한 사유’</strong>가 객관적으로 입증되면 자발적 퇴사라도 실업급여를 100% 받을 수 있습니다.</p>
@@ -440,8 +441,8 @@ export const seedPosts: Post[] = [
   <li><strong>정년 도달 및 계약 기간 만료:</strong> 정년에 도달하여 당연 퇴직한 경우.</li>
 </ol>
 <figure class="article-image">
-  <img src="/article-thumbnails/contract_expiration.jpg" alt="근로계약 만료를 알리는 달력과 악수하는 일러스트" width="800" height="800" loading="lazy" decoding="async">
-  <figcaption>계약만료로 인한 퇴사 시, 재계약 거부의 주체가 누구인지에 따라 실업급여 수급 여부가 엇갈립니다. · 퇴직생활연구소 제작 일러스트</figcaption>
+  <img src="/article-thumbnails/contract_expiration.jpg" alt="근로계약 만료를 알리는 달력과 악수하는 사진" width="800" height="800" loading="lazy" decoding="async">
+  <figcaption>계약만료로 인한 퇴사 시, 재계약 거부의 주체가 누구인지에 따라 실업급여 수급 여부가 엇갈립니다. · AI 생성 이미지</figcaption>
 </figure>
 <h2>4. 계약만료(코드 32): 실업급여를 받지 못하는 결정적 '함정'</h2>
 <p>계약직 근로자가 계약서에 명시된 기간이 종료되어 퇴사할 때는 실업급여 수급이 가능합니다. 하지만 실무에서 많은 분들이 놓치는 <strong>‘재계약 거부 주체’</strong>에 따른 함정이 있습니다.</p>
@@ -531,7 +532,7 @@ export const seedPosts: Post[] = [
 <p>AI를 활용한 코딩은 엄청난 생산성을 가져다주지만, 개발자가 보안에 대한 기본 개념을 잡고 명시적으로 안전장치를 지시하지 않으면 대형 사고로 이어질 수 있습니다. 프롬프트 딱 한 줄을 덧붙이는 것만으로도 대부분의 사고를 예방할 수 있으니, 바이브 코딩을 하실 때 위 8가지 체크리스트를 꼭 활용해 보시기 바랍니다.</p>`, category:"AI 활용·바이브코딩", tags:["AI", "바이브코딩", "보안"], status:"published", publishedAt:"2026-08-18", scheduledAt:null, readingMinutes:5, visual:"NEW", authorName:"데스크" },
   { id:2001, title:"2026 실업급여, 월급이 많아도 월 204만 원에서 멈춥니다 — 상한액·반복수급 감액", slug:"2026-unemployment-benefits-revision-guide", excerpt:"2026년 실업급여 1일 상한액 68,100원·하한액 66,048원과 최근 5년 내 반복수급 시 10~50퍼센트 감액 구조, 최대 4주 연장되는 대기기간, 나이와 가입기간이 정하는 소정급여일수를 정리했습니다.", body:`<p><strong>2026년 실업급여는 상한액과 하한액이 함께 조정됐고, 반복수급에 대한 제재가 눈에 띄게 강해졌습니다.</strong> 퇴직을 앞두고 있다면 "얼마를 얼마나 받는가"보다 <strong>"내가 감액 대상인가"</strong>를 먼저 확인해야 합니다. 이 글은 2026년 기준으로 정리한 것으로, 금액과 요건은 이후 개정될 수 있습니다.</p>
 
-<figure class="article-image"><img src="/article-thumbnails/unemployment_benefits_thumbnail.jpg" alt="실업급여와 재정 지원을 상징하는 일러스트" width="800" height="800" loading="lazy" decoding="async"><figcaption>정확한 정보와 준비가 퇴직 후의 재정적 안정을 결정합니다. · AI 생성 이미지</figcaption></figure>
+<figure class="article-image"><img src="/article-thumbnails/unemployment_benefits_thumbnail.jpg" alt="실업급여와 재정 지원을 상징하는 사진" width="800" height="800" loading="lazy" decoding="async"><figcaption>정확한 정보와 준비가 퇴직 후의 재정적 안정을 결정합니다. · AI 생성 이미지</figcaption></figure>
 
 <h2>1. 상한액과 하한액이 함께 올랐습니다</h2>
 <p>구직급여는 퇴직 전 3개월 평균임금의 60퍼센트로 계산하되, 그 결과가 범위를 벗어나면 상한 또는 하한이 자동 적용됩니다. 2026년 기준 1일 금액은 다음과 같습니다.</p>
@@ -568,7 +569,7 @@ export const seedPosts: Post[] = [
 <h2>3. 며칠 동안 받을 수 있는지는 나이와 가입기간이 정합니다</h2>
 <p>소정급여일수는 <strong>퇴직 당시 만 나이와 고용보험 가입기간</strong>에 따라 최소 120일에서 최대 270일까지 차등됩니다. 중장년이라고 자동으로 길어지는 것이 아니라 가입기간이 함께 봐야 할 축입니다. 정확한 일수와 예상 금액은 고용24의 모의계산으로 확인하는 것이 가장 빠릅니다. 퇴직 전 3개월 급여명세서를 보관해 두면 입력이 수월합니다.</p>
 
-<figure class="article-image"><img src="/article-images/unemployment_benefits_checklist.jpg" alt="실업급여 신청 체크리스트 일러스트" width="800" height="800" loading="lazy" decoding="async"><figcaption>신청 전 필요한 서류와 요건을 꼼꼼히 체크하세요. · AI 생성 이미지</figcaption></figure>
+<figure class="article-image"><img src="/article-images/unemployment_benefits_checklist.jpg" alt="실업급여 신청 체크리스트 사진" width="800" height="800" loading="lazy" decoding="async"><figcaption>신청 전 필요한 서류와 요건을 꼼꼼히 체크하세요. · AI 생성 이미지</figcaption></figure>
 
 <h2>4. 구직활동 인정 기준이 구체화됐습니다</h2>
 <p>실업급여를 받는 동안에는 적극적인 구직활동을 증명해야 합니다. 형식적인 이력서 제출을 걸러내는 방향으로 기준이 촘촘해지고 있습니다.</p>
@@ -583,7 +584,7 @@ export const seedPosts: Post[] = [
 <p>실업급여는 원칙적으로 <strong>비자발적 퇴사</strong>일 때 지급됩니다. 정년퇴직, 계약기간 만료, 권고사직, 경영상 해고가 여기 해당합니다. 자발적 퇴사는 원칙적으로 불가하지만 질병이나 통근 곤란 등 정당한 사유가 인정되면 예외가 있습니다. 내 사유가 어디에 들어가는지는 <a href="/posts/resignation-vs-layoff-vs-contract-end-unemployment-benefits">권고사직·해고·계약만료 구분</a>에서 확인할 수 있습니다.</p>
 <p>놓치기 쉬운 것이 <strong>이직확인서</strong>입니다. 회사가 고용센터에 제출해야 산정이 시작됩니다. 근로자가 발급을 요청하면 사업주는 법정 기한 안에 처리해야 하므로, 퇴사할 때 인사담당자에게 처리 일정을 확인하고 답을 기록해 두세요. 신청 절차 전체는 <a href="/posts/unemployment-benefit-eight-steps">실업급여 신청 8단계</a>에 정리해 두었습니다.</p>
 
-<figure class="article-image"><img src="/article-images/unemployment_benefits_graph.jpg" alt="안정적인 재무 성장을 보여주는 그래프와 다리 일러스트" width="800" height="800" loading="lazy" decoding="async"><figcaption>퇴직은 끝이 아니라 새로운 도약을 위한 다리입니다. · AI 생성 이미지</figcaption></figure>
+<figure class="article-image"><img src="/article-images/unemployment_benefits_graph.jpg" alt="안정적인 재무 성장을 보여주는 그래프와 다리 사진" width="800" height="800" loading="lazy" decoding="async"><figcaption>퇴직은 끝이 아니라 새로운 도약을 위한 다리입니다. · AI 생성 이미지</figcaption></figure>
 
 <h2>퇴직 전에 정리할 세 가지</h2>
 <ol>
@@ -4410,6 +4411,8 @@ const contentQualityUpgrades:Record<string,Pick<Post,"excerpt"|"body"|"readingMi
 
 <p>출처: <a href="https://csa.nps.or.kr/">국민연금공단 중앙노후준비지원센터</a></p>`,
   },};
+
+seedPosts.push(...solutionPosts);
 
 for(const post of seedPosts){const upgrade=contentQualityUpgrades[post.slug];if(upgrade)Object.assign(post,upgrade);}
 

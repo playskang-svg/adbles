@@ -6,7 +6,10 @@ import { SITE_NAME } from "../../lib/site";
 // 라벨은 lib/portal.ts의 portalMenu와 반드시 같은 문구를 쓴다. 같은 페이지를 상단 메뉴와
 // 모바일 메뉴에서 다르게 부르면 검색엔진이 읽는 앵커텍스트가 둘로 쪼개진다.
 const contentMenu = [
-  { href: "/", label: "홈", description: "이번 주 주요 글과 퇴직생활 연구 주제" },
+  { href: "/", label: "홈", description: "애드블스 웹솔루션과 이번 주 주요 글" },
+  { href: "/solutions/ads", label: "온라인광고대행", description: "네이버·구글·메타·당근 광고 세팅과 전환 추적" },
+  { href: "/solutions/homepage", label: "검색형 홈페이지", description: "검색에 노출되는 홈페이지·랜딩·맞춤형 그룹웨어" },
+  { href: "/solutions/automation", label: "자동화 컨설팅", description: "반복 업무 자동화와 24시간 AI 상담 챗봇" },
   { href: "/tools", label: "퇴직금 계산기", description: "퇴직금과 퇴직 후 생활비를 가입 없이 바로 계산합니다" },
   { href: "/official-info", label: "실업급여·국민연금", description: "실업급여·국민연금·건강보험을 공식 창구에서 확인합니다" },
   { href: "/challenge", label: "퇴직 후 부업", description: "내 경험으로 첫 제안까지 가보는 30일 워크북" },

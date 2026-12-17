@@ -1,0 +1,9 @@
+{
+  "name": "web-adbles",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-20",
+  "workers_dev": false,
+  "account_id": "f9e7f4b4cb05d4a2eabba48d801d6871",
+  "vars": { "ORIGIN_HOST": "m.bizhelp.kr", "HOST_MAP": "{\"https://m.bizhelp.kr\":\"https://web.adbles.com\",\"https://on.bizhelp.kr\":\"https://auto.adbles.com\",\"m.bizhelp.kr\":\"web.adbles.com\",\"on.bizhelp.kr\":\"auto.adbles.com\"}" },
+  "routes": [{ "pattern": "web.adbles.com", "custom_domain": true }]
+}

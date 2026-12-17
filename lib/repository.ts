@@ -596,7 +596,7 @@ export async function createAutomationDraft(input: {
   const now = new Date().toISOString();
   const safeTitle = htmlEscape(input.topic);
   const safeSource = htmlEscape(input.sourceUrl);
-  const body = `<figure class="article-image"><img src="/article-thumbnail-sprite.png" alt="${safeTitle} 공식 가이드 시각자료" loading="lazy" decoding="async"></figure>
+  const body = `<figure class="article-image"><img src="/article-thumbnail-sprite.jpg" alt="${safeTitle} 공식 가이드 시각자료" loading="lazy" decoding="async"></figure>
 <p><strong>${safeTitle}</strong>에 대해 가장 먼저 확인해야 할 핵심 기준과 실행 절차를 정리했습니다. 본 가이드는 공식 출처 자료를 바탕으로 독자가 직접 검증하고 신청할 수 있도록 실행 순서와 체크리스트를 제공합니다.</p>
 <h2>1. 이 글이 답하는 핵심 질문</h2>
 <ul>

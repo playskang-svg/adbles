@@ -4,10 +4,13 @@ import { getPublishedPosts } from "../lib/repository";
 import { Brand, PortalNav, SiteFooter } from "./components/SiteChrome";
 import { MobileMenu } from "./components/MobileMenu";
 import { ArticleThumbnail } from "./components/ArticleMedia";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
+import { MAGAZINE_NAME, MAGAZINE_TAGLINE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
+import { solutions } from "../lib/solutions";
+import { portalMenu } from "../lib/portal";
+import { HeroVideo } from "./components/HeroVideo";
 
 export const metadata: Metadata = {
-  title: "퇴직 후 생활비·지원제도·새 수입 가이드",
+  title: { absolute: "애드블스 | 온라인광고대행·검색형 홈페이지·자동화 컨설팅" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
@@ -54,7 +57,9 @@ const situationHubs = [
 ];
 
 export default async function Home() {
-  const posts = await getPublishedPosts();
+  const allPosts = await getPublishedPosts();
+  const insightPosts = allPosts.filter((post) => post.category === "웹솔루션 인사이트");
+  const posts = allPosts.filter((post) => post.category !== "웹솔루션 인사이트");
   
   // Hero and Top Stories
   const heroPost = posts[0];
@@ -62,9 +67,9 @@ export default async function Home() {
   
   const grouped = groupByCategory(posts);
   const jsonLd = {"@context":"https://schema.org","@graph":[
-    {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/brand-mark-v2.png`},contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"master@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
+    {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",description:"온라인광고대행·검색형 홈페이지(맞춤형 그룹웨어)·업무 자동화 컨설팅",makesOffer:solutions.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.label,url:`${SITE_URL}/solutions/${s.slug}`}})),url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/brand-mark-v2.png`},contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"master@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
     {"@type":"WebSite","@id":`${SITE_URL}/#website`,url:SITE_URL,name:SITE_NAME,description:SITE_DESCRIPTION,publisher:{"@id":`${SITE_URL}/#organization`},inLanguage:"ko-KR",potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:`${SITE_URL}/search?q={search_term_string}`},"query-input":"required name=search_term_string"}},
-    {"@type":"CollectionPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:SITE_NAME,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["퇴직금","퇴직 후 생활비","실업급여","국민연금","중장년 재취업","퇴직 후 부업","건강검진"]}
+    {"@type":"CollectionPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:SITE_NAME,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["온라인광고대행","검색형 홈페이지","그룹웨어","업무 자동화","퇴직금","퇴직 후 생활비","실업급여","국민연금","중장년 재취업","퇴직 후 부업","건강검진"]}
   ]};
 
   return (
@@ -74,15 +79,68 @@ export default async function Home() {
       <header className="site-header">
         <Brand/>
         <PortalNav className="main-nav"/>
-        <div className="header-tools"><a className="tool-link" href="/tools/retirement-runway">내 준비기간 계산</a><a className="search-link" href="/search" aria-label="글 검색">검색 <span>⌕</span></a><MobileMenu/></div>
+        <div className="header-tools"><a className="tool-link" href="/contact?service=consult">무료 상담</a><a className="search-link" href="/search" aria-label="글 검색">검색 <span>⌕</span></a><MobileMenu/></div>
       </header>
 
-      <main id="main-content" className="newsroom-layout">
+      <main id="main-content">
+      <HeroVideo/>
+
+      <section className="solution-section" aria-labelledby="solution-title">
+        <div className="solution-head">
+          <p className="eyebrow">WEB SOLUTIONS</p>
+          <h2 id="solution-title">애드블스가 하는 일</h2>
+          <p>광고로 찾아오게 하고, 홈페이지에서 문의하게 하고, 그 뒤의 반복 업무는 자동으로 돌아가게. 세 가지를 한 팀이 연결해 설계합니다.</p>
+        </div>
+        <div className="solution-grid">
+          {solutions.map((s, i) => (
+            <a className="solution-card" href={`/solutions/${s.slug}`} key={s.slug}>
+              <figure><img src={s.image} alt={s.imageAlt} width="1600" height="840" loading={i === 0 ? "eager" : "lazy"} decoding="async"/></figure>
+              <div>
+                <span className="solution-index">0{i + 1}</span>
+                <h3>{s.label}</h3>
+                <p>{s.summary}</p>
+                <strong>자세히 보기 <span aria-hidden="true">→</span></strong>
+              </div>
+            </a>
+          ))}
+        </div>
+        <ol className="solution-flow" aria-label="애드블스 진행 순서">
+          <li><b>진단</b><span>광고 계정·홈페이지·업무 흐름을 먼저 봅니다</span></li>
+          <li><b>설계</b><span>검색어·채널·자동화 우선순위를 정합니다</span></li>
+          <li><b>구축</b><span>광고 세팅, 사이트 제작, 자동화를 만듭니다</span></li>
+          <li><b>측정</b><span>문의·전환을 추적하고 리포트로 공유합니다</span></li>
+        </ol>
+        {insightPosts.length > 0 && <div className="insight-block">
+          <div className="newsroom-category-block-header"><h2>웹솔루션 인사이트</h2><a href={`/search?category=${encodeURIComponent("웹솔루션 인사이트")}`}>모두 보기 <span aria-hidden="true">→</span></a></div>
+          <div className="newsroom-category-grid">
+            {insightPosts.slice(0, 4).map((post) => (
+              <article className="post-card" key={post.slug}>
+                <Link href={`/posts/${post.slug}`} className="post-card-link" style={{display: 'contents'}}>
+                  <ArticleThumbnail post={post} variant="search" />
+                  <div className="post-body"><p className="post-meta">{post.category} · {post.readingMinutes}분</p><h3>{post.title}</h3><p>{post.excerpt}</p></div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>}
+        <div className="solution-cta">
+          <div><strong>어디서부터 손봐야 할지 모르겠다면</strong><p>지금 쓰는 광고·홈페이지·업무 방식을 알려 주시면 무엇부터 바꾸면 좋을지 정리해 드립니다.</p></div>
+          <div className="solution-cta-actions"><a href="/contact?service=consult" className="btn-primary">무료 상담 요청</a><a href="https://web.adbles.com/" className="btn-ghost">홈페이지 요금 보기</a></div>
+        </div>
+      </section>
+
+      <section id="magazine" className="magazine-intro" aria-labelledby="magazine-title">
+        <p className="eyebrow">LIFE MAGAZINE</p>
+        <h2 id="magazine-title">{MAGAZINE_NAME} <small>{MAGAZINE_TAGLINE}</small></h2>
+        <nav className="magazine-nav" aria-label="생활정보 매거진 메뉴">{portalMenu.map(item=><a href={item.href} key={item.href}>{item.label}</a>)}<a href="/tools/retirement-runway">내 준비기간 계산</a><a href="/search">전체 글 검색</a></nav>
+      </section>
+
+      <div className="newsroom-layout">
         <div className="newsroom-main">
           
           {/* Hero Section */}
           <section className="newsroom-hero" aria-labelledby="hero-title">
-            <h1 id="hero-title" className="sr-only">퇴직 후 생활비·지원제도·새 수입 가이드</h1>
+            <h2 id="hero-title" className="sr-only">퇴직 후 생활비·지원제도·새 수입 가이드</h2>
             
             <div className="newsroom-hero-main">
               {heroPost && (
@@ -168,7 +226,7 @@ export default async function Home() {
             </div>
           </div>
         </aside>
-
+      </div>
       </main>
 
       <SiteFooter/>

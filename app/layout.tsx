@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/", types: { "application/rss+xml": `${SITE_URL}/rss.xml` } },
   applicationName: SITE_NAME,
-  creator: "퇴직생활연구소 편집실",
+  creator: "애드블스",
   publisher: SITE_NAME,
-  category: "retirement planning",
+  category: "web solutions",
   robots: { index:true, follow:true, googleBot:{ index:true, follow:true, "max-image-preview":"large", "max-snippet":-1, "max-video-preview":-1 } },
   verification: {
     other: {
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
     locale: "ko_KR",
-    images: [{ url: "/project-og-v2.jpg", width: 1200, height: 630, alt: "퇴직생활연구소 — 퇴직 이후의 생활을 공식 자료로 확인합니다" }],
+    images: [{ url: "/project-og-v2.jpg", width: 1200, height: 630, alt: "애드블스 — 온라인광고대행·검색형 홈페이지·자동화 컨설팅" }],
   },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images:["/project-og-v2.jpg"] },
 };

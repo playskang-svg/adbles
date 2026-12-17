@@ -1,3 +1,4 @@
+import { Reveal } from "../../components/Reveal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,7 +50,7 @@ export default async function BlogTopicPage({ params }: { params: Promise<{ topi
           </article>
         ))}
       </div>}
-    </main>
+    <Reveal /></main>
     <SiteFooter/>
   </>;
 }

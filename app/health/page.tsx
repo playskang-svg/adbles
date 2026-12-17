@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MascotTip } from "../components/Mascot";
 import { InnerHeader, SiteFooter } from "../components/SiteChrome";
 import { ArticleThumbnail } from "../components/ArticleMedia";
 import { healthTopics } from "../../lib/portal";
@@ -41,6 +42,7 @@ export default async function Health() {
             정보를 더 찾기보다 즉시 119 또는 응급실의 도움을 받으세요.
           </p>
         </aside>
+        <MascotTip pose="think">걱정되는 증상이 있다면 글보다 진료가 먼저예요. 여기서는 검진과 예방에서 챙길 점을 정리했어요.</MascotTip>
 
         {healthPosts.length > 0 && (
           <section

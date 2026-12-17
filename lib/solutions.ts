@@ -1,3 +1,5 @@
+import { webServices, type SubService } from "./web-services";
+
 // 애드블스 웹솔루션 3종. 홈·솔루션 페이지·상단 메뉴가 같은 데이터를 쓴다.
 // 성과 수치(전환율·매출 증가 등)는 확인된 사례가 생기기 전까지 쓰지 않는다.
 
@@ -14,14 +16,19 @@ export type Solution = {
   includes: { title: string; body: string }[];
   process: string[];
   faq: [string, string][];
+  // 마스코트 애디가 '제공하는 일' 앞에서 하는 말 (한 페이지에 애디는 한 번만)
+  mascot?: { includes: string };
+  // 하위 서비스 (웹사이트 제작: 검색형 홈페이지·랜딩·상세페이지·그룹웨어 등)
+  subs?: SubService[];
 };
 
 export const solutions: Solution[] = [
   {
     slug: "ads",
-    label: "온라인광고대행",
-    title: "온라인광고대행 — 광고비가 어디서 문의로 바뀌는지 보이게",
-    summary: "네이버·구글·메타·당근 광고를 업종과 예산에 맞게 세팅하고, 클릭이 아니라 문의·구매로 이어지는지까지 추적해 운영합니다.",
+    mascot: { includes: "클릭 수보다 중요한 건 문의예요. 어떤 광고가 문의·구매로 이어졌는지까지 추적해서 보여 드려요." },
+    label: "온라인·SNS광고대행",
+    title: "온라인·SNS광고대행 — 광고비가 어디서 문의로 바뀌는지 보이게",
+    summary: "네이버·구글 검색광고, 인스타그램·페이스북 SNS광고, 당근 광고를 업종과 예산에 맞게 세팅하고, 클릭이 아니라 문의·구매로 이어지는지까지 추적해 운영합니다.",
     image: "/hero-images/hero1.jpg",
     imageAlt: "광고 성과 대시보드를 함께 보며 회의하는 광고대행 팀",
     ctaHref: "/contact?service=ads",
@@ -45,32 +52,40 @@ export const solutions: Solution[] = [
   },
   {
     slug: "homepage",
-    label: "검색형 홈페이지",
-    title: "검색형 홈페이지·맞춤형 그룹웨어 — 검색에 걸리고, 일에 맞게 돌아가는 사이트",
-    summary: "네이버·구글 검색에 노출되도록 구조부터 설계한 홈페이지와 랜딩페이지, 그리고 우리 회사 업무 방식에 맞춘 그룹웨어를 만듭니다.",
+    mascot: { includes: "핵심은 두 가지예요. 검색 성과를 홈페이지에 띄워 고칠 곳을 짚어 드리고, 그룹웨어는 홈페이지에 붙박이로 만들어 쓰시던 ERP·회계 프로그램과 이어요." },
+    label: "웹사이트 제작",
+    title: "웹사이트 제작 — 검색형 홈페이지부터 랜딩·상세페이지, 붙박이형 그룹웨어까지",
+    summary: "검색으로 고객이 찾아오는 홈페이지를 중심으로 랜딩페이지·상세페이지, 회사에 맞춘 ERP·그룹웨어, 리뉴얼과 검색등록까지 한 팀이 맡습니다. 웹사이트는 개발비 0원에 월 19,000원부터(1년 선결제), 그룹웨어는 초기 900,000원부터에 월 50,000원입니다(부가세 별도, 런칭 프로모션 할인가).",
+    subs: webServices,
     image: "/hero-images/hero2.jpg",
     imageAlt: "듀얼 모니터로 반응형 홈페이지와 그룹웨어 화면을 작업하는 웹디자이너",
-    ctaHref: "https://web.adbles.com/",
-    ctaLabel: "홈페이지 제작 알아보기",
+    ctaHref: "/contact?service=consult",
+    ctaLabel: "무료 상담 요청하기",
     forWhom: [
-      "예쁜 홈페이지는 있는데 검색해도 나오지 않는 업체",
-      "업종에 맞는 랜딩페이지를 빠르게 열고 문의를 받고 싶은 사장님",
-      "메일·결재·일정·자료 공유를 한 곳에서 처리하고 싶은 작은 회사",
+      "홈페이지는 있는데 검색에 얼마나 나오는지, 무엇을 고쳐야 하는지 모르는 회사",
+      "광고 없이 검색으로 들어오는 고객(유입)을 꾸준히 늘리고 싶은 업체",
+      "시중 그룹웨어가 우리 업무와 맞지 않아 결국 엑셀·메신저로 돌아간 회사",
+      "ERP·기간계·회계 프로그램에 같은 내용을 두 번, 세 번 입력하고 있는 사무실",
     ],
     includes: [
-      { title: "검색 구조 설계", body: "업종·지역 검색어로 페이지를 나누고 제목·설명·구조화 데이터·사이트맵을 처음부터 갖춥니다." },
-      { title: "반응형 홈페이지·랜딩", body: "휴대폰에서 먼저 보기 좋게 만들고, 전화·문의·예약 버튼을 고객 동선에 맞게 배치합니다." },
-      { title: "맞춤형 그룹웨어", body: "사내 메일·쪽지·메신저·결재·자료실 등 필요한 기능만 골라 우리 회사 방식대로 구성합니다." },
-      { title: "검색 등록과 운영", body: "구글 서치콘솔·네이버 서치어드바이저 등록과 색인 요청, 이후 글·페이지 추가 운영까지 돕습니다." },
+      { title: "검색 결과를 사이트에 탑재", body: "구글·네이버에서 우리 사이트가 어떤 검색어로 몇 번 보이고 몇 번 눌렸는지를 홈페이지 관리 화면에 바로 띄웁니다. 따로 분석 도구를 열지 않아도 지금 상태를 볼 수 있습니다." },
+      { title: "개선 포인트와 방향 제시", body: "노출은 많은데 클릭이 적은 페이지, 순위가 조금만 오르면 되는 검색어, 비어 있는 주제를 짚어 다음에 고칠 것과 새로 만들 페이지를 정해 드립니다." },
+      { title: "유입을 늘리는 검색 구조", body: "업종·지역 검색어로 페이지를 나누고 제목·설명·구조화 데이터·사이트맵을 처음부터 갖춰, 광고비 없이도 검색으로 고객이 들어오게 만듭니다." },
+      { title: "홈페이지에 붙박이로 만드는 그룹웨어", body: "기성품을 빌려 쓰는 방식이 아니라 우리 회사 홈페이지 안에 그룹웨어를 맞춤 개발합니다. 홈페이지 공지·자료가 그룹웨어 게시판과 이어지고, 메일·사내레터·결재·자료실을 우리 업무 순서대로 구성해 운영을 최적화합니다." },
+      { title: "ERP·기간계·회계 프로그램 연동", body: "이미 쓰고 있는 ERP, 주문·재고·배차 같은 기간계 프로그램, 회계 프로그램과 데이터를 주고받게 연결해 같은 내용을 여러 번 입력하는 일을 줄입니다. 연동 범위는 쓰고 계신 프로그램을 확인한 뒤 정합니다." },
+      { title: "개발비 0원, 월 19,000원부터", body: "웹사이트 기본형은 월 19,000원, 프리미엄은 월 49,000원(1년 선결제)이고, 맞춤형 ERP·그룹웨어는 초기 900,000원부터 + 유지보수 월 50,000원입니다. 시중 평균 대비 런칭 프로모션 할인가이며 부가세 별도, 회사 이메일 외부 유료 계정은 실비 별도입니다." },
     ],
-    process: ["업종·검색어 분석", "페이지 구조와 시안", "제작·콘텐츠 입력", "검색엔진 등록·분석 도구 연결", "오픈 후 개선"],
+    process: ["업종·검색어와 현재 업무 흐름 분석", "홈페이지 구조·그룹웨어 기능 범위 확정", "제작과 기존 프로그램 연동", "검색엔진 등록·검색 성과 화면 연결", "검색 데이터로 매달 개선 포인트 점검"],
     faq: [
-      ["제작 기간은 얼마나 걸리나요?", "랜딩페이지는 자료가 준비되면 빠르게, 그룹웨어처럼 기능이 많은 경우는 범위를 정한 뒤 일정을 안내합니다."],
-      ["요금은 어떻게 되나요?", "랜딩페이지·홈페이지 요금과 업종별 템플릿은 web.adbles.com 에서 바로 확인할 수 있습니다."],
+      ["검색 결과를 사이트에 탑재한다는 게 무슨 뜻인가요?", "구글 서치콘솔·네이버 서치어드바이저 같은 검색엔진 자료를 홈페이지 관리 화면에서 바로 보이게 연결한다는 뜻입니다. 어떤 검색어로 노출·클릭되는지와 함께 고칠 점을 정리해 드립니다."],
+      ["기존 ERP·회계 프로그램을 바꿔야 하나요?", "아닙니다. 지금 쓰는 프로그램은 그대로 두고 그룹웨어와 연결하는 방식입니다. 프로그램마다 연결 방법이 달라 상담 때 쓰고 계신 프로그램을 먼저 확인합니다."],
+      ["시중 그룹웨어와 무엇이 다른가요?", "정해진 기능을 빌려 쓰는 대신, 회사 홈페이지에 붙박이로 우리 업무에 맞춰 개발합니다. 홈페이지와 그룹웨어, 기존 프로그램이 따로 놀지 않고 한 흐름으로 이어집니다. 애드블스가 제작을 지원한 재경로지스 홈페이지·그룹웨어가 이 방식입니다."],
+      ["비용은 어떻게 내나요?", "웹사이트(기본형 월 19,000원, 프리미엄 월 49,000원)는 개발비 없이 1년치를 먼저 결제하고 제작을 시작합니다. 맞춤형 ERP·그룹웨어(초기 900,000원부터 + 월 50,000원)는 착수금 50%를 받고 시작합니다. 모두 부가세 별도이고, 자세한 요금표는 web.adbles.com 에서 볼 수 있습니다."],
     ],
   },
   {
     slug: "automation",
+    mascot: { includes: "매일 손으로 반복하는 일부터 찾아요. 사람이 꼭 해야 하는 일만 남기고 나머지는 자동으로 돌아가게 바꿔요." },
     label: "자동화 컨설팅",
     title: "업무 자동화 컨설팅 — 매일 반복하는 일을 사람 대신 돌아가게",
     summary: "문의 접수·견적·예약·보고서처럼 매일 반복하는 업무를 찾아 자동화 프로그램과 AI 상담 챗봇으로 바꾸는 방법을 설계하고 구축합니다.",
@@ -88,11 +103,13 @@ export const solutions: Solution[] = [
       { title: "자동화 프로그램 제작", body: "구글 시트·메일·문자·결제 등 이미 쓰는 도구를 연결해 반복 입력과 정리를 줄입니다." },
       { title: "24시간 AI 상담 챗봇", body: "자주 받는 질문과 예약·견적 문의를 챗봇이 먼저 응대하고, 필요한 건만 담당자에게 넘깁니다." },
       { title: "운영 교육", body: "직원이 직접 고치고 늘려 갈 수 있도록 사용법과 점검 방법을 함께 정리합니다." },
+      { title: "진단 99,000원부터 시작", body: "1단계 업무 진단은 99,000원(본 구축 시 전액 차감), 2단계 시범(PoC)은 490,000원부터, 본 구축은 990,000원부터입니다. 시중 평균 대비 런칭 프로모션 할인가이며 부가세 별도, 외부 AI API 토큰·서버 실비는 따로 듭니다." },
     ],
     process: ["반복 업무 목록 만들기", "자동화 우선순위 정하기", "시범 자동화 1건 구축", "확대 적용", "운영 점검"],
     faq: [
       ["개발을 몰라도 되나요?", "괜찮습니다. 지금 쓰는 엑셀·구글 시트·메신저를 기준으로 설명하고 설계합니다."],
       ["작은 업무 하나만 맡겨도 되나요?", "네. 효과가 바로 보이는 업무 하나부터 시범으로 자동화한 뒤 넓혀 가는 방식을 권합니다."],
+      ["비용은 얼마인가요?", "업무 진단 99,000원으로 시작하고, 본 구축으로 이어지면 진단비는 전액 빼 드립니다. 시범(PoC)은 490,000원부터, 본 구축은 990,000원부터이며 착수금 50%를 받고 진행합니다. 부가세 별도이고 외부 AI API 토큰·서버 비용은 실비로 따로 듭니다."],
     ],
   },
 ];
@@ -102,8 +119,69 @@ export function getSolution(slug: string) {
 }
 
 export const mainMenu = [
-  { href: "/solutions/ads", label: "온라인광고대행" },
-  { href: "/solutions/homepage", label: "검색형 홈페이지" },
+  { href: "/solutions/ads", label: "온라인·SNS광고대행" },
+  { href: "/solutions/homepage", label: "웹사이트 제작" },
   { href: "/solutions/automation", label: "자동화 컨설팅" },
   { href: "/blog", label: "블로그" },
 ] as const;
+
+// 상단 메뉴: 재경 홈페이지처럼 상위 카테고리만 나란히 두고, 마우스를 올리면 하위 메뉴가 열린다.
+// sub: true 인 항목은 바로 위 항목의 하위로 들여 써서 보인다. desc 는 모바일 메뉴의 한 줄 설명.
+export type SiteMenuChild = { href: string; label: string; external?: boolean; sub?: boolean };
+export type SiteMenuItem = { href: string; label: string; desc: string; external?: boolean; children?: SiteMenuChild[] };
+export const siteMenu: SiteMenuItem[] = [
+   { href: "/about", label: "회사 소개", desc: "애드블스와 편집실, 콘텐츠 원칙", children: [
+    { href: "/about", label: "애드블스 소개" },
+    { href: "/author", label: "운영자 및 편집실" },
+    { href: "/editorial-policy", label: "콘텐츠 원칙" },
+  ] },
+   { href: "/solutions", label: "솔루션", desc: "광고대행 · 웹사이트 제작 · 업무 자동화", children: [
+    { href: "/solutions", label: "솔루션 전체 보기" },
+    { href: "/solutions/ads", label: "온라인·SNS광고대행" },
+    { href: "/solutions/homepage", label: "웹사이트 제작" },
+    ...webServices.map((w) => ({ href: `/solutions/homepage/${w.slug}`, label: w.label, sub: true })),
+    { href: "/solutions/automation", label: "업무 자동화 컨설팅" },
+    { href: "https://web.adbles.com/", label: "홈페이지 제작 신청 ↗", external: true },
+    { href: "https://auto.adbles.com/", label: "자동화·AI 챗봇 상담 ↗", external: true },
+  ] },
+   { href: "/blog", label: "블로그", desc: "퇴직·생활 정보와 웹솔루션 인사이트", children: [
+    { href: "/blog", label: "블로그 전체" },
+    { href: "/blog/web-solution", label: "웹솔루션 인사이트" },
+    { href: "/blog/retirement-money", label: "퇴직금·노후 생활비" },
+    { href: "/blog/unemployment", label: "실업급여" },
+    { href: "/blog/pension", label: "국민연금·퇴직연금" },
+    { href: "/blog/health-insurance", label: "건강보험료·건강검진" },
+    { href: "/blog/support-tax", label: "정부지원금·세금" },
+    { href: "/blog/side-job", label: "부업·N잡" },
+    { href: "/blog/career", label: "재취업·창업" },
+    { href: "/blog/ai", label: "AI 활용" },
+  ] },
+   { href: "/site", label: "사이트 모음", desc: "애드블스가 만드는 사이트를 분야별로", children: [
+    { href: "/site", label: "사이트 모음 전체" },
+    { href: "/site/business", label: "웹솔루션·사업" },
+    { href: "/site/money", label: "생활비·부업" },
+    { href: "/site/home", label: "집·이사·수리" },
+    { href: "/site/tech", label: "가전·IT" },
+    { href: "/site/travel", label: "여행" },
+    { href: "/site/care", label: "건강·반려·선물" },
+    { href: "/site/tools", label: "무료 도구" },
+  ] },
+   { href: "/tools", label: "유용한 도구", desc: "계산기·공식 확인처·워크북", children: [
+    { href: "/tools", label: "유용한 도구 전체" },
+    { href: "/tools/severance-pay", label: "퇴직금 계산기" },
+    { href: "/tools/retirement-runway", label: "퇴직생활비 계산기" },
+    { href: "/official-info", label: "실업급여·국민연금 확인" },
+    { href: "/challenge", label: "퇴직 후 부업 30일" },
+    { href: "/health", label: "건강검진·질병예방" },
+    { href: "/blog/free-tools", label: "무료 도구 활용법" },
+  ] },
+   { href: "/contact", label: "고객 문의", desc: "무료 상담, 오류 제보, 글 검색", children: [
+    { href: "/contact?service=consult", label: "무료 상담 요청" },
+    { href: "/contact", label: "문의·오류 제보" },
+    { href: "/search", label: "전체 글 검색" },
+  ] },
+];
+export const GROUPWARE_URL = "https://gw.adbles.com/groupware/login";
+export const WEBMAIL_URL = "https://mail.adbles.com/"; // 상단에서는 빼고(그룹웨어 안에 메일 있음) 상수만 남김
+// 파트너 프로그램(가입·링크 발급·수익·출금). 그룹웨어 Worker(adbles-groupware)가 서비스한다.
+export const PARTNER_URL = "https://partner.adbles.com/";

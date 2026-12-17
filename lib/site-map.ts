@@ -1,107 +1,78 @@
-// 애드블스가 운영하는 사이트 목록. /site 페이지의 지도와 목록이 이 하나를 함께 쓴다.
-// 두 곳에 따로 적으면 사이트를 추가할 때 한쪽만 고쳐져 어긋난다.
-//
-// 주소를 적기 전에 반드시 실제로 열리는지 확인한다. 준비 중인 도메인을 미리
-// 올려두면 방문자에게는 깨진 링크가 되고, 광고 심사에서도 문제가 된다.
-//
-//   for h in adbles.com isatips.adbles.com ... ; do curl -sI -o /dev/null -w "%{http_code}\n" https://$h/; done
-//
-// 2026-09-08 확인: 여기 있는 주소는 전부 200. 수리위키에 있던 목록을 이쪽으로
-// 합치면서 battery.suriwiki.com(응답 없음)은 실제 주소인 batterycall.kr로,
-// japantravel.adbles.com(403)은 이전한 japan.noluga.com으로 바로잡았다.
+// 애드블스가 만들고 운영하는 사이트 목록. /site 허브, /site/<분류>, /site/<분류>/<사이트> 소개 글과
+// 상단 메뉴가 모두 이 한 곳을 쓴다. 주소를 넣기 전에 실제로 열리는지 확인한다(2026-12-17 전부 200 확인).
+// 소개 문구는 각 사이트의 첫 화면 설명(meta description)을 근거로 썼다. 없는 기능을 적지 않는다.
+// 미리보기 이미지: public/site-previews/<도메인>.webp (각 사이트 첫 화면을 1280x800으로 찍어 줄인 것).
+// 공동 운영(수리위키·배터리콜)은 협업 사이트라 그쪽에 우리 링크를 붙이지 않는다. 여기서 소개만 한다.
+export const siteCategories = [
+  { slug: "business", label: "웹솔루션·사업", description: "홈페이지·자동화·명함 제작과 사업자 실무를 돕는 사이트" },
+  { slug: "money", label: "생활비·부업", description: "공과금·물가·구독료·서식처럼 생활비를 아끼고 부수입을 만드는 사이트" },
+  { slug: "home", label: "집·이사·수리", description: "이사 준비, 입주, 집수리와 출장 서비스를 다루는 사이트" },
+  { slug: "tech", label: "가전·IT", description: "가전·노트북·스피커·소프트웨어·VPN을 비교하고 고르는 사이트" },
+  { slug: "travel", label: "여행", description: "국내·일본 여행지와 여행 할인, 반려견 동반 여행을 다루는 사이트" },
+  { slug: "care", label: "건강·반려·선물", description: "영양제·건강 습관·반려동물·선물·책을 다루는 사이트" },
+  { slug: "tools", label: "무료 도구", description: "가입 없이 바로 쓰는 사진·영수증·사주 도구" },
+] as const;
+export type SiteCategorySlug = typeof siteCategories[number]["slug"];
+
 export type SiteNode = {
-  id: string;
-  name: string;
-  domain: string;
-  href: string;
-  group: "content" | "tool" | "partner";
-  summary: string;
-  detail: string;
-  ownership: "자사 운영" | "공동 운영";
+  id: string; name: string; domain: string; href: string; category: SiteCategorySlug;
+  ownership: "자사 운영" | "공동 운영" | "제작 지원";
+  summary: string; intro: string; audience: string; highlights: string[]; image: string;
 };
 
-export const siteGroups = {
-  content: { label: "콘텐츠", note: "생활 정보를 쌓아가는 사이트" },
-  tool: { label: "도구", note: "가입 없이 바로 쓰는 웹 도구" },
-  partner: { label: "공동 운영", note: "다른 곳과 함께 만드는 사이트" },
-} as const;
-
 export const siteRoot = {
-  name: "애드블스 블로그",
+  name: "애드블스",
   domain: "adbles.com",
   href: "/",
-  summary: "퇴직 이후의 생활비, 지원제도, 새 일과 건강을 다루는 본 사이트입니다.",
+  summary: "온라인광고대행·검색형 홈페이지·업무 자동화 컨설팅을 하는 웹솔루션 회사의 본 사이트입니다.",
 } as const;
 
 export const siteNodes: readonly SiteNode[] = [
-  {
-    id: "isatips",
-    name: "이사준비백서",
-    domain: "isatips.adbles.com",
-    href: "https://isatips.adbles.com/",
-    group: "content",
-    summary: "이사 준비부터 입주·정착까지의 생활정보",
-    detail: "견적 비교, 포장이사, 입주청소, 가전 이전설치처럼 이사할 때 한 번씩 막히는 문제를 순서대로 정리합니다.",
-    ownership: "자사 운영",
-  },
-  {
-    id: "proshot",
-    name: "ProShot AI 사진 스튜디오",
-    domain: "proshot.adbles.com",
-    href: "https://proshot.adbles.com/",
-    group: "tool",
-    summary: "휴대폰 셀카를 증명사진·프로필 사진으로",
-    detail: "정면 셀카 한 장으로 증명사진, 비즈니스 헤드샷, 스튜디오 프로필을 무료로 만듭니다. 여권과 공식 신분증은 해당 기관 규격을 따로 확인하세요.",
-    ownership: "자사 운영",
-  },
-  {
-    id: "myreceipt",
-    name: "영수증 정리도우미",
-    domain: "myreceipt.adbles.com",
-    href: "https://myreceipt.adbles.com/",
-    group: "tool",
-    summary: "영수증 사진을 A4 한 장으로",
-    detail: "영수증 사진을 여러 장 올리면 가게명·날짜·금액을 정리하고 합계를 낸 뒤 A4 크기 PDF로 저장합니다.",
-    ownership: "자사 운영",
-  },
-  {
-    id: "vpn",
-    name: "VPN 비교",
-    domain: "vpn.adbles.com",
-    href: "https://vpn.adbles.com/",
-    group: "tool",
-    summary: "공용 와이파이에서 쓸 VPN 고르기",
-    detail: "노로그 정책과 독립 감사 여부, 서버 위치, 자동 갱신 요금을 기준으로 견주어 봅니다. 제휴 링크가 포함될 수 있습니다.",
-    ownership: "자사 운영",
-  },
-  {
-    id: "batterycall",
-    name: "바로배터리",
-    domain: "batterycall.kr",
-    href: "https://batterycall.kr/",
-    group: "content",
-    summary: "출장 배터리 교체를 차종·지역별로",
-    detail: "시동이 안 걸릴 때 차를 세워 둔 자리로 부르는 출장 교체 안내입니다. 차종별 배터리 규격과 지역별 비용을 정리합니다.",
-    ownership: "자사 운영",
-  },
-  {
-    id: "japantravel",
-    name: "일본여행 준비",
-    domain: "japan.noluga.com",
-    href: "https://japan.noluga.com/",
-    group: "content",
-    summary: "일본여행 준비물과 도시별 정보",
-    detail: "준비물 체크리스트부터 도쿄·오사카·후쿠오카의 교통, 관광지 예약, eSIM과 환전까지 출발 전에 확인할 것을 순서대로 정리합니다.",
-    ownership: "자사 운영",
-  },
-  {
-    id: "suriwiki",
-    name: "수리위키",
-    domain: "suriwiki.com",
-    href: "https://suriwiki.com/",
-    group: "partner",
-    summary: "지역별 집수리 시공 사례와 견적",
-    detail: "누수, 배수구, 창호, 전기, 도배 같은 집수리 항목을 지역별로 찾아봅니다. 애드블스가 다른 운영자와 함께 만드는 사이트입니다.",
-    ownership: "공동 운영",
-  },
+  { id: "web", name: "애드블스 홈페이지 제작", domain: "web.adbles.com", href: "https://web.adbles.com/", category: "business", ownership: "자사 운영", summary: "업종별 템플릿으로 만드는 검색형 홈페이지·랜딩페이지", intro: "검색에 노출되도록 구조를 잡은 홈페이지와 랜딩페이지를 업종별 템플릿으로 만드는 신청 사이트입니다. 템플릿을 고르고 신청서를 남기면 제작이 시작됩니다.", audience: "홈페이지가 없거나, 있어도 검색에 나오지 않아 문의가 들어오지 않는 사장님", highlights: ["업종별 템플릿 84종 미리보기","페이지 5개와 게시판 1개가 기본 구성","랜딩페이지 단독 제작도 신청 가능"], image: "/site-previews/web-adbles-com.webp" },
+  { id: "auto", name: "애드블스 업무자동화", domain: "auto.adbles.com", href: "https://auto.adbles.com/", category: "business", ownership: "자사 운영", summary: "작은 회사 맞춤 업무자동화와 24시간 AI 상담 챗봇", intro: "작은 회사와 자영업 업장에 맞춘 업무자동화 프로그램과 홈페이지용 AI 상담 챗봇을 만드는 상담 사이트입니다. 진단부터 인수인계까지의 진행 순서를 안내합니다.", audience: "배차·견적·발주·정산을 엑셀과 전화로 처리하느라 시간이 새는 회사", highlights: ["홈페이지 24시간 AI 상담 챗봇","물류 배차·견적·발주·정산 자동화","진단부터 인수인계까지 보통 3~5주"], image: "/site-previews/auto-adbles-com.webp" },
+  { id: "landing", name: "비즈헬프 모바일 명함·랜딩", domain: "landing.bizhelp.kr", href: "https://landing.bizhelp.kr/", category: "business", ownership: "자사 운영", summary: "모바일 명함(디지털 명함)과 랜딩페이지 제작", intro: "모바일 명함과 랜딩페이지를 사업에 맞게 만들어 QR로 바로 공유할 수 있게 해 주는 제작 사이트입니다. 업종별 실제 디자인 예시를 보고 문의할 수 있습니다.", audience: "종이 명함 대신 링크 하나로 회사를 소개하고 싶은 분", highlights: ["업종별 디자인 예시","QR로 바로 공유","기본 페이지 69,000원부터"], image: "/site-previews/landing-bizhelp-kr.webp" },
+  { id: "bizhelp", name: "비즈헬프", domain: "bizhelp.kr", href: "https://bizhelp.kr/", category: "business", ownership: "자사 운영", summary: "소상공인·1인사업자 실무 가이드와 계산기", intro: "사업자등록, 부가세, 종합소득세, 4대보험, 정부지원금 절차를 공식 자료와 기준일로 정리하는 사업자 실무 사이트입니다. 사업자 상태 조회와 세금·주휴수당·퇴직금 계산기를 가입 없이 씁니다.", audience: "처음 사업을 시작했거나 세금·신고 일정을 혼자 챙기는 1인 사업자", highlights: ["사업자 등록·신고 절차 정리","사업자 상태 조회","세금·주휴수당·퇴직금 계산기"], image: "/site-previews/bizhelp-kr.webp" },
+  { id: "localbridge", name: "로컬브릿지", domain: "local.bizhelp.kr", href: "https://local.bizhelp.kr/", category: "business", ownership: "자사 운영", summary: "우리 동네 생활 업체를 이어 주는 지역 플랫폼", intro: "동네 이름으로 집수리·생활 업체를 찾고 가까운 업체와 이어 주는 지역 골목상권 연계 플랫폼입니다. 천안부터 열었습니다.", audience: "가까운 동네 업체를 찾는 주민, 동네 손님을 만나고 싶은 사장님", highlights: ["동네 이름으로 업체 찾기","집수리·생활 업체 연결","천안 지역부터 운영"], image: "/site-previews/local-bizhelp-kr.webp" },
+  { id: "jeakyung", name: "재경로지스", domain: "jeakyung.com", href: "https://jeakyung.com/", category: "business", ownership: "제작 지원", summary: "3PL 물류대행·신선식품 풀필먼트 기업 홈페이지", intro: "3PL 물류대행, 콜드체인·신선식품 풀필먼트, 보관물류, 기업운송을 하는 물류 회사의 홈페이지입니다. 회사 홈페이지와 사내 그룹웨어를 함께 쓰는 구조로 만들어졌습니다.", audience: "물류대행이나 신선식품 보관·배송을 맡길 곳을 찾는 기업", highlights: ["물류 서비스 소개와 상담","물류 소식·정보 게시판","사내 그룹웨어 연동"], image: "/site-previews/jeakyung-com.webp" },
+  { id: "income", name: "애드블스 인컴", domain: "income.adbles.com", href: "https://income.adbles.com/", category: "money", ownership: "자사 운영", summary: "제휴마케팅·쿠팡파트너스 온라인 부업 실전 정보", intro: "제휴마케팅과 쿠팡파트너스로 온라인 부업 수익을 시작하는 과정을 정리하는 블로그입니다.", audience: "블로그·SNS로 부수입을 만들어 보고 싶은 분", highlights: ["제휴마케팅 시작 방법","쿠팡파트너스 활용","블로그 수익 구조"], image: "/site-previews/income-adbles-com.webp" },
+  { id: "salim", name: "살림핀다", domain: "pinda.kr", href: "https://pinda.kr/", category: "money", ownership: "자사 운영", summary: "전기·가스·수도 요금 계산과 절약 안내", intro: "전기·도시가스·수도 요금을 공식 요금표로 직접 계산해 보고, 고지서 읽는 법과 감면 제도, 절약 방법을 근거와 함께 정리합니다.", audience: "고지서 금액이 왜 이렇게 나왔는지 궁금한 분", highlights: ["공과금 요금 계산기","고지서 읽는 법","감면 제도와 절약 방법"], image: "/site-previews/pinda-kr.webp" },
+  { id: "sise", name: "시세핀다", domain: "sise.pinda.kr", href: "https://sise.pinda.kr/", category: "money", ownership: "자사 운영", summary: "오늘 농산물·수산물·축산물 시세 조회", intro: "농산물·수산물·축산물 시세를 품목별로 확인하는 농식품 물가 조회 사이트입니다. 329개 품목·상품의 소매가를 평년과 비교합니다.", audience: "장보기 전에 오늘 물가를 확인하고 싶은 분", highlights: ["품목별 오늘 시세","평년 가격과 비교","329개 품목 소매가"], image: "/site-previews/sise-pinda-kr.webp" },
+  { id: "subscribe", name: "핀다구독", domain: "it.pinda.kr", href: "https://it.pinda.kr/", category: "money", ownership: "자사 운영", summary: "AI·OTT 구독료 비교와 할인 정보", intro: "AI 서비스와 OTT 구독료를 공식 요금과 비교하고 할인 정보를 정리하는 사이트입니다.", audience: "여러 구독을 쓰면서 더 내고 있지 않은지 확인하고 싶은 분", highlights: ["AI 서비스 구독료 비교","OTT 요금 비교","구독 할인 정보"], image: "/site-previews/it-pinda-kr.webp" },
+  { id: "form", name: "프리라이프폼", domain: "form.pinda.kr", href: "https://form.pinda.kr/", category: "money", ownership: "자사 운영", summary: "계약서·이력서 등 238종 무료 서식 다운로드", intro: "계약서, 이력서, 근로계약서, 내용증명 등 238종 서식을 한글(HWP)·워드·엑셀로 받는 무료 서식 사이트입니다. 회원가입 없이 미리보기 후 바로 받습니다.", audience: "급하게 계약서나 서식이 필요한 직장인·사업자", highlights: ["238종 서식","HWP·워드·엑셀 형식","가입 없이 다운로드"], image: "/site-previews/form-pinda-kr.webp" },
+  { id: "tipspedia", name: "팁스피디아", domain: "tipspedia.kr", href: "https://tipspedia.kr/", category: "money", ownership: "자사 운영", summary: "환급금·환불·보상 기준 등 생활정보 뉴스룸", intro: "숨은 환급금 조회, 소비자 환불·보상 기준, 보이스피싱 피해 대처, 무인민원 발급 같은 생활 정보를 공식 출처로 정리하고 무료 생활 도구를 함께 둔 사이트입니다.", audience: "생활 속 돈 문제를 공식 기준으로 확인하고 싶은 분", highlights: ["숨은 환급금 조회 안내","환불·보상 기준","무료 생활 도구"], image: "/site-previews/tipspedia-kr.webp" },
+  { id: "moneytalk", name: "머니생활톡", domain: "talk.tipspedia.kr", href: "https://talk.tipspedia.kr/", category: "money", ownership: "자사 운영", summary: "금리·지원금·절세 생활 Q&A", intro: "금리, 지원금, 절세 같은 돈 관련 생활 문제를 공식 공시 기준일과 함께 Q&A로 정리하는 블로그입니다. 금융 자문이 아닌 정보 제공입니다.", audience: "돈 관련 궁금증을 질문·답 형식으로 빠르게 확인하고 싶은 분", highlights: ["금리·예적금 Q&A","지원금 정리","절세 정보"], image: "/site-previews/talk-tipspedia-kr.webp" },
+  { id: "hub", name: "알짜정보", domain: "hub.tipspedia.kr", href: "https://hub.tipspedia.kr/", category: "money", ownership: "자사 운영", summary: "여행·생활·재테크·건강 정보를 모은 허브", intro: "여행, 생활정보, 재테크, 건강, 리뷰 글을 한곳에 모은 팁스피디아 정보 허브 블로그입니다.", audience: "여러 생활 주제를 한곳에서 훑어보고 싶은 분", highlights: ["여행·생활 정보","재테크·건강 글","주제별 모아보기"], image: "/site-previews/hub-tipspedia-kr.webp" },
+  { id: "pindasite", name: "핀다 모아보기", domain: "site.pinda.kr", href: "https://site.pinda.kr/", category: "money", ownership: "자사 운영", summary: "핀다 사이트 전체를 화면과 함께 소개", intro: "공과금 계산, 구독·여행 할인, 사업 장부, 서평까지 핀다 이름으로 운영하는 사이트를 화면과 함께 소개하는 포털입니다.", audience: "핀다 사이트 중 필요한 곳을 찾는 분", highlights: ["핀다 사이트 전체 목록","사이트별 화면 미리보기","주제별 바로가기"], image: "/site-previews/site-pinda-kr.webp" },
+  { id: "ebook", name: "핀다북스", domain: "the.pinda.kr", href: "https://the.pinda.kr/", category: "money", ownership: "자사 운영", summary: "폰 하나로 시작하는 부업 전자책", intro: "스레드 쿠팡파트너스, 블로그 예약발행, AI 쇼츠 등 돈 들이지 않고 시작하는 부업을 해 본 순서대로 적은 전자책 사이트입니다. 앞부분을 미리 읽을 수 있습니다.", audience: "부업을 무엇부터 해야 할지 모르는 분", highlights: ["부업 전자책","실행 순서대로 정리","미리보기 제공"], image: "/site-previews/the-pinda-kr.webp" },
+  { id: "wpphone", name: "공폰워드프레스", domain: "w.pinda.kr", href: "https://w.pinda.kr/", category: "money", ownership: "자사 운영", summary: "안 쓰는 폰으로 워드프레스 서버 만들기", intro: "안 쓰는 안드로이드폰 한 대로 워드프레스 서버를 만들고 도메인과 HTTPS까지 연결하는 과정을 처음부터 끝까지 정리한 따라하기 사이트입니다.", audience: "서버비 없이 개인 홈페이지를 직접 운영해 보고 싶은 분", highlights: ["안드로이드폰 서버 구축","도메인 연결","HTTPS 설정"], image: "/site-previews/w-pinda-kr.webp" },
+  { id: "isatips", name: "이사준비백서", domain: "isatips.adbles.com", href: "https://isatips.adbles.com/", category: "home", ownership: "자사 운영", summary: "이사 준비부터 입주·정착까지 생활정보", intro: "포장이사 견적, 원룸이사, 입주청소, 에어컨·TV 이전설치, 전입신고와 지역별 이사까지 실제 준비에 필요한 정보를 정리합니다.", audience: "이사 날짜를 잡고 무엇부터 해야 할지 막막한 분", highlights: ["포장이사 견적 비교","입주청소·이전설치","전입신고와 지역별 이사"], image: "/site-previews/isatips-adbles-com.webp" },
+  { id: "nicein", name: "나이스인", domain: "nicein.kr", href: "https://nicein.kr/", category: "home", ownership: "자사 운영", summary: "입주·이사·집 꾸미기 실전 가이드", intro: "입주 전 하자 점검, 이사 준비, 원룸 꾸미기, 수납 정리, 가전·가구 고르는 기준까지 집에 관한 정보를 순서대로 정리합니다.", audience: "새 집 입주를 앞두고 점검·꾸미기를 준비하는 분", highlights: ["입주 전 하자 점검","원룸 꾸미기·수납 정리","가전·가구 고르는 기준"], image: "/site-previews/nicein-kr.webp" },
+  { id: "fix", name: "수리핀다", domain: "fix.pinda.kr", href: "https://fix.pinda.kr/", category: "home", ownership: "자사 운영", summary: "집수리 셀프시공 50가지 난이도·비용 비교", intro: "커튼봉, 수전, 도어락, 뽁뽁이까지 집수리 50가지를 난이도, 소요 시간, 셀프 재료비와 업체 비용으로 비교하고 순서도와 준비물 규격을 한 페이지에 정리합니다.", audience: "업체를 부를지 직접 고칠지 고민하는 분", highlights: ["집수리 50가지 비교","셀프 재료비 vs 업체 비용","준비물 규격과 순서도"], image: "/site-previews/fix-pinda-kr.webp" },
+  { id: "suriwiki", name: "수리위키", domain: "suriwiki.com", href: "https://suriwiki.com/", category: "home", ownership: "공동 운영", summary: "지역별 집수리 시공 사례와 견적", intro: "누수, 배수구, 창호, 전기, 도배 같은 집수리 항목을 지역별로 찾아보는 사이트입니다. 애드블스가 다른 운영자와 함께 만듭니다.", audience: "우리 동네에서 집수리 업체를 찾는 분", highlights: ["누수·배수구·창호·전기·도배","지역별 시공 사례","사진으로 진단 문의"], image: "/site-previews/suriwiki-com.webp" },
+  { id: "batterycall", name: "배터리콜", domain: "batterycall.kr", href: "https://batterycall.kr/", category: "home", ownership: "공동 운영", summary: "대구·구미·칠곡·경산 자동차 출장 배터리 교체", intro: "시동이 안 걸릴 때 차가 있는 곳으로 부르는 출장 배터리 교체 서비스 사이트입니다. 차종·연식과 증상을 문자로 보내면 제품·총비용·방문 일정을 안내받습니다.", audience: "대구·구미·칠곡·경산에서 갑자기 차 시동이 안 걸린 분", highlights: ["출장 배터리 교체","차종·연식별 안내","문자로 견적 문의"], image: "/site-previews/batterycall-kr.webp" },
+  { id: "gajun", name: "가전비교연구소", domain: "gajun.kr", href: "https://gajun.kr/", category: "tech", ownership: "자사 운영", summary: "판매량 TOP3 가전을 구매후기로 비교", intro: "판매량 상위 가전의 구매후기를 항목별로 집계해 비교하고, 공식 자료로 관리법과 전기요금을 정리합니다. 카테고리별 랭킹과 구매가이드가 있습니다.", audience: "가전을 살 때 후기와 유지비까지 따져 보고 싶은 분", highlights: ["카테고리별 판매량 랭킹","구매후기 항목별 집계","전기요금·관리법"], image: "/site-previews/gajun-kr.webp" },
+  { id: "gajunpinda", name: "핀다 가전리뷰", domain: "gajun.pinda.kr", href: "https://gajun.pinda.kr/", category: "tech", ownership: "자사 운영", summary: "많이 팔리는 가전의 장단점 분석", intro: "로봇청소기, 공기청정기, 에어프라이어처럼 많이 팔리는 가전을 판매량 TOP3로 골라 구매 후기에서 반복되는 장단점과 비슷한 모델과의 차이를 정리합니다.", audience: "후보 모델 두세 개를 놓고 고민 중인 분", highlights: ["판매량 TOP3","반복되는 장단점","비슷한 모델 비교"], image: "/site-previews/gajun-pinda-kr.webp" },
+  { id: "notebook", name: "노트북피디아", domain: "notebook.tipspedia.kr", href: "https://notebook.tipspedia.kr/", category: "tech", ownership: "자사 운영", summary: "용도·예산별 노트북 고르기", intro: "용도와 예산에 맞는 노트북을 제조사 공식 사양으로 비교해 고르는 법을 정리합니다.", audience: "업무·학업용 노트북을 고르는 분", highlights: ["용도별 추천 기준","예산별 비교","공식 사양 기준"], image: "/site-previews/notebook-tipspedia-kr.webp" },
+  { id: "speaker", name: "스피커매니아", domain: "spekers.co.kr", href: "https://spekers.co.kr/", category: "tech", ownership: "자사 운영", summary: "스피커·사운드바 선택과 연결 문제 해결", intro: "스피커와 사운드바 선택, 연결, 배치 문제 해결법을 공식 사양과 검증 가능한 자료로 정리하는 블로그입니다.", audience: "TV·PC 소리를 더 좋게 만들고 싶은 분", highlights: ["스피커·사운드바 고르기","연결 문제 해결","배치 방법"], image: "/site-previews/spekers-co-kr.webp" },
+  { id: "soft", name: "소프트 다이소", domain: "soft.pinda.kr", href: "https://soft.pinda.kr/", category: "tech", ownership: "자사 운영", summary: "무료 소프트웨어 공식 다운로드 모음", intro: "브라우저, 압축, 백신, 동영상, 이미지, 문서, 개발 도구를 모았습니다. 설치 파일은 올리지 않고 개발사 공식 페이지로만 연결합니다.", audience: "필요한 무료 프로그램을 안전한 곳에서 받고 싶은 분", highlights: ["분야별 무료 프로그램","개발사 공식 페이지 연결","설치 파일 직접 배포 안 함"], image: "/site-previews/soft-pinda-kr.webp" },
+  { id: "vpn", name: "VPN 비교", domain: "vpn.adbles.com", href: "https://vpn.adbles.com/", category: "tech", ownership: "자사 운영", summary: "유료 VPN 가격·갱신가·환불 기준 비교", intro: "유료 VPN을 가격, 갱신가, 동시 접속 기기 수, 환불 기간 기준으로 비교합니다. 제휴 링크가 포함될 수 있습니다.", audience: "공용 와이파이나 해외에서 쓸 VPN을 고르는 분", highlights: ["가격·갱신가 비교","동시 접속 기기 수","환불 기간 기준"], image: "/site-previews/vpn-adbles-com.webp" },
+  { id: "noluga", name: "놀러가", domain: "noluga.com", href: "https://noluga.com/", category: "travel", ownership: "자사 운영", summary: "63개 지역 여행지를 상황별로 고르기", intro: "제주, 부산, 서울, 강릉, 경주, 여수 등 63개 지역 여행지를 비 올 때, 아이와, 무료주차, 애견동반 같은 상황별로 골라 주고 지역별 숙소와 주차 팁을 정리합니다.", audience: "여행지를 상황에 맞게 빠르게 고르고 싶은 분", highlights: ["63개 지역","상황별 여행지","숙소·주차 팁"], image: "/site-previews/noluga-com.webp" },
+  { id: "japan", name: "일본여행 준비", domain: "japan.noluga.com", href: "https://japan.noluga.com/", category: "travel", ownership: "자사 운영", summary: "일본여행 준비물 체크리스트와 도시별 정보", intro: "일본여행 준비물 체크리스트부터 도쿄·오사카·후쿠오카 도시별 교통, 관광지 예약, 할인, eSIM과 환전까지 출발 전에 확인할 것을 정리합니다.", audience: "일본여행 출발 전 준비를 빠짐없이 하고 싶은 분", highlights: ["준비물 체크리스트","도시별 교통","eSIM·환전"], image: "/site-previews/japan-noluga-com.webp" },
+  { id: "cheonan", name: "천안놀러가", domain: "cheonan.noluga.com", href: "https://cheonan.noluga.com/", category: "travel", ownership: "자사 운영", summary: "천안 숙소·주말 놀거리 로컬 가이드", intro: "천안 성성·두정·신부·불당 핫플과 숙소 가격비교, 주말 놀거리와 맛집 정보를 전하는 로컬 가이드입니다.", audience: "천안에서 주말을 보내거나 숙소를 찾는 분", highlights: ["동네별 핫플","숙소 가격비교","주말 놀거리·맛집"], image: "/site-previews/cheonan-noluga-com.webp" },
+  { id: "travelsale", name: "여행할인백과", domain: "travel.tipspedia.kr", href: "https://travel.tipspedia.kr/", category: "travel", ownership: "자사 운영", summary: "국가·도시별 항공권 특가와 숙소 할인", intro: "국가와 도시별 항공권 특가, 숙소 할인, 투어·입장권, 여행 준비정보와 할인쿠폰을 최신 순으로 정리합니다.", audience: "여행 경비를 줄이고 싶은 분", highlights: ["항공권 특가","숙소·투어 할인","할인쿠폰 최신순"], image: "/site-previews/travelcoupon-tipspedia-kr.webp" },
+  { id: "tripcoupon", name: "핀다여행쿠폰", domain: "trip.pinda.kr", href: "https://trip.pinda.kr/", category: "travel", ownership: "자사 운영", summary: "호텔·항공권·투어·eSIM 할인코드 모음", intro: "아고다, 트립닷컴, 클룩 등 호텔·항공권·투어·eSIM·렌터카 할인코드와 여행 쿠폰, 특가 프로모션을 조건과 기간까지 모아 정리합니다.", audience: "예약 전에 쓸 수 있는 할인코드를 찾는 분", highlights: ["여행 할인코드표","조건·기간 정리","특가 프로모션"], image: "/site-previews/trip-pinda-kr.webp" },
+  { id: "atttrip", name: "아토트립", domain: "atttrip.com", href: "https://www.atttrip.com/", category: "travel", ownership: "자사 운영", summary: "반려견 동반 여행지·숙소 안내", intro: "반려견과 함께 갈 수 있는 여행지, 숙소, 교통수단, 입장 기준과 안전 준비물을 안내하는 블로그입니다.", audience: "강아지와 함께 여행을 계획하는 보호자", highlights: ["반려견 동반 여행지","동반 숙소·교통","입장 기준과 준비물"], image: "/site-previews/atttrip-com.webp" },
+  { id: "nutrifit", name: "뉴트리핏", domain: "nutrifit.kr", href: "https://nutrifit.kr/", category: "care", ownership: "자사 운영", summary: "영양제 성분과 섭취 기준 정리", intro: "영양제 성분과 섭취 기준을 공식 자료로 확인하고, 내게 맞는 제품 고르는 법을 정리하는 건강 정보 사이트입니다.", audience: "영양제를 무엇을, 얼마나 먹어야 할지 궁금한 분", highlights: ["성분별 섭취 기준","공식 자료 근거","제품 고르는 법"], image: "/site-previews/nutrifit-kr.webp" },
+  { id: "todayhealth", name: "오늘건강노트", domain: "today.nutrifit.kr", href: "https://today.nutrifit.kr/", category: "care", ownership: "자사 운영", summary: "증상·생활 습관 중심의 쉬운 건강 정보", intro: "증상과 생활 습관 중심의 건강 정보를 식약처·질병관리청 등 공식 자료와 기준일로 정리하는 블로그입니다.", audience: "몸의 신호가 궁금해 먼저 찾아보는 분", highlights: ["증상별 정보","생활 습관","공식 자료 기준일"], image: "/site-previews/today-nutrifit-kr.webp" },
+  { id: "pet", name: "펫피디아", domain: "pet.tipspedia.kr", href: "https://pet.tipspedia.kr/", category: "care", ownership: "자사 운영", summary: "강아지·고양이 품종 백과와 놀이·건강 가이드", intro: "인기 견종·묘종 24종의 성격, 털 빠짐, 유전 질환부터 놀이와 사료 보관 기준까지 수의학·행동학 출처로 정리한 반려동물 백과입니다.", audience: "입양을 고민하거나 반려동물을 더 잘 돌보고 싶은 분", highlights: ["견종·묘종 24종 백과","놀이·노즈워크","사료 보관 기준"], image: "/site-previews/pet-tipspedia-kr.webp" },
+  { id: "present", name: "선물저널", domain: "present.tipspedia.kr", href: "https://present.tipspedia.kr/", category: "care", ownership: "자사 운영", summary: "관계별·예산별 선물 고르기", intro: "졸업, 크리스마스, 이직, 승진 선물을 관계별·예산별로 고르는 기준과 피해야 할 선물을 정리합니다.", audience: "누구에게 무엇을 줄지 고민 중인 분", highlights: ["관계별 선물","3만원 이하부터 10만원대","피해야 할 선물"], image: "/site-previews/present-tipspedia-kr.webp" },
+  { id: "book", name: "북핀다", domain: "book.pinda.kr", href: "https://book.pinda.kr/", category: "care", ownership: "자사 운영", summary: "베스트셀러 서평과 상황별 책 추천", intro: "베스트셀러 서평, 상황별 맞춤 도서 추천, 인기 자격증 수험서 비교로 내게 맞는 책을 찾도록 돕는 도서 큐레이션 사이트입니다.", audience: "다음에 읽을 책이나 수험서를 고르는 분", highlights: ["베스트셀러 서평","상황별 책 추천","수험서 비교"], image: "/site-previews/book-pinda-kr.webp" },
+  { id: "saju", name: "사주핀다AI", domain: "saju.pinda.kr", href: "https://saju.pinda.kr/", category: "tools", ownership: "자사 운영", summary: "AI 사주 풀이·무료 사주팔자", intro: "이름과 생년월일을 넣으면 사주팔자와 오행을 무료로 미리 보고, 고민에 맞는 AI 사주 선생님을 고를 수 있는 사주·운세 사이트입니다.", audience: "재미로 오늘의 운세나 궁합을 보고 싶은 분", highlights: ["무료 사주팔자·오행","60갑자 일주 도감","궁합 초대"], image: "/site-previews/saju-pinda-kr.webp" },
+  { id: "proshot", name: "ProShot AI 사진 스튜디오", domain: "proshot.adbles.com", href: "https://proshot.adbles.com/", category: "tools", ownership: "자사 운영", summary: "셀카 한 장으로 증명사진·프로필 사진", intro: "정면 셀카 한 장으로 증명사진, 비즈니스 헤드샷, 스튜디오 프로필을 만들고 인화용 시트로 정리합니다. 여권과 공식 신분증은 해당 기관 규격을 따로 확인하세요.", audience: "사진관에 갈 시간 없이 프로필 사진이 필요한 분", highlights: ["증명사진·여권사진","비즈니스 헤드샷","인화용 시트 자동 정리"], image: "/site-previews/proshot-adbles-com.webp" },
+  { id: "receipt", name: "영수증 정리도우미", domain: "myreceipt.adbles.com", href: "https://myreceipt.adbles.com/", category: "tools", ownership: "자사 운영", summary: "영수증 사진을 A4 한 장 PDF로", intro: "영수증 사진을 여러 장 올리면 가게명·날짜·금액을 정리하고 합계를 낸 뒤 A4 크기 PDF로 저장합니다.", audience: "경비 정산용 영수증을 매번 붙여 정리하는 직장인", highlights: ["영수증 사진 여러 장 처리","가게명·날짜·금액 정리","합계와 A4 PDF 저장"], image: "/site-previews/myreceipt-adbles-com.webp" },
 ];
+
+export const siteCategory = (slug: string) => siteCategories.find((c) => c.slug === slug);
+export const sitesIn = (slug: string) => siteNodes.filter((s) => s.category === slug);
+export const siteById = (id: string) => siteNodes.find((s) => s.id === id);
+export const sitePath = (s: SiteNode) => `/site/${s.category}/${s.id}`;

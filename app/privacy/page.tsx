@@ -11,6 +11,6 @@ export default function Privacy(){return <><InnerHeader path="/privacy" eyebrow=
   <h2>동의 안내와 맞춤 광고 선택</h2><p>광고가 활성화되면 관련 법령과 Google 정책상 필요한 지역의 방문자에게 Google이 지원하는 동의 안내를 제공하도록 설정합니다. 방문자는 <a href="https://adssettings.google.com/" target="_blank" rel="noreferrer">Google 광고 설정</a>에서 맞춤 광고 사용 여부를 관리할 수 있습니다. Google이 파트너 사이트의 정보를 사용하는 방식은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noreferrer">Google 파트너 사이트의 데이터 사용 안내</a>에서 확인할 수 있습니다.</p>
   <h2>방문 통계(Google Analytics)</h2><p>사이트는 방문 통계와 콘텐츠 개선을 위해 Google Analytics(GA4)를 사용할 수 있습니다. 쿠키와 IP 주소 등 기기 식별 정보가 수집될 수 있으며, 방문자는 브라우저 설정 또는 <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer" target="_blank">Google Analytics 차단 부가기능</a>으로 수집을 거부할 수 있습니다.</p>
   <h2>외부 링크와 영상</h2><p>공공기관 원문, 위키백과와 YouTube 영상 등 외부 서비스로 이동하거나 영상을 재생하면 해당 서비스의 개인정보처리방침과 쿠키 정책이 적용될 수 있습니다. 영상은 가능한 경우 개인정보 보호 강화 주소를 사용하고 자동 재생하지 않습니다.</p>
-  <h2>문의와 권리 행사</h2><p>개인정보 처리, 쿠키 또는 이 방침에 관한 문의는 <a href="mailto:master@adbles.com">master@adbles.com</a>으로 보낼 수 있습니다. 문의 내용에 불필요한 주민등록번호, 계좌번호, 건강정보 등 민감한 정보는 포함하지 마세요.</p>
+  <h2>문의와 권리 행사</h2><p>개인정보 처리, 쿠키 또는 이 방침에 관한 문의는 <a href="mailto:contact@adbles.com">contact@adbles.com</a>으로 보낼 수 있습니다. 문의 내용에 불필요한 주민등록번호, 계좌번호, 건강정보 등 민감한 정보는 포함하지 마세요.</p>
   <h2>방침 변경</h2><p>새로운 분석·광고·회원 기능을 도입하거나 처리 항목이 달라지면 이 페이지의 내용과 시행일을 갱신합니다. 중요한 변경은 적용 전에 쉽게 확인할 수 있는 방법으로 알립니다.</p>
 </main><SiteFooter/></>}

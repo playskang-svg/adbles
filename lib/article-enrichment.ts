@@ -77,6 +77,11 @@ const slugResources:Record<string,{links?:Array<{label:string;url:string}>;image
   "vibe-coding-bootcamp-15":{links:[{label:"원본 영상 2:50:19 구간부터 보기 (조코딩 JoCoding)",url:"https://www.youtube.com/watch?v=P3jFI-VpyLg&t=10219s"},{label:"조코딩 1인 창업가 부트캠프 강의 자료",url:"https://jocoding.net/productbuilder"},{label:"조코딩 주차별 편집본 재생목록",url:"https://www.youtube.com/playlist?list=PLU9-uwewPMe27GtNWsIorePtRO_3vwidD"}]},
 };
 
+// 썸네일 파일을 같은 이름으로 바꾸면 브라우저가 1년 캐시(immutable)로 옛 그림을 계속 보여 준다.
+// 이미지를 교체할 때마다 이 값을 올린다.
+export const THUMB_VERSION = "20261217";
+export const withAssetVersion = (html: string) => html.replace(/(\/article-(?:thumbnails|images)\/[^"'?\s)]+\.(?:webp|jpg|png))(?=["'\s)])/g, `$1?v=${THUMB_VERSION}`);
+
 type ThumbnailImage = { file: string; description: string; width: number; height: number };
 
 const thumbnailCatalog: readonly ThumbnailImage[] = [
@@ -182,7 +187,7 @@ export function pickThumbnail(post: ThumbnailPost) {
 export function getThumbnailSeo(post: ThumbnailPost & Pick<Post, "title">): ThumbnailSeo {
   const { image } = pickThumbnail(post);
   return {
-    src: `/article-thumbnails/${image.file}`,
+    src: `/article-thumbnails/${image.file}?v=${THUMB_VERSION}`,
     alt: `${post.title} — ${image.description}`,
     width: image.width,
     height: image.height,

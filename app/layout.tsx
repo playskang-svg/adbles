@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
+import { ChatWidget } from "./components/ChatWidget";
+import { MascotTyper } from "./components/MascotTyper";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,13 +26,14 @@ export const metadata: Metadata = {
     },
   },
   icons: {
+    // 2026-12-17 파비콘을 'AD' 연결 마크로 교체(svg는 다크 모드에서 흰색). ?v= 는 브라우저 케시 갱신용.
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/brand-mark-v2.png", type: "image/png" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=20261217", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg?v=20261217", type: "image/svg+xml" },
+      { url: "/icon-192.png?v=20261217", type: "image/png", sizes: "192x192" },
     ],
-    shortcut: "/favicon.ico",
-    apple: "/brand-mark-v2.png",
+    shortcut: "/favicon.ico?v=20261217",
+    apple: { url: "/apple-touch-icon.png?v=20261217", sizes: "180x180" },
   },
   openGraph: {
     title: SITE_NAME,
@@ -134,7 +137,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>{children}<ChatWidget /><MascotTyper /></body>
     </html>
   );
 }

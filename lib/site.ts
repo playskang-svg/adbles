@@ -1,7 +1,7 @@
 export const SITE_URL = "https://adbles.com";
 export const SITE_NAME = "애드블스";
-export const SITE_TAGLINE = "검색에 강한 웹솔루션 파트너";
-export const SITE_DESCRIPTION = `${SITE_NAME} — 온라인광고대행, 검색형 홈페이지(맞춤형 그룹웨어), 업무 자동화 컨설팅을 제공하는 웹솔루션 회사. 퇴직·생활 정보 매거진도 함께 운영합니다`;
+export const SITE_TAGLINE = "마케팅 웹솔루션 파트너";
+export const SITE_DESCRIPTION = `${SITE_NAME} — 온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 제공하는 웹솔루션 회사. 퇴직·생활 정보 매거진도 함께 운영합니다`;
 export const COMPANY_NAME = "애드블스";
 export const COMPANY_URL = "https://adbles.com";
 // 기존 퇴직·생활 정보 글은 매거진 이름으로 이어서 운영한다(주소·글은 그대로).

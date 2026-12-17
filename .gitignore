@@ -40,3 +40,9 @@ yarn-error.log*
 /work/
 settings.json
 wrangler.json
+
+# 2026-12-17 로컬 상태·백업·내부 운영 문서(공개 저장소라 올리지 않음)
+.wrangler/
+*.bak_*
+_company/_shared/launch-*.md
+_company/_shared/sites.json

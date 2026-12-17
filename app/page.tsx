@@ -3,8 +3,14 @@ import Link from "next/link";
 import { getPublishedPosts } from "../lib/repository";
 import { Brand, PortalNav, SiteFooter } from "./components/SiteChrome";
 import { MobileMenu } from "./components/MobileMenu";
+import { MascotTip } from "./components/Mascot";
+import { SitePopup, type PopupDoc } from "./components/SitePopup";
+import { Reveal } from "./components/Reveal";
 import { ArticleThumbnail } from "./components/ArticleMedia";
 import { HeroVideo } from "./components/HeroVideo";
+import { HxStats } from "./components/HxStats";
+import { HxSteps } from "./components/HxSteps";
+import { siteNodes } from "../lib/site-map";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
 import { solutions } from "../lib/solutions";
 import { blogTopics, SOLUTION_CATEGORY, topicHref } from "../lib/blog";
@@ -14,7 +20,7 @@ import { blogTopics, SOLUTION_CATEGORY, topicHref } from "../lib/blog";
 // 연혁·파트너·대표 인사말·오시는 길은 확인된 자료가 생기면 넣는다(지어서 쓰지 않는다).
 
 export const metadata: Metadata = {
-  title: { absolute: "애드블스 | 온라인광고대행·검색형 홈페이지·자동화 컨설팅" },
+  title: { absolute: "애드블스 | 온라인·SNS광고대행·웹사이트 제작·자동화 컨설팅" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
@@ -34,6 +40,49 @@ const audiences = [
   { tag: "BRAND", title: "온라인 판매·브랜드", pain: "광고비는 늘어나는데 어떤 채널이 매출을 만드는지 모를 때", fit: ["ads", "automation"] },
 ] as const;
 
+// 핵심 가치 아래 흐르는 템플릿 띠: web.adbles.com 업종별 템플릿 84종 중 24개(첫 화면 캡처, public/template-strip).
+const TEMPLATE_TOTAL = 84;
+const templateStrip: [slug: string, name: string, kind: string][] = [
+  ["clinic-landing", "맑은숲연합의원", "병원"], ["p-dining", "결 GYEOL", "레스토랑"], ["edu-academy", "한수학 학원", "학원"], ["p-poolvilla", "해담 풀빌라", "숙박"],
+  ["corp-tech", "넥스트웨이브", "기업"], ["beauty-salon", "헤어 아뜰리에 결", "미용실"], ["p-corp-tax", "세움 세무회계", "세무"], ["food-cafe", "모퉁이 베이커리", "카페"],
+  ["p-vet", "꼬리별 동물병원", "동물병원"], ["store-multi", "한결 인테리어", "인테리어"], ["p-nail", "누니 네일앤래쉬", "네일"], ["clinic-oriental", "본디한의원", "한의원"],
+  ["p-fashion", "MAISON ODE", "패션"], ["staff-agency", "든든인력개발", "인력"], ["p-spa", "숨 스파 & 에스테틱", "스파"], ["shop-farm", "들녘상회", "쇼핑몰"],
+  ["biz-quote-landing", "한결비즈파트너스", "견적 랜딩"], ["p-interior", "결 스튜디오", "스튜디오"], ["store-phone", "바로폰", "휴대폰 매장"], ["p-hair", "살롱 드 결", "헤어"],
+  ["pro-multi", "바른길 세무", "전문직"], ["p-academy", "다온 수학", "교육"], ["p-bar", "밤의 서재", "바"], ["shop-beauty", "클리어랩", "뷰티몰"],
+];
+
+// 명함 주문 띠배너: web.adbles.com/print(명함 자동주문, 별도 지시서)가 열리면 true 로 바꾼다. 그 전에는 404로 보내지 않도록 꺼 둔다.
+const PRINT_BANNER_ON = false;
+const PRINT_URL = "https://web.adbles.com/print";
+
+// 첫 화면 핵심 3축(2026-12-17 가격표, 부가세 별도·런칭 프로모션 할인가). 결제 금액의 원본은 web.adbles.com 주문 화면이다.
+const coreServices = [
+  {
+    no: "01", eyebrow: "개발비 0원", tint: "#eaf1fb", title: "웹사이트 제작·리뉴얼", href: "https://web.adbles.com/#plans", external: true,
+    image: "/hero-images/hero2.jpg", imageAlt: "듀얼 모니터로 반응형 홈페이지 화면을 작업하는 웹디자이너", pos: "62% 50%",
+    price: "월 19,000원~", priceNote: "개발비 0원 · 1년 선결제",
+    body: "업종별 템플릿 84종으로 검색에 나오는 웹사이트를 만들고, 오래된 사이트는 주소와 글을 살려 새로 만듭니다.",
+    tags: ["기본형 월 19,000원", "프리미엄 월 49,000원", "SEO·맞춤 도메인"],
+    cta: "요금 보고 신청하기",
+  },
+  {
+    no: "02", eyebrow: "시중 대비 70% 할인", tint: "#efebf9", title: "맞춤형 ERP·그룹웨어", href: "/solutions/homepage/groupware", external: false,
+    image: "/hero-images/hero1.jpg", imageAlt: "회의실 화면에 띄운 업무 대시보드를 보며 이야기하는 직원들", pos: "50% 40%",
+    price: "초기 90만 원~ + 월 5만 원", priceNote: "착수금 50% 후 진행",
+    body: "전자결재·게시판·사내레터·회사 이메일을 우리 회사 일하는 순서대로 묶고, 쓰던 ERP·회계 프로그램과 이어 드립니다.",
+    tags: ["전자결재", "사내레터·게시판", "회사 이메일 연동"],
+    cta: "그룹웨어 자세히 보기",
+  },
+  {
+    no: "03", eyebrow: "진단비 본 구축 시 차감", tint: "#fcefe3", title: "AI 업무자동화 컨설팅", href: "/solutions/automation", external: false,
+    image: "/hero-images/hero3.jpg", imageAlt: "노트북으로 업무 자동화 흐름을 설명하는 컨설턴트와 사장님", pos: "50% 50%",
+    price: "진단 99,000원~", priceNote: "구축 49만 원~ · 진단비는 본 구축 시 차감",
+    body: "문의 접수·견적·보고서처럼 매일 반복하는 일을 찾아, 핵심 업무 하나부터 자동화와 AI 챗봇으로 바꿉니다.",
+    tags: ["업무 진단·흐름도", "시범(PoC) 구축", "AI 상담 챗봇"],
+    cta: "자동화 자세히 보기",
+  },
+];
+
 const steps = [
   { title: "무료 진단", body: "지금 쓰는 광고 계정·홈페이지·업무 흐름을 먼저 봅니다." },
   { title: "설계 제안", body: "검색어·채널·자동화 우선순위와 범위, 일정을 정리해 드립니다." },
@@ -43,8 +92,23 @@ const steps = [
 
 const generalFaq: [string, string][] = [
   ["세 가지 서비스를 따로 맡겨도 되나요?", "네. 광고만, 홈페이지만, 자동화만 맡기셔도 됩니다. 필요한 경우에만 서로 연결해 설계합니다."],
-  ["상담은 어떻게 신청하나요?", "무료 상담 요청 페이지에 지금 상황을 남기시거나 master@adbles.com 으로 메일을 보내 주세요."],
+  ["상담은 어떻게 신청하나요?", "무료 상담 요청 페이지에 지금 상황을 남기시거나 contact@adbles.com 으로 메일을 보내 주세요."],
 ];
+
+// 메인 팝업: 솔루션 데이터(lib/solutions.ts)에서 그대로 가져온다. 새 안내를 띄우려면 id 를 바꿔 넣는다.
+const homepageSolution = solutions.find(s => s.slug === "homepage");
+const popupDocs: PopupDoc[] = homepageSolution ? [{
+  id: "homepage-groupware-2026-12b",
+  emoji: "🖥️",
+  title: "검색형 홈페이지·붙박이형 그룹웨어, 애드블스가 만듭니다",
+  image: "/article-thumbnails/solution-homepage.webp?v=20261217",
+  imageAlt: homepageSolution.imageAlt,
+  heading: "검색 데이터로 고객을 늘리고, 회사 시스템과 하나로 돌아가는 사이트",
+  lead: homepageSolution.summary,
+  points: [0, 1, 3, 4, 5].map(n => homepageSolution.includes[n]).filter(Boolean).map(i => `${i.title}: ${i.body.split(". ")[0].replace(/\.$/, "")}.`),
+  more: { href: "/solutions/homepage", label: "「웹사이트 제작」 솔루션 페이지" },
+  cta: { href: "/contact?service=consult", label: "무료 상담 요청하기" },
+}] : [];
 
 export default async function Home() {
   const allPosts = await getPublishedPosts();
@@ -52,11 +116,17 @@ export default async function Home() {
   const infoPosts = allPosts.filter((p) => p.category !== SOLUTION_CATEGORY);
   const faq: [string, string][] = [...generalFaq, ...solutions.flatMap((s) => s.faq)];
   const solutionBySlug = Object.fromEntries(solutions.map((s) => [s.slug, s]));
+  const stats = [
+    { value: TEMPLATE_TOTAL, suffix: "종", label: "업종별 홈페이지 템플릿", note: "병원·학원·매장·기업 등 바로 쓰는 디자인" },
+    { value: siteNodes.filter((s) => s.ownership === "자사 운영").length, suffix: "곳", label: "직접 만들고 운영하는 사이트", note: "개발 포트폴리오, 지금도 운영 중" },
+    { value: allPosts.length, suffix: "편", label: "검색용으로 쓴 공개 글", note: "이 사이트에 발행된 글 기준" },
+    { value: coreServices.length, suffix: "가지", label: "한 팀이 맡는 핵심 솔루션", note: "웹사이트 · ERP·그룹웨어 · AI 자동화" },
+  ];
 
   const jsonLd = {"@context":"https://schema.org","@graph":[
-    {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",description:"온라인광고대행·검색형 홈페이지(맞춤형 그룹웨어)·업무 자동화 컨설팅",url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/brand-mark-v2.png`},makesOffer:solutions.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.label,url:`${SITE_URL}/solutions/${s.slug}`}})),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"master@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
+    {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",description:"온라인·SNS광고대행·웹사이트 제작(검색형 홈페이지·랜딩페이지·상세페이지·붙박이형 그룹웨어)·업무 자동화 컨설팅",url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/brand-mark-v2.png`},makesOffer:solutions.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.label,url:`${SITE_URL}/solutions/${s.slug}`}})),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"contact@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
     {"@type":"WebSite","@id":`${SITE_URL}/#website`,url:SITE_URL,name:SITE_NAME,description:SITE_DESCRIPTION,publisher:{"@id":`${SITE_URL}/#organization`},inLanguage:"ko-KR",potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:`${SITE_URL}/search?q={search_term_string}`},"query-input":"required name=search_term_string"}},
-    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["온라인광고대행","검색형 홈페이지","그룹웨어","업무 자동화","AI 챗봇"]},
+    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["온라인광고대행","SNS광고대행","웹사이트 제작","검색형 홈페이지","랜딩페이지","상세페이지","그룹웨어","업무 자동화","AI 챗봇"]},
     {"@type":"FAQPage","@id":`${SITE_URL}/#faq`,mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}
   ]};
 
@@ -67,7 +137,7 @@ export default async function Home() {
       <header className="site-header">
         <Brand/>
         <PortalNav className="main-nav"/>
-        <div className="header-tools"><a className="tool-link" href="/contact?service=consult">무료 상담</a><a className="search-link" href="/search" aria-label="글 검색">검색 <span>⌕</span></a><MobileMenu/></div>
+        <div className="header-tools"><a className="search-link" href="/search" aria-label="글 검색">검색 <span>⌕</span></a><MobileMenu/></div>
       </header>
 
       <main id="main-content" className="hx">
@@ -80,15 +150,21 @@ export default async function Home() {
               <p className="hx-eyebrow">// ABOUT ADBLES</p>
               <h2 id="ov-title">광고, 홈페이지, 업무 자동화를<br/><em>하나의 흐름</em>으로 설계하는 웹솔루션 회사</h2>
             </div>
+            {/* 편지지에 손글씨로 쓴 소개 + 형광펜. 서비스·문의·바로가기는 아래 서비스/문의 섹션에 있어 뺐다.
+                손글씨 글꼴은 이 글에 쓰인 글자만 담은 파일(public/fonts/nanum-pen-letter.woff2)이라, 문구를 바꾸면 글꼴 파일도 다시 만든다. */}
             <div className="hx-overview-copy">
-              <p>고객이 검색하고, 광고를 보고, 홈페이지에 들어와 문의하고, 그 문의가 처리되기까지. 애드블스는 이 과정을 끊기지 않게 잇는 일을 합니다.</p>
-              <p>광고 따로, 홈페이지 따로, 사내 업무 따로 맡기다 보면 어디서 고객이 새는지 보이지 않습니다. 한 팀이 처음부터 끝까지 보고 설계합니다.</p>
-              <dl className="hx-overview-facts">
-                <div><dt>서비스</dt><dd>온라인광고대행 · 검색형 홈페이지·그룹웨어 · 자동화 컨설팅</dd></div>
-                <div><dt>문의</dt><dd><a href="mailto:master@adbles.com">master@adbles.com</a></dd></div>
-                <div><dt>바로가기</dt><dd><a href="https://web.adbles.com/">홈페이지 제작 web.adbles.com</a> · <a href="https://auto.adbles.com/">자동화 auto.adbles.com</a></dd></div>
-              </dl>
+              <article className="hx-letter hx-reveal" aria-label="애드블스 소개">
+                <p>고객이 검색하고, 광고를 보고, 홈페이지에서 문의하고, 그 문의가 처리되기까지.</p>
+                <p>애드블스는 이 과정을 <mark className="hx-hl" style={{ ["--hl-d" as string]: "0.35s" }}>끊기지 않게 잇는 일</mark>을 합니다.</p>
+                <p className="hx-letter-gap">광고·홈페이지·사내 업무를 따로 맡기면 <mark className="hx-hl" style={{ ["--hl-d" as string]: "1.05s" }}>어디서 고객이 새는지</mark> 보이지 않습니다.</p>
+                <p>그래서 <mark className="hx-hl" style={{ ["--hl-d" as string]: "1.75s" }}>한 팀이 처음부터 끝까지</mark> 보고 설계합니다.</p>
+                <p className="hx-letter-sign">— 애드블스 드림</p>
+              </article>
             </div>
+            {/* 넓은 화면: 제목 아래 빈 곳, 좁은 화면: 내용 맨 아래 */}
+            <MascotTip pose="wave" title="안녕하세요, 애디예요!" className="hx-overview-mascot">
+              광고를 보고 들어온 고객이 문의까지 오는 길, 어디서 끊기는지 같이 찾아 드릴게요. 궁금한 건 오른쪽 아래 <b>Ai애디</b>에게 물어보세요.
+            </MascotTip>
           </div>
         </section>
 
@@ -99,39 +175,64 @@ export default async function Home() {
             <h2 id="values-title">보이는 것보다, 문의로 이어지는 구조</h2>
             <div className="hx-values-grid">
               {values.map((v, i) => (
-                <div className="hx-value" key={v.code}>
+                <div className="hx-value" key={v.code} style={{ ["--hx-d" as string]: `${-i * 1.6}s` }}>
                   <code>0{i + 1} · {v.code}</code>
                   <h3>{v.title}</h3>
                   <p>{v.body}</p>
                 </div>
               ))}
             </div>
+            <HxStats stats={stats}/>
           </div>
+          <div className="hx-marquee" aria-label={`업종별 템플릿 ${TEMPLATE_TOTAL}종 미리보기`}>
+            <div className="hx-marquee-track">
+              {[0, 1].map((copy) => templateStrip.map(([slug, name, kind]) => (
+                <a key={`${copy}-${slug}`} className="hx-tpl" href={`https://web.adbles.com/templates/${slug}/`} target="_blank" rel="noopener" aria-hidden={copy === 1 || undefined} tabIndex={copy === 1 ? -1 : undefined}>
+                  <img src={`/template-strip/${slug}.webp`} alt={copy === 0 ? `${kind} 템플릿 예시: ${name}` : ""} width="320" height="200" loading="lazy" decoding="async"/>
+                  <span><em>{kind}</em>{name}</span>
+                </a>
+              )))}
+            </div>
+          </div>
+          <div className="hx-wrap hx-marquee-cta"><a href="https://web.adbles.com/#templates" target="_blank" rel="noopener">템플릿 {TEMPLATE_TOTAL}종 전체 보기 →</a></div>
         </section>
 
         {/* 3. 서비스 */}
         <section className="hx-services" aria-labelledby="solution-title">
           <div className="hx-wrap">
-            <div className="hx-head">
-              <div>
-                <p className="hx-eyebrow">// SERVICES</p>
-                <h2 id="solution-title">애드블스 웹솔루션</h2>
-              </div>
-              <p>찾아오게 하고(광고), 문의하게 하고(홈페이지), 그 뒤의 일은 자동으로(자동화). 필요한 것만 골라 맡기실 수 있습니다.</p>
+            {PRINT_BANNER_ON && (
+              <a className="hx-print-strip" href={PRINT_URL} target="_blank" rel="noopener">
+                <b>명함 100매 · 3일 제작</b>
+                <span>지금 주문하기 <span aria-hidden="true">→</span></span>
+              </a>
+            )}
+            {/* 2026-12-17: 애플 스토어식 카드(두 색 제목 · 글자 위 · 사진 아래 · 둥근 큰 카드 · 모바일 가로 넘기기) */}
+            <div className="hx-shelf-head">
+              <p className="hx-eyebrow">// SERVICES</p>
+              <h2 id="solution-title"><b>애드블스 핵심 솔루션 3가지.</b> <span>고객은 웹사이트로, 회사 일은 ERP·그룹웨어로, 반복 업무는 AI로.</span></h2>
             </div>
             <div className="hx-service-grid">
-              {solutions.map((s, i) => (
-                <a className="hx-service" href={`/solutions/${s.slug}`} key={s.slug}>
-                  <figure><img src={s.image} alt={s.imageAlt} width="1600" height="840" loading={i === 0 ? "eager" : "lazy"} decoding="async"/><span>0{i + 1}</span></figure>
+              {coreServices.map((s, i) => (
+                <a className="hx-service" href={s.href} key={s.no} style={{ ["--tint" as string]: s.tint }} {...(s.external ? { target: "_blank", rel: "noopener" } : {})}>
                   <div className="hx-service-body">
-                    <h3>{s.label}</h3>
-                    <p>{s.summary}</p>
-                    <ul>{s.includes.slice(0, 3).map((it) => <li key={it.title}>{it.title}</li>)}</ul>
-                    <strong>자세히 보기 <span aria-hidden="true">→</span></strong>
+                    <p className="hx-service-eyebrow">{s.no} · {s.eyebrow}</p>
+                    <h3>{s.title}</h3>
+                    <p className="hx-service-price"><b>{s.price}</b><small>{s.priceNote}</small></p>
+                    <p className="hx-service-desc">{s.body}</p>
+                    <p className="hx-service-tags">{s.tags.join(" · ")}</p>
                   </div>
+                  <figure><img src={s.image} alt={s.imageAlt} width="1600" height="840" loading={i === 0 ? "eager" : "lazy"} decoding="async" style={{ objectPosition: s.pos }}/></figure>
+                  <span className="hx-service-go" aria-hidden="true"><svg viewBox="0 0 36 36" width="36" height="36"><path d="M15.5 11.5 22 18l-6.5 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+                  <span className="sr-only">{s.cta}</span>
                 </a>
               ))}
             </div>
+            <p className="hx-service-legal">표시 금액은 시중 평균 대비 낮춘 런칭 프로모션 할인가이며 부가세 별도입니다. 회사 이메일 외부 유료 계정, AI 외부 API 토큰·서버 비용은 실비로 따로 듭니다. <a href="https://web.adbles.com/#plans" target="_blank" rel="noopener">전체 요금표 보기</a></p>
+            <a className="hx-service-sub" href="/solutions/ads">
+              <code>+ PLUS</code>
+              <span><b>온라인·SNS광고대행도 함께 맡습니다.</b> 네이버·구글·메타·당근 광고를 만든 웹사이트와 연결해, 클릭이 아니라 문의까지 추적합니다.</span>
+              <strong>광고대행 보기 <span aria-hidden="true">→</span></strong>
+            </a>
           </div>
         </section>
 
@@ -167,9 +268,8 @@ export default async function Home() {
               </div>
               <p>첫 진단은 무료입니다. 지금 상태를 보고, 무엇부터 바꾸면 좋을지 먼저 말씀드립니다.</p>
             </div>
-            <ol className="hx-steps">
-              {steps.map((s, i) => <li key={s.title}><span>STEP {String(i + 1).padStart(2, "0")}</span><b>{s.title}</b><p>{s.body}</p></li>)}
-            </ol>
+            <HxSteps steps={steps} />
+            <MascotTip pose="explain" side="right" className="mascot-on-dark">첫 진단은 무료예요. 어디서 막혔는지만 알려 주셔도 무엇부터 바꾸면 좋을지 같이 정리해 드려요.</MascotTip>
           </div>
         </section>
 
@@ -183,8 +283,8 @@ export default async function Home() {
               </div>
               <a className="hx-more" href={topicHref(SOLUTION_CATEGORY)}>모두 보기 →</a>
             </div>
-            <div className="newsroom-category-grid hx-post-grid">
-              {insightPosts.slice(0, 4).map((post) => (
+            <div className="newsroom-category-grid hx-post-grid is-3">
+              {insightPosts.slice(0, 6).map((post) => (
                 <article className="post-card" key={post.slug}>
                   <Link href={`/posts/${post.slug}`} className="post-card-link" style={{display: 'contents'}}>
                     <ArticleThumbnail post={post} variant="search" />
@@ -220,20 +320,11 @@ export default async function Home() {
               </div>
               <a className="hx-more" href="/blog">블로그 전체 보기 →</a>
             </div>
-            <p className="hx-blog-lead">생활·제도 정보를 공식 자료로 확인해 주제별로 정리한 정보성 글입니다.</p>
+            {/* 첫 화면은 웹솔루션 인사이트(위 6번) 위주로 두고, 생활·제도 정보 글은 블로그 메뉴에서 보게 한다(글은 그대로). */}
+            <p className="hx-blog-lead">퇴직금·실업급여·건강보험료 같은 생활·제도 정보 글 {infoPosts.length.toLocaleString("ko-KR")}편은 블로그에서 주제별로 보실 수 있습니다.</p>
             <nav className="blog-topic-chips" aria-label="블로그 주제">
               {blogTopics.filter(t => t.category !== SOLUTION_CATEGORY).map(t => <a key={t.slug} href={`/blog/${t.slug}`}>{t.label}</a>)}
             </nav>
-            <div className="newsroom-category-grid hx-post-grid">
-              {infoPosts.slice(0, 8).map((post) => (
-                <article className="post-card" key={post.slug}>
-                  <Link href={`/posts/${post.slug}`} className="post-card-link" style={{display: 'contents'}}>
-                    <ArticleThumbnail post={post} variant="search" />
-                    <div className="post-body"><p className="post-meta">{post.category} · {post.readingMinutes}분</p><h3>{post.title}</h3></div>
-                  </Link>
-                </article>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -247,12 +338,14 @@ export default async function Home() {
             </div>
             <div className="hx-contact-card">
               <a href="/contact?service=consult" className="btn-primary">무료 상담 요청</a>
-              <a href="mailto:master@adbles.com" className="hx-contact-mail">master@adbles.com</a>
+              <a href="mailto:contact@adbles.com" className="hx-contact-mail">contact@adbles.com</a>
               <div className="hx-contact-links"><a href="https://web.adbles.com/">홈페이지 요금 보기 →</a><a href="https://auto.adbles.com/">자동화 사례 보기 →</a></div>
             </div>
           </div>
         </section>
       </main>
+      <SitePopup docs={popupDocs} />
+      <Reveal />
 
       <SiteFooter/>
     </>

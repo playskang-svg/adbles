@@ -81,3 +81,324 @@ export const healthTopics = [
 ] as const;
 
 
+
+// 유용한 도구 카드 목록(/tools). 핀다·팁스피디아 등 우리 사이트의 계산기·조회 안내 페이지까지 연결한다.
+// 이미지는 각 페이지 첫 화면 미리보기(public/tool-previews, public/site-previews). 2026-12-17 전부 200 확인.
+export const usefulToolGroups = [
+ {
+  "title": "퇴직·노후 계산",
+  "items": [
+   {
+    "href": "/tools/severance-pay",
+    "title": "퇴직금 간편 계산기",
+    "description": "평균임금과 재직일수로 예상 퇴직금을 바로 계산합니다.",
+    "image": "/tool-previews/severance-pay.webp",
+    "tag": "계산기"
+   },
+   {
+    "href": "/tools/retirement-runway",
+    "title": "퇴직생활비 계산기",
+    "description": "보유 자금과 월 지출·고정수입으로 몇 달을 버틸 수 있는지 계산합니다.",
+    "image": "/tool-previews/retirement-runway.webp",
+    "tag": "계산기"
+   },
+   {
+    "href": "/official-info",
+    "title": "실업급여·국민연금 확인",
+    "description": "실업급여와 국민연금 수령액을 확인하는 공식 조회처를 모았습니다.",
+    "image": "/tool-previews/official-info.webp",
+    "tag": "공식 확인처"
+   }
+  ]
+ },
+ {
+  "title": "급여·노무 계산",
+  "items": [
+   {
+    "href": "https://form.pinda.kr/f/weekly-holiday-pay-calculator/",
+    "title": "주휴수당 계산기",
+    "description": "시급과 1주 근무시간으로 주휴수당 대상 여부와 1주·한 달 주휴수당을 계산합니다.",
+    "image": "/tool-previews/form-weekly.webp",
+    "tag": "엑셀 계산기"
+   },
+   {
+    "href": "https://form.pinda.kr/f/annual-leave-calculator/",
+    "title": "연차 계산기",
+    "description": "입사일과 기준일로 근속 기간과 연차 발생 일수를 계산합니다.",
+    "image": "/tool-previews/form-annual.webp",
+    "tag": "엑셀 계산기"
+   },
+   {
+    "href": "https://form.pinda.kr/f/hourly-monthly-wage-calculator/",
+    "title": "시급·월급 환산 계산기",
+    "description": "주휴시간을 포함한 월 유급 근로시간과 월급·연봉 환산액을 계산합니다.",
+    "image": "/tool-previews/form-wage.webp",
+    "tag": "엑셀 계산기"
+   },
+   {
+    "href": "https://form.pinda.kr/f/overtime-pay-calculator/",
+    "title": "연장·야간·휴일 수당 계산기",
+    "description": "통상시급과 근로 시간으로 가산수당을 구분별로 계산합니다.",
+    "image": "/tool-previews/form-overtime.webp",
+    "tag": "엑셀 계산기"
+   },
+   {
+    "href": "https://form.pinda.kr/f/social-insurance-calculator/",
+    "title": "4대보험 근로자 부담금 계산기",
+    "description": "월 보수로 국민연금·건강보험·장기요양·고용보험 부담금과 합계를 계산합니다.",
+    "image": "/tool-previews/form-insurance.webp",
+    "tag": "엑셀 계산기"
+   },
+   {
+    "href": "https://form.pinda.kr/f/severance-calculator/",
+    "title": "퇴직금 계산표 (엑셀)",
+    "description": "입사일·퇴사일·최근 3개월 임금으로 퇴직금 예상액을 계산하는 엑셀 서식입니다.",
+    "image": "/tool-previews/form-severance.webp",
+    "tag": "엑셀 계산기"
+   }
+  ]
+ },
+ {
+  "title": "돈·금융 계산",
+  "items": [
+   {
+    "href": "https://form.pinda.kr/f/loan-repayment-calculator/",
+    "title": "대출 이자 계산기",
+    "description": "원금·연 이자율·기간으로 매달 상환액과 원리금균등 상환표를 만듭니다.",
+    "image": "/tool-previews/form-loan.webp",
+    "tag": "엑셀 계산기"
+   },
+   {
+    "href": "https://form.pinda.kr/f/savings-interest-calculator/",
+    "title": "예금·적금 이자 계산기",
+    "description": "예금 단리·월복리, 적금 단리 이자를 세전·세후로 계산합니다.",
+    "image": "/tool-previews/form-savings.webp",
+    "tag": "엑셀 계산기"
+   },
+   {
+    "href": "https://form.pinda.kr/f/vat-calculator/",
+    "title": "부가세 계산기",
+    "description": "공급가액에서 부가세·합계를, 합계금액에서 공급가액을 거꾸로 계산합니다.",
+    "image": "/tool-previews/form-vat.webp",
+    "tag": "엑셀 계산기"
+   }
+  ]
+ },
+ {
+  "title": "공과금·생활비",
+  "items": [
+   {
+    "href": "https://pinda.kr/tools/electricity",
+    "title": "주택용 전기요금 계산기",
+    "description": "한 달 사용량으로 누진 구간별 요금과 부가세·전력기금까지 계산합니다.",
+    "image": "/tool-previews/pinda-electricity.webp",
+    "tag": "계산기"
+   },
+   {
+    "href": "https://pinda.kr/tools/appliance",
+    "title": "가전 전기요금 계산기",
+    "description": "가전을 더 쓸 때 누진 구간까지 반영해 늘어나는 요금을 계산합니다.",
+    "image": "/tool-previews/pinda-appliance.webp",
+    "tag": "계산기"
+   },
+   {
+    "href": "https://pinda.kr/tools/gas",
+    "title": "도시가스 요금 계산기",
+    "description": "지역과 고지서의 사용 열량으로 공급사 단가 기준 요금을 계산합니다.",
+    "image": "/tool-previews/pinda-gas.webp",
+    "tag": "계산기"
+   },
+   {
+    "href": "https://pinda.kr/tools/water",
+    "title": "수도요금 계산기 (서울)",
+    "description": "상수도·하수도·물이용부담금을 나눠 서울 가정용 수도요금을 계산합니다.",
+    "image": "/tool-previews/pinda-water.webp",
+    "tag": "계산기"
+   },
+   {
+    "href": "https://sise.pinda.kr/kimjang",
+    "title": "김장 비용 계산",
+    "description": "배추 포기 수를 고르면 오늘 소매가와 평년 값으로 김장 재료비를 계산합니다.",
+    "image": "/tool-previews/sise-kimjang.webp",
+    "tag": "계산기"
+   },
+   {
+    "href": "https://it.pinda.kr/compare",
+    "title": "AI·OTT 구독료 비교",
+    "description": "챗GPT·클로드·제미나이, 넷플릭스·티빙 등 공식 요금을 가격순으로 비교합니다.",
+    "image": "/tool-previews/it-compare.webp",
+    "tag": "비교"
+   }
+  ]
+ },
+ {
+  "title": "숨은 돈 찾기",
+  "items": [
+   {
+    "href": "https://tipspedia.kr/money/dormant-account-search/",
+    "title": "휴면계좌 찾기",
+    "description": "흩어진 계좌를 한 번에 조회하고 100만 원 이하 계좌를 해지·잔고이전하는 방법입니다.",
+    "image": "/tool-previews/tp-dormant.webp",
+    "tag": "조회 안내"
+   },
+   {
+    "href": "https://tipspedia.kr/money/unclaimed-tax-refund/",
+    "title": "국세 미수령 환급금 조회",
+    "description": "못 찾아간 국세 환급금을 홈택스·정부24에서 조회하고 신청하는 방법입니다.",
+    "image": "/tool-previews/tp-tax.webp",
+    "tag": "조회 안내"
+   },
+   {
+    "href": "https://tipspedia.kr/money/hidden-insurance-money/",
+    "title": "숨은 보험금 찾기",
+    "description": "청구하지 않은 중도·만기·휴면보험금을 조회하고 청구하는 순서입니다.",
+    "image": "/tool-previews/tp-insurance.webp",
+    "tag": "조회 안내"
+   },
+   {
+    "href": "https://tipspedia.kr/money/card-point-cash/",
+    "title": "카드포인트 통합조회·현금화",
+    "description": "흩어진 카드포인트를 한 번에 조회하고 계좌로 입금받는 방법입니다.",
+    "image": "/tool-previews/tp-card.webp",
+    "tag": "조회 안내"
+   },
+   {
+    "href": "https://tipspedia.kr/money/health-insurance-refund/",
+    "title": "병원비 환급금 조회",
+    "description": "본인부담상한제 초과분을 조회하고 돌려받는 방법입니다.",
+    "image": "/tool-previews/tp-hospital.webp",
+    "tag": "조회 안내"
+   }
+  ]
+ },
+ {
+  "title": "피해·환불 대처",
+  "items": [
+   {
+    "href": "https://tipspedia.kr/phishing/voice-phishing-payment-stop/",
+    "title": "보이스피싱 지급정지·피해구제",
+    "description": "송금했다면 지급정지부터, 피해구제 신청과 환급까지의 순서입니다.",
+    "image": "/tool-previews/tp-phishing.webp",
+    "tag": "대처 순서"
+   },
+   {
+    "href": "https://tipspedia.kr/refund/consumer-dispute-standard/",
+    "title": "소비자분쟁해결기준 찾기",
+    "description": "품목별 환불·교환 기준을 찾아 협상에 쓰는 방법입니다.",
+    "image": "/tool-previews/tp-dispute.webp",
+    "tag": "대처 순서"
+   },
+   {
+    "href": "https://it.pinda.kr/cancel",
+    "title": "구독 해지·환불 방법",
+    "description": "서비스별 해지 경로와 환불 조건, 자동 결제를 멈추는 방법입니다.",
+    "image": "/tool-previews/it-cancel.webp",
+    "tag": "대처 순서"
+   }
+  ]
+ },
+ {
+  "title": "퇴직 후 준비",
+  "items": [
+   {
+    "href": "/challenge",
+    "title": "퇴직 후 부업 30일",
+    "description": "하루 한 가지씩 따라 하며 부업을 시작해 보는 30일 워크북입니다.",
+    "image": "/tool-previews/challenge.webp",
+    "tag": "워크북"
+   },
+   {
+    "href": "/health",
+    "title": "건강검진·질병예방",
+    "description": "퇴직 후 챙겨야 할 건강검진과 질병별 확인 포인트를 정리했습니다.",
+    "image": "/tool-previews/health.webp",
+    "tag": "건강"
+   }
+  ]
+ },
+ {
+  "title": "업무·생활 도구",
+  "items": [
+   {
+    "href": "https://myreceipt.adbles.com/",
+    "title": "영수증 정리도우미",
+    "description": "영수증 사진을 여러 장 올리면 금액을 합산해 A4 PDF로 저장합니다.",
+    "image": "/site-previews/myreceipt-adbles-com.webp",
+    "tag": "무료 도구"
+   },
+   {
+    "href": "https://proshot.adbles.com/",
+    "title": "ProShot AI 사진 스튜디오",
+    "description": "셀카 한 장으로 증명사진·비즈니스 헤드샷·프로필 사진을 만듭니다.",
+    "image": "/site-previews/proshot-adbles-com.webp",
+    "tag": "무료 도구"
+   },
+   {
+    "href": "https://form.pinda.kr/",
+    "title": "무료 서식 238종",
+    "description": "계약서·이력서·내용증명 등 서식을 HWP·워드·엑셀로 받습니다.",
+    "image": "/site-previews/form-pinda-kr.webp",
+    "tag": "서식"
+   },
+   {
+    "href": "https://fix.pinda.kr/guides",
+    "title": "셀프 집수리 가이드 50가지",
+    "description": "난이도·소요 시간·셀프 재료비와 업체 비용을 한눈에 비교합니다.",
+    "image": "/tool-previews/fix-guides.webp",
+    "tag": "가이드"
+   },
+   {
+    "href": "https://soft.pinda.kr/",
+    "title": "무료 소프트웨어 모음",
+    "description": "분야별 무료 프로그램을 개발사 공식 페이지로 연결합니다.",
+    "image": "/site-previews/soft-pinda-kr.webp",
+    "tag": "다운로드"
+   },
+   {
+    "href": "https://vpn.adbles.com/",
+    "title": "VPN 비교",
+    "description": "유료 VPN을 가격·갱신가·환불 기준으로 비교합니다.",
+    "image": "/site-previews/vpn-adbles-com.webp",
+    "tag": "비교"
+   }
+  ]
+ },
+ {
+  "title": "재미로 보는 도구",
+  "items": [
+   {
+    "href": "https://saju.pinda.kr/",
+    "title": "AI 사주 풀이",
+    "description": "이름과 생년월일로 사주팔자와 오행을 무료로 미리 봅니다.",
+    "image": "/site-previews/saju-pinda-kr.webp",
+    "tag": "재미"
+   },
+   {
+    "href": "https://saju.pinda.kr/gunghap",
+    "title": "궁합 초대",
+    "description": "링크를 보내 두 사람의 기질 궁합 카드를 함께 받아 봅니다.",
+    "image": "/tool-previews/saju-gunghap.webp",
+    "tag": "재미"
+   },
+   {
+    "href": "https://saju.pinda.kr/tojeong",
+    "title": "2027 토정비결",
+    "description": "생년월일로 정미년 토정비결 괘와 총운 앞부분을 봅니다.",
+    "image": "/tool-previews/saju-tojeong.webp",
+    "tag": "재미"
+   }
+  ]
+ },
+ {
+  "title": "도구 활용법",
+  "items": [
+   {
+    "href": "/blog/free-tools",
+    "title": "무료 도구 활용법",
+    "description": "도구를 실제 상황에 쓰는 방법을 정리한 글 모음입니다.",
+    "image": "/tool-previews/free-tools-blog.webp",
+    "tag": "블로그"
+   }
+  ]
+ }
+] as const;

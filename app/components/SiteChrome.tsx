@@ -1,19 +1,28 @@
 import { COMPANY_NAME, COMPANY_URL, SITE_NAME, SITE_TAGLINE, SITE_URL } from "../../lib/site";
-import { mainMenu } from "../../lib/solutions";
+import { GROUPWARE_URL, PARTNER_URL, siteMenu } from "../../lib/solutions";
 import { MobileMenu } from "./MobileMenu";
 
 export function Brand() {
-  return <a className="brand" href="/" aria-label={`${SITE_NAME} 홈`}><img className="brand-logo" src="/brand-mark-v2.png" width="40" height="40" alt={SITE_NAME}/><span className="brand-copy"><strong>{SITE_NAME}</strong><small>{SITE_TAGLINE}</small></span></a>;
+  // 2026-12-17 사용자 지시: 로고 그림 없이 '애드블스' 글자 워드마크(그라데이션 + 주황 점). 파비콘·구조화 데이터 로고 그림은 그대로 둔다.
+  return <a className="brand brand-text" href="/" aria-label={`${SITE_NAME} 홈`}><span className="brand-copy"><strong className="brand-word">{SITE_NAME}</strong><small>{SITE_TAGLINE}</small></span></a>;
 }
 
 export function PortalNav({ className="portal-nav" }:{className?:string}){
-  return <nav className={className} aria-label="주요 서비스">{mainMenu.map(item=><a href={item.href} key={item.href}>{item.label}</a>)}</nav>;
+  return <nav className={`${className} mega-nav`} aria-label="주요 메뉴">
+    {siteMenu.map(item=><div className="mega-item" key={item.href}>
+      <a className="mega-top" href={item.href}>{item.label}</a>
+      {item.children&&<div className="mega-panel"><ul>{item.children.map(sub=><li key={sub.href+sub.label} className={sub.sub?"mega-sub":undefined}><a href={sub.href} {...(sub.external?{target:"_blank",rel:"noopener"}:{})}>{sub.label}</a></li>)}</ul></div>}
+    </div>)}
+    <span className="gw-links"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" strokeWidth="1.8" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><a href={GROUPWARE_URL} target="_blank" rel="noopener">그룹웨어</a><i aria-hidden="true">|</i><a href={PARTNER_URL} target="_blank" rel="noopener">파트너</a></span>
+  </nav>;
 }
 
-export function InnerHeader({ eyebrow, title, description, path }:{ eyebrow:string; title:string; description?:string; path?:string }) {
+// crumbs: 홈과 현재 페이지 사이의 상위 단계 (예: 웹사이트 제작 › 랜딩페이지). crumbLabel: 이동 경로에 쓸 짧은 이름.
+export function InnerHeader({ eyebrow, title, description, path, crumbs=[], crumbLabel }:{ eyebrow:string; title:string; description?:string; path?:string; crumbs?:{name:string;href:string}[]; crumbLabel?:string }) {
   const url=path?`${SITE_URL}${path}`:undefined;
-  const jsonLd=url?{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":`${url}#webpage`,url,name:title,description,inLanguage:"ko-KR",isPartOf:{"@id":`${SITE_URL}/#website`}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"홈",item:SITE_URL},{"@type":"ListItem",position:2,name:title,item:url}]}]}:null;
-  return <>{jsonLd&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>}<header className="inner-header"><div className="inner-brand-row"><Brand/><PortalNav className="inner-portal-nav"/><MobileMenu/></div>{path&&<nav className="breadcrumb inner-breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">{title}</span></nav>}<p className="eyebrow inner-eyebrow">{eyebrow}</p><h1>{title}</h1>{description&&<p className="inner-description">{description}</p>}</header></>;
+  const current=crumbLabel??title;
+  const jsonLd=url?{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":`${url}#webpage`,url,name:title,description,inLanguage:"ko-KR",isPartOf:{"@id":`${SITE_URL}/#website`}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"홈",item:SITE_URL},...crumbs.map((c,i)=>({"@type":"ListItem",position:i+2,name:c.name,item:`${SITE_URL}${c.href}`})),{"@type":"ListItem",position:crumbs.length+2,name:current,item:url}]}]}:null;
+  return <>{jsonLd&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>}<div className="inner-brand-row sticky-bar"><Brand/><PortalNav className="inner-portal-nav"/><MobileMenu/></div><header className="inner-header">{path&&<nav className="breadcrumb inner-breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span>{crumbs.map(c=><span key={c.href} className="crumb-mid"><a href={c.href}>{c.name}</a><span>›</span></span>)}<span aria-current="page">{current}</span></nav>}<p className="eyebrow inner-eyebrow">{eyebrow}</p><h1>{title}</h1>{description&&<p className="inner-description">{description}</p>}</header></>;
 }
 
 export function SiteFooter() {
@@ -22,10 +31,10 @@ export function SiteFooter() {
       <section className="footer-intro" aria-labelledby="footer-site-name">
         <Brand/>
         <h2 id="footer-site-name">검색에 걸리는 홈페이지,<br/>성과가 보이는 광고, 일이 줄어드는 자동화</h2>
-        <p>애드블스는 온라인광고대행, 검색형 홈페이지·맞춤형 그룹웨어, 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 블로그에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
+        <p>애드블스는 온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 블로그에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
         <div className="footer-contact" aria-label="사이트 운영 및 문의 정보">
           <p><span>관리자</span><strong>어썸라이프</strong></p>
-          <p><span>이메일 문의</span><a href="mailto:master@adbles.com">master@adbles.com</a></p>
+          <p><span>이메일 문의</span><a href="mailto:contact@adbles.com">contact@adbles.com</a></p>
           <p><span>운영사</span><strong>{COMPANY_NAME}</strong><a href={COMPANY_URL} target="_blank" rel="noreferrer">Adbles.com <span aria-hidden="true">↗</span></a></p>
         </div>
       </section>
@@ -33,11 +42,14 @@ export function SiteFooter() {
         <nav aria-label="웹솔루션">
           <strong>웹솔루션</strong>
           <a href="/solutions">솔루션 전체 보기</a>
-          <a href="/solutions/ads">온라인광고대행</a>
-          <a href="/solutions/homepage">검색형 홈페이지·그룹웨어</a>
+          <a href="/solutions/ads">온라인·SNS광고대행</a>
+          <a href="/solutions/homepage">웹사이트 제작</a>
+          <a href="/solutions/homepage/landing-page">랜딩페이지</a>
+          <a href="/solutions/homepage/detail-page">상세페이지</a>
+          <a href="/solutions/homepage/groupware">붙박이형 그룹웨어</a>
           <a href="/solutions/automation">업무 자동화 컨설팅</a>
-          <a href="https://web.adbles.com/" target="_blank" rel="noopener">홈페이지 제작 신청 ↗</a>
-          <a href="https://auto.adbles.com/" target="_blank" rel="noopener">자동화·AI 챗봇 상담 ↗</a>
+          <a href="https://web.adbles.com/" target="_blank" rel="noopener">홈페이지 제작 신청</a>
+          <a href="https://auto.adbles.com/" target="_blank" rel="noopener">자동화·AI 챗봇 상담</a>
         </nav>
         <nav aria-label="블로그">
           <strong>블로그</strong>

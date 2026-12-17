@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { MascotTip } from "../components/Mascot";
 import { InnerHeader, SiteFooter } from "../components/SiteChrome";
 import { HeroCarousel } from "../components/HeroCarousel";
 import { SITE_TAGLINE } from "../../lib/site";
 
-export const metadata:Metadata={title:"회사 소개",description:"애드블스는 온라인광고대행, 검색형 홈페이지·맞춤형 그룹웨어, 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 생활·제도 정보 블로그도 함께 운영합니다.",alternates:{canonical:"/about"}};
+export const metadata:Metadata={title:"회사 소개",description:"애드블스는 온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 생활·제도 정보 블로그도 함께 운영합니다.",alternates:{canonical:"/about"}};
 
-export default function About(){return <><InnerHeader path="/about" eyebrow="ABOUT ADBLES" title="검색에 강한 웹솔루션 파트너, 애드블스" description="온라인광고대행, 검색형 홈페이지·맞춤형 그룹웨어, 업무 자동화 컨설팅을 한 팀에서 연결해 설계합니다."/><main className="content-shell"><h2>애드블스가 하는 일</h2><ul><li><a href="/solutions/ads">온라인광고대행</a> — 네이버·구글·메타·당근 광고를 문의·구매 기준으로 운영합니다.</li><li><a href="/solutions/homepage">검색형 홈페이지·맞춤형 그룹웨어</a> — 검색에 노출되는 구조의 홈페이지와 회사 방식에 맞춘 그룹웨어를 만듭니다.</li><li><a href="/solutions/automation">업무 자동화 컨설팅</a> — 반복 업무 자동화와 24시간 AI 상담 챗봇을 설계·구축합니다.</li></ul><p>문의: <a href="mailto:master@adbles.com">master@adbles.com</a></p><h2>애드블스 블로그</h2>
+export default function About(){return <><InnerHeader path="/about" eyebrow="ABOUT ADBLES" title="마케팅 웹솔루션 파트너, 애드블스" description="온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 한 팀에서 연결해 설계합니다."/><main className="content-shell"><h2>애드블스가 하는 일</h2><ul><li><a href="/solutions/ads">온라인광고대행</a> — 네이버·구글·메타·당근 광고를 문의·구매 기준으로 운영합니다.</li><li><a href="/solutions/homepage">웹사이트 제작</a> — 검색에 노출되는 구조의 홈페이지, 랜딩페이지·상세페이지, 회사 방식에 맞춘 붙박이형 그룹웨어를 만듭니다.</li><li><a href="/solutions/automation">업무 자동화 컨설팅</a> — 반복 업무 자동화와 24시간 AI 상담 챗봇을 설계·구축합니다.</li></ul><MascotTip pose="wave">안녕하세요, 애드블스 안내 로봇 애디예요. 광고·홈페이지·자동화를 따로따로 맡기지 않고, 한 팀에서 이어서 설계해요.</MascotTip><p>문의: <a href="mailto:contact@adbles.com">contact@adbles.com</a></p><h2>애드블스 블로그</h2>
 
   <section className="about-statement">
     <div className="about-statement-copy">

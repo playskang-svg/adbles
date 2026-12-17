@@ -1,3 +1,4 @@
+import { Reveal } from "../components/Reveal";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InnerHeader, SiteFooter } from "../components/SiteChrome";
@@ -45,7 +46,7 @@ export default async function BlogPage() {
           </div>
         </section>
       ))}
-    </main>
+    <Reveal /></main>
     <SiteFooter/>
   </>;
 }

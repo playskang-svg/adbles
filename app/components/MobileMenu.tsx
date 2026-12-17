@@ -2,25 +2,30 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SITE_NAME } from "../../lib/site";
+import { GROUPWARE_URL, PARTNER_URL, siteMenu } from "../../lib/solutions";
 
-// 라벨은 lib/portal.ts의 portalMenu와 반드시 같은 문구를 쓴다. 같은 페이지를 상단 메뉴와
-// 모바일 메뉴에서 다르게 부르면 검색엔진이 읽는 앵커텍스트가 둘로 쪼개진다.
-const contentMenu = [
-  { href: "/", label: "홈", description: "애드블스 웹솔루션 소개" },
-  { href: "/solutions/ads", label: "온라인광고대행", description: "네이버·구글·메타·당근 광고 세팅과 전환 추적" },
-  { href: "/solutions/homepage", label: "검색형 홈페이지", description: "검색에 노출되는 홈페이지·랜딩·맞춤형 그룹웨어" },
-  { href: "/solutions/automation", label: "자동화 컨설팅", description: "반복 업무 자동화와 24시간 AI 상담 챗봇" },
-  { href: "/blog", label: "블로그", description: "퇴직·생활 정보와 웹솔루션 인사이트를 주제별로" },
-  { href: "/tools", label: "퇴직금 계산기", description: "퇴직금과 퇴직 후 생활비를 가입 없이 바로 계산합니다" },
-  { href: "/official-info", label: "실업급여·국민연금", description: "실업급여·국민연금·건강보험을 공식 창구에서 확인합니다" },
-  { href: "/challenge", label: "퇴직 후 부업", description: "내 경험으로 첫 제안까지 가보는 30일 워크북" },
-  { href: "/health", label: "건강검진·질병예방", description: "국가건강검진 대상·주기와 놓치기 쉬운 위험 신호" },
-  { href: "/site", label: "사이트 모음", description: "애드블스가 만드는 사이트를 도메인별로 한눈에" },
-  { href: "/search", label: "전체 글 검색", description: "주제와 키워드로 필요한 글 찾기" },
+// 모바일 메뉴도 상단 메뉴와 같은 데이터(lib/solutions.ts 의 siteMenu)를 쓴다.
+// 같은 페이지를 상단 메뉴와 모바일 메뉴에서 다르게 부르면 검색엔진이 읽는 앵커텍스트가 둘로 쪼개진다.
+const quickLinks = [
+  { href: "/", label: "홈" },
+  { href: "/contact?service=consult", label: "무료 상담" },
+  { href: "/search", label: "글 검색" },
 ] as const;
+
+const clean = (href: string) => href.split("?")[0];
+
+// 지금 보고 있는 페이지가 속한 카테고리를 찾아 메뉴를 열 때 펼쳐 둔다.
+function groupOf(path: string) {
+  if (path.startsWith("/posts/")) return "/blog";
+  const hit = siteMenu.find((g) => g.children?.some((c) => !c.external && clean(c.href) === path))
+    ?? siteMenu.find((g) => path === g.href || path.startsWith(`${g.href}/`));
+  return hit?.href ?? null;
+}
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const [group, setGroup] = useState<string | null>(null);
+  const [path, setPath] = useState("");
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -42,10 +47,17 @@ export function MobileMenu() {
     };
   }, [open]);
 
+  const openMenu = () => {
+    const p = window.location.pathname;
+    setPath(p);
+    setGroup(groupOf(p));
+    setOpen(true);
+  };
   const close = () => setOpen(false);
+  const ext = (href: string, external?: boolean) => (external || href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {});
 
   return <div className="mobile-menu">
-    <button ref={triggerRef} type="button" className="mobile-menu-toggle" aria-label="전체 메뉴 열기" aria-expanded={open} aria-controls="mobile-site-menu" onClick={() => setOpen(true)}>
+    <button ref={triggerRef} type="button" className="mobile-menu-toggle" aria-label="전체 메뉴 열기" aria-expanded={open} aria-controls="mobile-site-menu" onClick={openMenu}>
       <span/><span/><span/>
     </button>
     {open && <div className="mobile-menu-layer">
@@ -55,10 +67,36 @@ export function MobileMenu() {
           <div><span>{SITE_NAME}</span><strong id="mobile-menu-title">전체 메뉴</strong></div>
           <button ref={closeRef} type="button" className="mobile-menu-close" aria-label="전체 메뉴 닫기" onClick={close}><span aria-hidden="true">×</span></button>
         </header>
-        <nav aria-label="모바일 전체 메뉴">
-          {contentMenu.map(item => <a href={item.href} key={item.href} onClick={close}><span><strong>{item.label}</strong><small>{item.description}</small></span><b aria-hidden="true">→</b></a>)}
+        <nav aria-label="모바일 전체 메뉴" className="mm-nav">
+          <div className="mm-quick">
+            {quickLinks.map((q) => <a key={q.href} href={q.href} onClick={close} aria-current={clean(q.href) === path && q.href === "/" ? "page" : undefined}>{q.label}</a>)}
+          </div>
+          <ul className="mm-groups">
+            {siteMenu.map((g) => {
+              const isOpen = group === g.href;
+              const id = `mm-${g.href.replace(/\W/g, "") || "home"}`;
+              return <li key={g.href} className={`mm-group${isOpen ? " is-open" : ""}`}>
+                <button type="button" className="mm-group-toggle" aria-expanded={isOpen} aria-controls={id} onClick={() => setGroup(isOpen ? null : g.href)}>
+                  <span><strong>{g.label}</strong><small>{g.desc}</small></span>
+                  <i aria-hidden="true"/>
+                </button>
+                <ul id={id} className="mm-sub" hidden={!isOpen}>
+                  {(g.children ?? [{ href: g.href, label: g.label }]).map((c) => {
+                    const here = !("external" in c && c.external) && clean(c.href) === path && !c.href.includes("?");
+                    return <li key={c.href + c.label} className={"sub" in c && c.sub ? "mm-indent" : undefined}>
+                      <a href={c.href} onClick={close} aria-current={here ? "page" : undefined} {...ext(c.href, "external" in c ? c.external : false)}>{c.label}</a>
+                    </li>;
+                  })}
+                </ul>
+              </li>;
+            })}
+          </ul>
         </nav>
-        <footer><a href="/about" onClick={close}>사이트 소개</a><a href="/author" onClick={close}>운영자</a><a href="/editorial-policy" onClick={close}>편집 원칙</a></footer>
+        <footer className="mm-foot">
+          <a href={GROUPWARE_URL} target="_blank" rel="noopener" onClick={close}>그룹웨어 <span aria-hidden="true">↗</span></a>
+          <a href={PARTNER_URL} target="_blank" rel="noopener" onClick={close}>파트너 <span aria-hidden="true">↗</span></a>
+          <p>문의 <a href="mailto:contact@adbles.com">contact@adbles.com</a></p>
+        </footer>
       </section>
     </div>}
   </div>;

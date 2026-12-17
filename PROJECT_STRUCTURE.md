@@ -7,8 +7,8 @@
 ## 1. 기술 구성
 
 - 화면: Next.js 16 App Router, React 19, TypeScript, Tailwind 4
-- 실행 환경: Vercel Node 런타임 (Node.js 22.13 이상)
-- 배포: Vercel — `vercel.json`의 `buildCommand: next build`, `cleanUrls: true`
+- 실행 환경: Cloudflare Workers (vinext 빌드, 로컬 개발은 Node.js 22.13 이상)
+- 배포: Cloudflare Workers — `ADBLES_DEPLOY=1` vinext 빌드 후 `wrangler deploy -c dist/server/wrangler.json` (Vercel 사용은 2026-12-17 종료)
 - 글 데이터: `lib/content.ts`의 `seedPosts` (5절)
 - 데이터 접근: `lib/repository.ts` 저장소 계층
 - 관리자 인증: 사이트 자체 아이디·비밀번호, 서명된 보안 쿠키
@@ -118,7 +118,7 @@
 
 ## 9. 레거시 (현재 배포 경로에서 실행되지 않음)
 
-ChatGPT Sites + Cloudflare Worker + D1로 운영하던 시절의 잔재입니다. 파일은 남아 있지만 Vercel 배포에서는 실행되지 않습니다.
+ChatGPT Sites + Cloudflare Worker + D1로 운영하던 시절의 잔재입니다. 파일은 남아 있지만 현재 배포에서는 실행되지 않습니다.
 
 - `worker/index.ts` — Cloudflare Worker 진입점
 - `vite.config.ts`, `build/`, `.openai/hosting.json` — vinext + Sites 빌드 연결부

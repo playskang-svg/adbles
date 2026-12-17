@@ -1,5 +1,5 @@
 // 챗봇상담 AI 호출. Claude(기본) → 실패하면 Gemini(예비) 순서로 답을 받는다.
-// 비밀값(Vercel 환경변수): ANTHROPIC_API_KEY, GEMINI_API_KEY
+// 비밀값(Cloudflare Workers 비밀값): ANTHROPIC_API_KEY, GEMINI_API_KEY
 // 선택: CHAT_PROVIDER=gemini 로 두면 Gemini 를 먼저 쓴다. CHAT_CLAUDE_MODEL / CHAT_GEMINI_MODEL 로 모델을 바꿀 수 있다.
 import { CHATBOT, buildSystemPrompt } from "./chatbot-knowledge";
 import { serverEnv } from "./server-env";

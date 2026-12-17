@@ -6,14 +6,14 @@
 ## 기술 구성
 
 - Next.js 16 App Router, React 19, TypeScript, Tailwind 4
-- Vercel 배포 (`vercel.json` → `next build`)
+- Cloudflare Workers 배포 (vinext 빌드 → `wrangler deploy -c dist/server/wrangler.json`)
 - Node.js 22.13 이상
 
 ## 글은 어디에 있나
 
 공개 글의 원본은 **`lib/content.ts`의 `seedPosts`** 입니다. 현재 47편이 들어 있고, 데이터베이스 없이도 사이트는 완전히 동작합니다.
 
-글을 추가하거나 고칠 때는 `lib/content.ts`를 직접 편집하고 `npm test`로 확인한 뒤 PR로 올립니다. `main`에 머지되면 Vercel이 배포하고, GitHub Actions가 바뀐 글의 URL만 IndexNow(네이버·Bing·IndexNow.org)에 제출합니다.
+글을 추가하거나 고칠 때는 `lib/content.ts`를 직접 편집하고 `npm test`로 확인한 뒤 PR로 올립니다. 반영은 Cloudflare Workers 배포(wrangler)로 하고, GitHub Actions가 바뀐 글의 URL만 IndexNow(네이버·Bing·IndexNow.org)에 제출합니다.
 
 ## 자동화
 

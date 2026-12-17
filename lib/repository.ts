@@ -289,7 +289,7 @@ export async function storageDiagnostics(): Promise<StorageDiagnostics> {
     postsTableReady: false,
     persistedPostCount: null,
     probeError: null,
-    message: "영속 저장소가 없어 임시 메모리에만 저장됩니다. 저장은 성공해 보이지만 새로고침하면 사라집니다. Vercel 환경변수 DATABASE_URL을 등록하세요.",
+    message: "영속 저장소가 없어 임시 메모리에만 저장됩니다. 저장은 성공해 보이지만 새로고침하면 사라집니다. Cloudflare Workers 비밀값 DATABASE_URL을 등록하세요.",
     checkedAt,
   };
 }

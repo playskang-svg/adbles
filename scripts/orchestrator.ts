@@ -59,7 +59,7 @@ async function orchestrateContent() {
     }
   }
   
-  console.log(`\n[${new Date().toISOString()}] 전체 사이클 종료. Vercel/Cloudflare 배포 트리거를 호출할 수 있습니다.`);
+  console.log(`\n[${new Date().toISOString()}] 전체 사이클 종료. Cloudflare 배포 트리거를 호출할 수 있습니다.`);
 }
 
 orchestrateContent().catch(console.error);

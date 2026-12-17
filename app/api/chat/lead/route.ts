@@ -74,7 +74,7 @@ export async function POST(request: Request) {
   }</div>
 <p style="font-size:12px;color:#687087;margin-top:18px">adbles.com Ai애디에서 자동으로 보낸 메일입니다. 손님 동의를 받은 연락처이며 상담 목적으로만 씁니다.</p></div>`;
 
-  // 메일이 실패해도 서버 기록(Vercel 로그)에는 남긴다
+  // 메일이 실패해도 서버 기록(Cloudflare 로그)에는 남긴다
   console.log("[chat-lead]", JSON.stringify({ name, contact: contact.phone || contact.email, message: message.slice(0, 200), page, ref: refCode || undefined }));
   if (!mailReady()) {
     console.error("[chat-lead] SMTP_USER/SMTP_PASSWORD 없음");

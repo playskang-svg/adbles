@@ -1,0 +1,14 @@
+{
+  // trip.adbles.com (아토와 차박여행) - Cloudflare Workers 정적 파일 (2026-12-17 Vercel 에서 이전)
+  // public/ 은 Vercel 운영본을 그대로 옮긴 빌드 결과물. 원본 소스: github.com/playskang-svg/chabak
+  // 다시 빌드하면 npm run build 결과(dist/)를 public/ 에 덮어쓰고 wrangler deploy.
+  "name": "trip-adbles",
+  "compatibility_date": "2025-08-15",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "trip.adbles.com", "custom_domain": true }]
+}

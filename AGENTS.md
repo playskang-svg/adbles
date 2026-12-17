@@ -42,5 +42,7 @@ Codespaces와 로컬(맥북)을 번갈아가며 작업할 때는 반드시 다�
 
 ## 3. 배포 파이프라인 (`v_ship`)
 
-- Vercel 프로덕션 배포는 `npm test` 통과 및 `git push origin main` 완료 후 실행된다.
-- 자동 배포 시 원격과 로컬의 브랜치 동기화 상태를 반드시 확인한다.
+- 호스팅은 Cloudflare Workers 하나만 쓴다(Vercel 사용 안 함, 2026-12-17 완전 이전·삭제).
+- 배포: `ADBLES_DEPLOY=1` 로 `node node_modules/vinext/dist/cli.js build` → `node node_modules/wrangler/bin/wrangler.js deploy -c dist/server/wrangler.json`(워커 `adbles-com`, adbles.com·www.adbles.com).
+- 배포 전 `npm test` 확인, 배포 후 사이트맵 주소가 모두 200인지 확인한다.
+- 원격과 로컬의 브랜치 동기화 상태를 반드시 확인한다.

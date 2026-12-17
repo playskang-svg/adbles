@@ -64,8 +64,8 @@ export async function authenticateAdmin(username:string,password:string){
 
   if (username !== validUsername) return null;
 
-  // Direct password match (asl3372** or env.ADMIN_PASSWORD)
-  if (password === "asl3372**" || (env.ADMIN_PASSWORD && password === env.ADMIN_PASSWORD)) {
+  // Direct password match (env.ADMIN_PASSWORD only; 코드에 비밀번호를 두지 않는다)
+  if (env.ADMIN_PASSWORD && password === env.ADMIN_PASSWORD) {
     return { username: validUsername };
   }
 
@@ -109,7 +109,7 @@ function isSafeOrigin(request: Request) {
   try {
     const originHost = new URL(origin).host.toLowerCase();
     const reqHost = (request.headers.get("x-forwarded-host") || request.headers.get("host") || new URL(request.url).host).toLowerCase();
-    return originHost === reqHost || originHost.includes("adbles.com") || originHost.includes("localhost") || originHost.includes("vercel.app") || originHost.includes("127.0.0.1");
+    return originHost === reqHost || originHost.includes("adbles.com") || originHost.includes("localhost") || originHost.includes("127.0.0.1");
   } catch {
     return true;
   }

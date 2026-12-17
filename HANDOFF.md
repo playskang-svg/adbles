@@ -7,7 +7,7 @@
 | 항목 | 실제 값 |
 | --- | --- |
 | 프레임워크 | Next.js 16 App Router, React 19, TypeScript, Tailwind 4 |
-| 배포 | Vercel (`vercel.json` → `next build`, `cleanUrls`) |
+| 배포 | Cloudflare Workers (vinext 빌드 → `wrangler deploy -c dist/server/wrangler.json`, 워커 `adbles-com`) |
 | 공개 주소 | https://adbles.com (`lib/site.ts`의 `SITE_URL`) |
 | 사이트명 / 운영사 | 퇴.기.사 / 애드블스 |
 | Node | 22.13 이상 |
@@ -45,7 +45,7 @@
 # 1. lib/content.ts 편집 (필요하면 tests/rendered-html.test.mjs에 규칙 추가)
 npm test          # next build + 회귀 테스트 30개
 # 2. 브랜치 → PR → main 머지
-# 3. Vercel이 자동 배포, IndexNow 워크플로가 바뀐 slug만 제출
+# 3. Cloudflare Workers 배포(wrangler), IndexNow 워크플로가 바뀐 slug만 제출
 ```
 
 `main` 직접 푸시는 하지 않습니다. 최근 커밋 이력(#15~#24)이 이 흐름 그대로입니다.
@@ -57,12 +57,12 @@ npm test          # next build + 회귀 테스트 30개
 
 ## 5. 자동화
 
-GitHub Actions 두 개가 전부입니다. Vercel Cron은 현재 등록되어 있지 않습니다.
+GitHub Actions 두 개가 전부입니다. (Vercel 사용은 2026-12-17 에 모두 종료했습니다.)
 
-- `.github/workflows/scheduled-publish.yml` — 매일 06:00·18:00 KST에 `scripts/publish-due-posts.mjs`를 돌려 `status:"scheduled"`이고 `scheduledAt`이 지난 글을 `published`로 바꿔 커밋·푸시합니다. 푸시되면 Vercel이 배포하고, 이어서 IndexNow에 제출합니다
+- `.github/workflows/scheduled-publish.yml` — 매일 06:00·18:00 KST에 `scripts/publish-due-posts.mjs`를 돌려 `status:"scheduled"`이고 `scheduledAt`이 지난 글을 `published`로 바꿔 커밋·푸시합니다. 발행 커밋 뒤 GitHub 비밀값 CLOUDFLARE_API_TOKEN 이 있으면 Cloudflare Workers 로 배포하고, 이어서 IndexNow에 제출합니다
 - `.github/workflows/indexnow.yml` — `main`의 `lib/content.ts`가 바뀌면 변경된 slug만 네이버·Bing·IndexNow.org에 제출합니다
 
-`vercel.json`에 cron을 추가한다면 프로젝트당 2개 이내, 분·시가 고정값이어야 합니다(하루 1회). 테스트가 이 조건을 강제합니다.
+예약 작업은 GitHub Actions 스케줄로만 돌립니다.
 
 ## 6. 관리자 편집실과 쓰기 API
 
@@ -89,7 +89,7 @@ GitHub Actions 두 개가 전부입니다. Vercel Cron은 현재 등록되어 �
 
 ## 8. 남아 있지만 지금 배포에 쓰이지 않는 것
 
-아래는 ChatGPT Sites + Cloudflare Worker + D1로 운영하던 시절의 잔재입니다. 파일은 그대로 있지만 Vercel 배포 경로에서는 실행되지 않습니다(`tests/rendered-html.test.mjs:236` 주석 참고). 지우지 않은 이유는 D1로 되돌릴 여지를 남겨둔 것이므로, **이 파일들을 근거로 현재 구조를 판단하지 마세요.**
+아래는 ChatGPT Sites + Cloudflare Worker + D1로 운영하던 시절의 잔재입니다. 파일은 그대로 있지만 현재 배포 경로에서는 실행되지 않습니다(`tests/rendered-html.test.mjs:236` 주석 참고). 지우지 않은 이유는 D1로 되돌릴 여지를 남겨둔 것이므로, **이 파일들을 근거로 현재 구조를 판단하지 마세요.**
 
 - `worker/index.ts` — Cloudflare Worker 진입점
 - `vite.config.ts`, `build/`, `.openai/hosting.json` — vinext + Sites 빌드 연결부

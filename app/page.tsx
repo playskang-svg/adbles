@@ -299,10 +299,18 @@ export default async function Home() {
         {/* 7. FAQ */}
         <section className="hx-faq" aria-labelledby="faq-title">
           <div className="hx-wrap hx-faq-grid">
-            <div>
+            <div className="hx-faq-intro">
               <p className="hx-eyebrow">// FAQ</p>
               <h2 id="faq-title">자주 묻는 질문</h2>
               <p>더 궁금한 점은 <a href="/contact?service=consult">상담 요청</a>으로 남겨 주세요.</p>
+              <MascotTip pose="explain">
+                찾는 답이 없으면 지금 상황을 그대로 남겨 주세요. 첫 진단은 무료예요.
+              </MascotTip>
+              <div className="hx-faq-cta">
+                <strong>답을 못 찾으셨나요?</strong>
+                <p>광고·홈페이지·자동화 중 어디서 막혔는지만 알려 주셔도, 무엇부터 바꾸면 좋을지 같이 정리해 드려요.</p>
+                <a className="btn-primary" href="/contact?service=consult">상담 요청하기</a>
+              </div>
             </div>
             <div className="hx-faq-list">
               {faq.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}

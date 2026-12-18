@@ -1390,6 +1390,11 @@ html, body {
 
 .hx-faq{padding:80px 0;background:#f4f8f8;margin-top:60px}
 .hx-faq-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:56px;align-items:start}
+.hx-faq-intro{position:sticky;top:96px}
+.hx-faq-cta{margin-top:26px;background:#fff;border:1px solid #dbe6e6;border-radius:18px;padding:26px;box-shadow:0 10px 26px rgba(12,34,51,.06)}
+.hx-faq-cta strong{font-size:19px;color:var(--hx-text)}
+.hx-faq-cta p{margin:10px 0 18px!important}
+@media (max-width:1000px){.hx-faq-intro{position:static}}
 .hx-faq-grid>div:first-child p{color:var(--hx-sub);line-height:1.7;margin-top:14px}
 .hx-faq-list details{background:#fff;border:1px solid #dbe6e6;border-radius:14px;margin-bottom:10px;padding:0 22px}
 .hx-faq-list summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font-weight:800;color:var(--hx-text);position:relative}

@@ -159,13 +159,14 @@ export default async function Home() {
             <h3 style={{color:"#fff",fontSize:"clamp(24px,3.4vw,34px)",margin:"44px 0 8px",wordBreak:"keep-all"}}>이런 고민, AI로 이렇게 풉니다</h3>
             <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.8,wordBreak:"keep-all"}}>카드를 눌러 넘기면 AI로 해결하는 방법이 보입니다.</p>
             <style>{`/* 사례 카드 넘김: 앞면 문제, 뒷면 AI 해결법 */
-.case-flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
-.case-flip{perspective:1200px;min-height:260px}
-.case-flip summary{list-style:none;cursor:pointer}
+.case-flip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.case-flip{perspective:1200px;min-width:0}
+.case-flip summary{display:block;list-style:none;cursor:pointer}
 .case-flip summary::-webkit-details-marker{display:none}
-.case-flip-inner{position:relative;min-height:260px;transform-style:preserve-3d;transition:transform .6s ease}
+.case-flip-inner{display:block;position:relative;width:100%;height:280px;transform-style:preserve-3d;transition:transform .6s ease}
+@media(max-width:760px){.case-flip-grid{grid-template-columns:1fr}.case-flip-inner{height:300px}}
 .case-flip[open] .case-flip-inner{transform:rotateY(180deg)}
-.case-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:26px;box-sizing:border-box;word-break:keep-all;line-height:1.75}
+.case-face{display:block;position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:26px;box-sizing:border-box;word-break:keep-all;line-height:1.75}
 .case-front{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff}
 .case-back{background:#0e2a3f;border:1px solid rgba(63,208,201,.45);color:rgba(255,255,255,.92);transform:rotateY(180deg)}
 .case-face b{display:block;font-size:20px;margin:10px 0;color:#fff}
@@ -173,6 +174,9 @@ export default async function Home() {
 .case-face .case-hint{color:var(--hx-cyan);font-weight:800}
 .case-back a{color:var(--hx-cyan);font-weight:800}
 @media (prefers-reduced-motion:reduce){.case-flip-inner{transition:none}}
+.hx-values-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.hx-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hx-values-grid{grid-template-columns:1fr}}
 `}</style>
             <div className="case-flip-grid">
               <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 01 · 문제</span><b>검색하면 경쟁사만 나옵니다</b>홈페이지는 만들었는데, 고객이 검색하는 말로 우리 가게가 안 보입니다. 광고를 끊으면 문의도 끊깁니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>검색하면 경쟁사만 나옵니다</b>고객이 찾는 말을 먼저 적고, 그 말마다 페이지를 나눠 AI 코딩 도구로 만듭니다. 검색 등록과 문의 측정을 붙이면 어떤 말에서 문의가 오는지 보입니다.<br/><a href="/ai-build/recipe-website">웹사이트 레시피 보기 →</a></span></span></summary></details>

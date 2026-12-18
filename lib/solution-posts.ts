@@ -11,7 +11,7 @@ export const solutionPosts: Post[] = [
     id: 9101,
     title: "광고비는 쓰는데 문의가 안 온다면, 먼저 확인할 5가지",
     slug: "ad-spend-no-inquiry-checklist",
-    excerpt: "클릭 수가 아니라 문의·구매로 이어지는지 보려면 키워드, 랜딩, 전환 추적부터 점검해야 합니다. 광고대행을 맡기기 전 스스로 해볼 수 있는 체크리스트입니다.",
+    excerpt: "클릭 수가 아니라 문의·구매로 이어지는지 보려면 키워드, 랜딩, 전환 추적부터 점검해야 합니다. 스스로 점검해 볼 수 있는 체크리스트입니다.",
     category: C,
     tags: ["광고대행", "검색광고", "전환 추적", "광고비"],
     status: "published",

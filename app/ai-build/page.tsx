@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AiBuildIndex() {
   return (
     <>
-      <InnerHeader path="/ai-build" eyebrow="웹솔루션 인사이트" title="AI로 웹페이지 만드는 법, 따라만 하세요" description="5060 창업자도 따라만 하시면 누구나 만들 수 있습니다. 주제별로 나눠 정리했으니 궁금한 것부터 보세요. 하다 막히는 것이 있으면 상담을 요청하세요." />
+      <InnerHeader path="/ai-build" eyebrow="웹솔루션 인사이트" title="셀프 제작 레시피 모음, 따라만 하세요" description="5060 창업자도 따라만 하시면 누구나 만들 수 있습니다. 주제별로 나눠 정리했으니 궁금한 것부터 보세요. 하다 막히는 것이 있으면 상담을 요청하세요." />
       <main className="content-shell">
         <ul>
           {aiGuides.map((g) => (
@@ -21,7 +21,8 @@ export default function AiBuildIndex() {
           ))}
         </ul>
         <div className="hero-actions">
-          <a className="primary-button" href="/contact?service=consult">막힌 부분 상담 요청하기 <span aria-hidden="true">→</span></a>
+          <a className="primary-button" href="/solutions">포트폴리오·시안 먼저 보기 <span aria-hidden="true">→</span></a>
+          <a className="text-button" href="/contact?service=consult">막힌 부분 상담 요청하기</a>
         </div>
       </main>
       <SiteFooter />

@@ -2260,3 +2260,19 @@ body:has(.mobile-menu-layer) .adb-chat-fab{visibility:hidden}
 .gh-go{margin-top:6px;font-size:14px;font-weight:800;color:#5fe0d6}
 @media(max-width:1000px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.gh-grid{grid-template-columns:1fr}}
+
+/* 두 번째 섹션: 전체 과정 순서 카드(누르면 상세) */
+.pc-grid{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:none}
+.pc-grid>li{min-width:0;display:flex}
+.pc-card{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;padding:24px 22px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.pc-card:hover,.pc-card:focus-visible{border-color:rgba(95,224,214,.65);background:rgba(255,255,255,.09);transform:translateY(-3px)}
+.pc-no{font-size:34px;font-weight:900;line-height:1;color:rgba(95,224,214,.9);letter-spacing:-.02em}
+.pc-tag{font-size:12.5px;font-weight:800;color:#5fe0d6}
+.pc-card b{font-size:20px;font-weight:800;line-height:1.35;word-break:keep-all}
+.pc-desc{font-size:15px;line-height:1.65;color:rgba(255,255,255,.8);word-break:keep-all;flex:1}
+.pc-go{margin-top:6px;font-size:14px;font-weight:800;color:#5fe0d6}
+.pc-grid>li:last-child .pc-card{background:rgba(255,138,61,.12);border-color:rgba(255,138,61,.45)}
+.pc-grid>li:last-child .pc-no,.pc-grid>li:last-child .pc-tag,.pc-grid>li:last-child .pc-go{color:#ffa86b}
+@media(max-width:1000px){.pc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pc-grid{grid-template-columns:1fr;gap:12px}.pc-card{padding:20px 18px}.pc-no{font-size:28px}}
+@media(min-width:1001px){.pc-grid>li:last-child{grid-column:span 2}}

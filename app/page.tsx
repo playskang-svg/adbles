@@ -83,16 +83,6 @@ const coreServices = [
   },
 ];
 
-// 두 번째 섹션 맨 앞: 직접 만드는 전체 과정을 순서 카드로. 누르면 /ai-build 상세 글로 간다.
-const buildProcess = [
-  { tag: "정하기", title: "고객이 찾는 말부터 정합니다", desc: "업종·지역·고객이 검색하는 말과 문의 방법을 먼저 적습니다.", href: "/ai-build/recipe-website" },
-  { tag: "도구 고르기", title: "AI 툴을 고릅니다", desc: "Claude Code·Codex·Gemini CLI 같은 깃허브 공개 도구 중 역할별로 고릅니다.", href: "/ai-build/tools" },
-  { tag: "요금 정하기", title: "무료로 시작할지 정합니다", desc: "무료로 충분한 때와 유료로 올릴 때를 판단 기준으로 정리했습니다.", href: "/ai-build/pricing" },
-  { tag: "만들기", title: "AI에게 이렇게 시킵니다", desc: "원하는 화면이 나오게 하는 프롬프트를 예시와 함께 드립니다.", href: "/ai-build/prompts" },
-  { tag: "검수하기", title: "화면을 보고 고칩니다", desc: "어사이드 브라우저로 실제 화면을 확인하고 고칠 곳을 짚습니다.", href: "/ai-build/aside-browser" },
-  { tag: "올리기", title: "인터넷에 공개합니다", desc: "Cloudflare Workers로 배포하고 내 도메인을 연결합니다.", href: "/ai-build/deploy" },
-  { tag: "막힐 때", title: "혼자 붙잡지 마세요", desc: "하다가 막힌 부분만 물어보셔도 됩니다. 첫 상담은 무료입니다.", href: "/ai-build/help" },
-];
 
 const steps = [
   { title: "무료 진단", body: "지금 쓰는 홈페이지와 업무 흐름을 먼저 봅니다." },
@@ -162,56 +152,6 @@ export default async function Home() {
       <main id="main-content" className="hx">
         {/* 첫 화면: 큰 질문 하나 + 누구에게/무엇을/왜 애드블스 세 줄 */}
         <HeroVideo siteCount={ownSiteCount}/>
-        {/* AI 웹사이트 제작 도구와 방법 */}
-        <section className="hx-values" id="ai-build" aria-labelledby="ai-build-title">
-          <div className="hx-wrap">
-            <p className="hx-eyebrow light">// 만드는 순서 · 전체 과정</p>
-            <h2 id="ai-build-title">직접 알리고 싶다면, 만드는 법부터 드립니다</h2>
-            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>이 순서대로 따라 하시면 됩니다. 카드를 누르면 단계별 자세한 방법이 열립니다.</p>
-            <ol className="pc-grid">
-              {buildProcess.map((s, i) => (
-                <li key={s.href}>
-                  <a className="pc-card" href={s.href}>
-                    <span className="pc-no">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="pc-tag">{s.tag}</span>
-                    <b>{s.title}</b>
-                    <span className="pc-desc">{s.desc}</span>
-                    <span className="pc-go">자세히 보기 →</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-            <div style={{position:"relative",marginTop:28,borderRadius:20,overflow:"hidden",border:"1px solid rgba(63,208,201,.28)",backgroundImage:"linear-gradient(100deg,rgba(8,22,38,.94) 0%,rgba(8,22,38,.86) 55%,rgba(8,22,38,.45) 100%),url(/hero-images/hero3.jpg)",backgroundSize:"cover",backgroundPosition:"72% 50%",padding:"34px 30px",boxShadow:"0 24px 48px rgba(0,0,0,.35)"}}><p style={{color:"rgba(255,255,255,.92)",lineHeight:1.85,wordBreak:"keep-all",margin:0,maxWidth:680}}>만드는 방법은 열어 두었습니다. 웹사이트도, 상세페이지도, 랜딩페이지도 누구나 만들 수 있습니다. 다만 창업 단계에서 가장 소중한 것은 시간입니다. 그 시간을 내 핵심역량으로 고객을 만나고 수익을 만드는 데 쓰면 레버리지가 훨씬 커집니다. 웹사이트·상세페이지·랜딩페이지는 맡기고 본업에 집중하고 싶으시다면 상담을 남겨 주세요. <a href="/contact" style={{color:"var(--hx-cyan)",fontWeight:800}}>상담 남기기 →</a></p></div>
-            <h3 style={{color:"#fff",fontSize:"clamp(24px,3.4vw,34px)",margin:"44px 0 8px",wordBreak:"keep-all"}}>이런 고민, AI로 이렇게 풉니다</h3>
-            <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.8,wordBreak:"keep-all"}}>카드를 눌러 넘기면 AI로 해결하는 방법이 보입니다.</p>
-            <style>{`/* 사례 카드 넘김: 앞면 문제, 뒷면 AI 해결법 */
-.case-flip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
-.case-flip{perspective:1200px;min-width:0}
-.case-flip summary{display:block;list-style:none;cursor:pointer}
-.case-flip summary::-webkit-details-marker{display:none}
-.case-flip-inner{display:block;position:relative;width:100%;height:280px;transform-style:preserve-3d;transition:transform .6s ease}
-@media(max-width:760px){.case-flip-grid{grid-template-columns:1fr}.case-flip-inner{height:300px}}
-.case-flip[open] .case-flip-inner{transform:rotateY(180deg)}
-.case-face{display:block;position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:26px;box-sizing:border-box;word-break:keep-all;line-height:1.75}
-.case-front{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff}
-.case-back{background:#0e2a3f;border:1px solid rgba(63,208,201,.45);color:rgba(255,255,255,.92);transform:rotateY(180deg)}
-.case-face b{display:block;font-size:20px;margin:10px 0;color:#fff}
-.case-face .case-tag{color:var(--hx-cyan);font-size:13px;font-weight:800}
-.case-face .case-hint{color:var(--hx-cyan);font-weight:800}
-.case-back a{color:var(--hx-cyan);font-weight:800}
-@media (prefers-reduced-motion:reduce){.case-flip-inner{transition:none}}
-.hx-values-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:1000px){.hx-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.hx-values-grid{grid-template-columns:1fr}}
-`}</style>
-            <div className="case-flip-grid">
-              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 01 · 문제</span><b>검색하면 경쟁사만 나옵니다</b>홈페이지는 만들었는데, 고객이 검색하는 말로 우리 가게가 안 보입니다. 광고를 끊으면 문의도 끊깁니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>검색하면 경쟁사만 나옵니다</b>고객이 찾는 말을 먼저 적고, 그 말마다 페이지를 나눠 AI 코딩 도구로 만듭니다. 검색 등록과 문의 측정을 붙이면 어떤 말에서 문의가 오는지 보입니다.<br/><a href="/ai-build/recipe-website">웹사이트 레시피 보기 →</a></span></span></summary></details>
-              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 02 · 문제</span><b>밤에 온 문의를 놓칩니다</b>영업이 끝나면 전화도, 카톡도 답이 늦어집니다. 아침에 보면 이미 다른 곳으로 갔습니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>밤에 온 문의를 놓칩니다</b>자주 묻는 질문과 상담 신청을 랜딩페이지 한 곳으로 모으고, AI 상담이 먼저 응대하게 합니다. 필요한 건만 담당자에게 넘어옵니다.<br/><a href="/ai-build/recipe-landing">랜딩페이지 레시피 보기 →</a></span></span></summary></details>
-              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 03 · 문제</span><b>상품 사진만 있고 안 팔립니다</b>상세페이지에 사진과 스펙만 있습니다. 고객은 왜 사야 하는지, 자기 고민이 풀리는지 알 수 없습니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>상품 사진만 있고 안 팔립니다</b>고민·해법·사용법·자주 묻는 질문 순서로 다시 짭니다. 미리캔버스와 AI 이미지로 부족한 장면을 채우고, 확인 안 된 후기는 넣지 않습니다.<br/><a href="/ai-build/recipe-detail">상세페이지 레시피 보기 →</a></span></span></summary></details>
-              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 04 · 문제</span><b>같은 내용을 세 번 입력합니다</b>메일 보고, 엑셀 정리, 메신저 공유까지 같은 내용을 반복합니다. 직원이 늘어도 일이 안 줄어듭니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>같은 내용을 세 번 입력합니다</b>매일 쓰는 업무 순서부터 적고, 게시판·사내레터처럼 작은 기능부터 그룹웨어로 만듭니다. 데이터는 한곳에 모아 두 번 입력하지 않게 합니다.<br/><a href="/ai-build/recipe-groupware">그룹웨어 레시피 보기 →</a></span></span></summary></details>
-            </div>
-          </div>
-        </section>
 
 
 

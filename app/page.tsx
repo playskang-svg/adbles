@@ -143,6 +143,23 @@ export default async function Home() {
       <main id="main-content" className="hx">
         <HeroVideo/>
 
+
+        {/* AI 웹사이트 제작 도구와 방법 */}
+        <section className="hx-values" aria-labelledby="ai-build-title">
+          <div className="hx-wrap">
+            <p className="hx-eyebrow light">// AI로 만드는 방법</p>
+            <h2 id="ai-build-title">AI를 활용해 웹사이트를 만드는 툴과 방법, 처음부터 알려드립니다</h2>
+            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>5060 창업을 준비하시면 개발을 몰라도 괜찮습니다. 무엇을 만들지 먼저 정하고, AI로 빠르게 만들고, 사람이 검수해 배포하는 순서입니다. 아래 포트폴리오도 이 방법으로 만들었습니다.</p>
+            <div className="hx-values-grid">
+              <div className="hx-value"><code>STEP 01 · 정하기</code><h3>고객이 찾는 말부터 정합니다</h3><p>업종, 지역, 고객이 검색하는 말을 먼저 정리합니다. AI에게 맡기기 전에, 누구를 위한 사이트인지와 문의 방법이 분명해야 합니다.</p></div>
+              <div className="hx-value"><code>STEP 02 · 만들기</code><h3>AI 코딩 도구로 화면과 기능을 만듭니다</h3><p>AI 코딩 도구로 페이지 구조, 문구 초안, 문의·상담 기능을 빠르게 만듭니다. 이미지는 미리캔버스와 Google Flow·ImageFX를 필요할 때 씁니다.</p></div>
+              <div className="hx-value"><code>STEP 03 · 검수하기</code><h3>사람이 보고 고칩니다</h3><p>AI가 만든 문구와 화면을 그대로 올리지 않습니다. 사실 확인, 모바일 화면, 줄바꿈과 넘침, 문의가 실제로 오는지를 사람이 검수합니다.</p></div>
+              <div className="hx-value"><code>STEP 04 · 올리기</code><h3>Cloudflare로 배포하고 측정합니다</h3><p>완성한 사이트는 Cloudflare Workers로 배포합니다. 검색 등록과 문의 측정을 붙여, 어떤 검색어로 고객이 오는지 확인하며 고쳐 나갑니다.</p></div>
+            </div>
+            <p style={{color:"rgba(255,255,255,.72)",lineHeight:1.8,wordBreak:"keep-all",marginTop:28}}>쓰는 툴은 AI 코딩 도구, 미리캔버스, Google Flow·ImageFX, Cloudflare Workers입니다. 툴보다 중요한 것은 순서입니다. 정하고, 만들고, 검수하고, 측정하는 흐름이 있어야 창업 후에도 고객 문의로 이어집니다.</p>
+          </div>
+        </section>
+
         {/* 1. 회사 개요 */}
         <section className="hx-overview" aria-labelledby="ov-title">
           <div className="hx-wrap hx-overview-grid">
@@ -187,7 +204,7 @@ export default async function Home() {
           <div className="hx-wrap" style={{marginTop:64}} aria-labelledby="portfolio-title">
             <p className="hx-eyebrow light">// PORTFOLIO</p>
             <h3 id="portfolio-title" style={{color:"#fff",fontSize:"clamp(28px,4vw,40px)",margin:"10px 0 12px",wordBreak:"keep-all"}}>포트폴리오</h3>
-            <p style={{color:"rgba(255,255,255,.82)",maxWidth:720,lineHeight:1.7,wordBreak:"keep-all"}}>실제로 운영 중인 대표 사이트 두 곳을 먼저 보여 드립니다. 은퇴 후 사업을 준비하실 때, 고객이 찾고 문의하는 구조가 어떻게 생겼는지 확인해 보세요.</p>
+            <p style={{color:"rgba(255,255,255,.82)",maxWidth:720,lineHeight:1.7,wordBreak:"keep-all"}}>위 방법으로 만든 포트폴리오입니다. 실제로 운영 중인 대표 사이트 두 곳을 먼저 보여 드립니다. 은퇴 후 사업을 준비하실 때, 고객이 찾고 문의하는 구조가 어떻게 생겼는지 확인해 보세요.</p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:20,marginTop:28}}>
               <a style={{display:"block",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.16)",borderRadius:20,padding:28,color:"#fff",textDecoration:"none"}} href="https://jeakyung.com" target="_blank" rel="noopener">
                 <span style={{display:"inline-block",color:"var(--hx-cyan)",fontSize:13,fontWeight:800,marginBottom:12}}>대표 포트폴리오 · 운영 중</span>

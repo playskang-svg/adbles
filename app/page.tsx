@@ -115,6 +115,7 @@ export default async function Home() {
   const insightPosts = allPosts.filter((p) => p.category === SOLUTION_CATEGORY);
   const infoPosts = allPosts.filter((p) => p.category !== SOLUTION_CATEGORY);
   const faq: [string, string][] = [...generalFaq, ...solutions.flatMap((s) => s.faq)];
+  const ownSiteCount = siteNodes.filter((s) => s.ownership === "자사 운영").length;
   const solutionBySlug = Object.fromEntries(solutions.map((s) => [s.slug, s]));
   const stats = [
     { value: TEMPLATE_TOTAL, suffix: "종", label: "업종별 홈페이지 포트폴리오", note: "병원·학원·매장·기업 등 업종별 시안" },
@@ -141,8 +142,10 @@ export default async function Home() {
       </header>
 
       <main id="main-content" className="hx">
+        {/* 첫 화면: 큰 질문 하나 + 누구에게/무엇을/왜 애드블스 세 줄 */}
+        <HeroVideo siteCount={ownSiteCount}/>
         {/* AI 웹사이트 제작 도구와 방법 */}
-        <section className="hx-values" aria-labelledby="ai-build-title">
+        <section className="hx-values" id="ai-build" aria-labelledby="ai-build-title">
           <div className="hx-wrap">
             <p className="hx-eyebrow light">// AI로 만드는 방법</p>
             <h2 id="ai-build-title">AI를 활용해 웹사이트를 만드는 툴과 방법, 처음부터 알려드립니다</h2>
@@ -188,7 +191,6 @@ export default async function Home() {
         </section>
 
 
-        <HeroVideo/>
 
 
         {/* 1. 회사 개요 */}

@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from "react";
 // 영상: Pexels 무료 라이선스 클립 3개(광고 성과 발표·데이터 회의·마케팅 태블릿)를 13초로 이어 붙임.
 // 문구는 꾸밈 없이 평이하게 쓰고, 움직임은 글자 등장 + 오른쪽(모바일은 아래) 모션그래픽으로 준다.
 // 모션그래픽: SNS 광고 → 검색 → 문의 → 성과로 이어지는 흐름. 숫자는 넣지 않는다(지어낸 성과처럼 보이지 않게).
-export function HeroVideo() {
+// 2026-12-18 사용자 지시: 첫 화면은 장황하게 설명하지 말고 큰 질문 하나로 관심을 끈다.
+// 질문 아래 세 줄로 "누가 필요한가 / 무엇을 주나 / 왜 애드블스인가"에만 답한다. 자세한 방법은 아래 섹션(#ai-build)으로.
+export function HeroVideo({ siteCount }: { siteCount?: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [reduced, setReduced] = useState(false);
 
@@ -33,15 +35,20 @@ export function HeroVideo() {
       <div className="video-hero-shade" aria-hidden="true" />
       <HeroFlowGraphic />
       <div className="video-hero-inner">
-        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>5060 창업 준비 · 웹사이트 제작 · 업무 자동화</p>
-        <h1 id="video-hero-title">
-          <span className="vh-line vh-in" style={{ ["--d" as string]: ".12s" }}>은퇴 후 사업, 온라인은 처음이어도</span>
-          <span className="vh-line vh-in" style={{ ["--d" as string]: ".26s" }}>애드블스가 <em className="vh-mark">처음부터 함께합니다</em></span>
+        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>퇴직 후 창업한 5060 사장님께 묻습니다</p>
+        <h1 id="video-hero-title" className="vh-question">
+          <span className="vh-line vh-in" style={{ ["--d" as string]: ".12s" }}>경력은 충분한데,</span>
+          <span className="vh-line vh-in" style={{ ["--d" as string]: ".26s" }}>검색하면 <em className="vh-mark">내 가게가 나오나요?</em></span>
         </h1>
+        <dl className="vh-qa vh-in" style={{ ["--d" as string]: ".4s" }}>
+          <div><dt>누구에게</dt><dd>경험은 많은데 온라인은 처음인 사장님</dd></div>
+          <div><dt>무엇을</dt><dd>검색에 나오는 홈페이지와 문의가 모이는 창구</dd></div>
+          <div><dt>왜 애드블스</dt><dd>{siteCount ? `직접 만들어 운영 중인 사이트 ${siteCount}곳` : "직접 만들어 운영 중인 사이트들"} · <span className="nw">첫 진단 무료</span></dd></div>
+        </dl>
         {/* 2026-12-17 사용자 지시: 제목 아래 작은 설명 문단·메일 줄은 아래 섹션과 같은 내용이라 삭제, 첫 화면 높이도 줄임 */}
-        <div className="video-hero-actions vh-in" style={{ ["--d" as string]: ".42s" }}>
-          <a className="btn-primary" href="/contact?service=consult">무료 상담 신청</a>
-          <a className="video-hero-link" href="/solutions">서비스 안내 보기 →</a>
+        <div className="video-hero-actions vh-in" style={{ ["--d" as string]: ".55s" }}>
+          <a className="btn-primary" href="/contact?service=consult">내 가게 무료 진단 받기</a>
+          <a className="video-hero-link" href="#ai-build">직접 만드는 방법 보기 ↓</a>
         </div>
       </div>
     </section>

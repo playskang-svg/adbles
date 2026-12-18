@@ -141,9 +141,6 @@ export default async function Home() {
       </header>
 
       <main id="main-content" className="hx">
-        <HeroVideo/>
-
-
         {/* AI 웹사이트 제작 도구와 방법 */}
         <section className="hx-values" aria-labelledby="ai-build-title">
           <div className="hx-wrap">
@@ -160,6 +157,10 @@ export default async function Home() {
             <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.8,wordBreak:"keep-all",marginTop:16}}>직접 만드실 수 있게 정보는 열어 둡니다. 다만 창업 단계에서는 시간이 가장 소중합니다. 본업과 창업 준비에 집중하고, 웹사이트와 광고, 업무 처리는 맡기고 싶으시다면 상담을 남겨 주세요. <a href="/contact" style={{color:"var(--hx-cyan)",fontWeight:800}}>상담 남기기 →</a></p>
           </div>
         </section>
+
+
+        <HeroVideo/>
+
 
         {/* 1. 회사 개요 */}
         <section className="hx-overview" aria-labelledby="ov-title">

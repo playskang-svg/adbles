@@ -62,6 +62,10 @@ export function SiteFooter() {
           <a href="/challenge">5060 창업</a>
           <a href="/health">건강검진·질병예방</a><a href="/site">사이트 모음</a>
         </nav>
+        <figure className="footer-info-video">
+          <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" controls muted loop playsInline preload="metadata" aria-label="애드블스 소개 영상" />
+          <figcaption><strong>정보 영상</strong><span>검색·홈페이지·상담이 이어지는 흐름을 짧게 보세요.</span><a href="/ai-build">AI로 만드는 방법 보기 →</a></figcaption>
+        </figure>
         <nav aria-label="사이트 신뢰 정보">
           <strong>사이트 정보</strong>
           <a href="/about">소개</a>

@@ -122,9 +122,9 @@ export function getSolution(slug: string) {
 }
 
 export const mainMenu = [
-  { href: "/solutions/homepage", label: "웹사이트 제작" },
-  { href: "/solutions/automation", label: "자동화 컨설팅" },
-  { href: "/blog", label: "블로그" },
+  { href: "/ai-build", label: "AI로 만들기" },
+  { href: "/solutions", label: "포트폴리오" },
+  { href: "/blog", label: "퇴직·창업 정보" },
 ] as const;
 
 // 상단 메뉴: 재경 홈페이지처럼 상위 카테고리만 나란히 두고, 마우스를 올리면 하위 메뉴가 열린다.
@@ -132,42 +132,42 @@ export const mainMenu = [
 export type SiteMenuChild = { href: string; label: string; external?: boolean; sub?: boolean };
 export type SiteMenuItem = { href: string; label: string; desc: string; external?: boolean; children?: SiteMenuChild[] };
 export const siteMenu: SiteMenuItem[] = [
-   { href: "/about", label: "소개", desc: "애드블스와 편집실, 콘텐츠 원칙", children: [
+  // 고민 순서대로: 누구인지 → 직접 만드는 법 → 실제 사례 → 퇴직 정보 → 도구 → 질문·상담
+  { href: "/about", label: "소개", desc: "어떤 고민을 어떻게 푸는지", children: [
     { href: "/about", label: "애드블스 소개" },
     { href: "/author", label: "운영자 및 편집실" },
     { href: "/editorial-policy", label: "콘텐츠 원칙" },
   ] },
-   { href: "/solutions", label: "포트폴리오", desc: "운영 중인 사이트와 제작 사례", children: [
-    { href: "/solutions", label: "포트폴리오 전체 보기" },
-      { href: "/solutions/homepage", label: "웹사이트 제작" },
+  { href: "/ai-build", label: "AI로 만들기", desc: "따라만 하면 누구나 만드는 AI 웹사이트 제작법", children: [
+    { href: "/ai-build", label: "따라 하기 전체 보기" },
+    { href: "/ai-build/tools", label: "AI 툴 고르기" },
+    { href: "/ai-build/aside-browser", label: "어사이드 브라우저 쓰기" },
+    { href: "/ai-build/prompts", label: "프롬프트 주는 법" },
+    { href: "/ai-build/deploy", label: "배포하고 공개하기" },
+    { href: "/ai-build/pricing", label: "요금제 고르기" },
+    { href: "/ai-build/help", label: "막힐 때 상담 요청" },
+  ] },
+  { href: "/solutions", label: "포트폴리오", desc: "직접 만들어 운영 중인 사이트와 제작 사례", children: [
+    { href: "/solutions", label: "운영 중인 사이트 보기" },
+    { href: "/solutions/homepage", label: "웹사이트 제작" },
     ...webServices.map((w) => ({ href: `/solutions/homepage/${w.slug}`, label: w.label, sub: true })),
     { href: "/solutions/automation", label: "업무 자동화 컨설팅" },
+    { href: "/site", label: "사이트 모음 전체" },
     { href: "https://web.adbles.com/", label: "홈페이지 제작 신청 ↗", external: true },
-    { href: "https://auto.adbles.com/", label: "자동화·AI 챗봇 상담 ↗", external: true },
   ] },
-   { href: "/blog", label: "블로그", desc: "퇴직·생활 정보와 웹솔루션 인사이트", children: [
-    { href: "/blog", label: "블로그 전체" },
-    { href: "/blog/web-solution", label: "웹솔루션 인사이트" },
+  { href: "/blog", label: "퇴직·창업 정보", desc: "퇴직 후 고민을 주제별로 정리한 글", children: [
+    { href: "/blog", label: "정보 글 전체" },
+    { href: "/blog/career", label: "재취업·5060 창업" },
     { href: "/blog/retirement-money", label: "퇴직금·노후 생활비" },
     { href: "/blog/unemployment", label: "실업급여" },
     { href: "/blog/pension", label: "국민연금·퇴직연금" },
     { href: "/blog/health-insurance", label: "건강보험료·건강검진" },
     { href: "/blog/support-tax", label: "정부지원금·세금" },
-    { href: "/blog/career", label: "재취업·창업" },
     { href: "/blog/ai", label: "AI 활용" },
+    { href: "/blog/web-solution", label: "웹솔루션 인사이트" },
   ] },
-   { href: "/site", label: "사이트 모음", desc: "애드블스가 만드는 사이트를 분야별로", children: [
-    { href: "/site", label: "사이트 모음 전체" },
-    { href: "/site/business", label: "웹솔루션·사업" },
-    { href: "/site/money", label: "생활비·5060 창업" },
-    { href: "/site/home", label: "집·이사·수리" },
-    { href: "/site/tech", label: "가전·IT" },
-    { href: "/site/travel", label: "여행" },
-    { href: "/site/care", label: "건강·반려·선물" },
-    { href: "/site/tools", label: "무료 도구" },
-  ] },
-   { href: "/tools", label: "유용한 도구", desc: "계산기·공식 확인처·워크북", children: [
-    { href: "/tools", label: "유용한 도구 전체" },
+  { href: "/tools", label: "계산기·도구", desc: "퇴직금·생활비 계산기와 공식 확인처", children: [
+    { href: "/tools", label: "계산기·도구 전체" },
     { href: "/tools/severance-pay", label: "퇴직금 계산기" },
     { href: "/tools/retirement-runway", label: "퇴직생활비 계산기" },
     { href: "/official-info", label: "실업급여·국민연금 확인" },
@@ -175,7 +175,8 @@ export const siteMenu: SiteMenuItem[] = [
     { href: "/health", label: "건강검진·질병예방" },
     { href: "/blog/free-tools", label: "무료 도구 활용법" },
   ] },
-   { href: "/#faq", label: "FAQ", desc: "자주 묻는 질문, 무료 상담, 오류 제보", children: [
+  { href: "/#faq", label: "FAQ", desc: "자주 묻는 질문, 막히면 상담 요청", children: [
+    { href: "/#faq", label: "자주 묻는 질문" },
     { href: "/contact?service=consult", label: "무료 상담 요청" },
     { href: "/contact", label: "문의·오류 제보" },
     { href: "/search", label: "전체 글 검색" },

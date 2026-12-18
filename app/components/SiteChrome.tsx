@@ -44,9 +44,8 @@ export function SiteFooter() {
       </section>
       <div className="footer-links">
         <nav aria-label="웹솔루션">
-          <strong>웹솔루션</strong>
-          <a href="/solutions">솔루션 전체 보기</a>
-          <a href="/solutions/ads">온라인·SNS광고대행</a>
+          <strong>포트폴리오</strong>
+          <a href="/solutions">운영 중인 사이트 보기</a>
           <a href="/solutions/homepage">웹사이트 제작</a>
           <a href="/solutions/homepage/landing-page">랜딩페이지</a>
           <a href="/solutions/homepage/detail-page">상세페이지</a>
@@ -56,8 +55,8 @@ export function SiteFooter() {
           <a href="https://auto.adbles.com/" target="_blank" rel="noopener">자동화·AI 챗봇 상담</a>
         </nav>
         <nav aria-label="블로그">
-          <strong>블로그</strong>
-          <a href="/blog">블로그 전체</a>
+          <strong>퇴직·창업 정보</strong>
+          <a href="/blog">정보 글 전체</a>
           <a href="/tools">퇴직금 계산기</a>
           <a href="/official-info">실업급여·국민연금</a>
           <a href="/challenge">5060 창업</a>
@@ -65,7 +64,7 @@ export function SiteFooter() {
         </nav>
         <nav aria-label="사이트 신뢰 정보">
           <strong>사이트 정보</strong>
-          <a href="/about">사이트 소개</a>
+          <a href="/about">소개</a>
           <a href="/author">운영자 및 편집실</a>
           <a href="/editorial-policy">콘텐츠 원칙</a>
           <a href="/privacy">개인정보처리방침</a>

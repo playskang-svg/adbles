@@ -85,7 +85,7 @@ export const withAssetVersion = (html: string) => html.replace(/(\/article-(?:th
 type ThumbnailImage = { file: string; description: string; width: number; height: number };
 
 const thumbnailCatalog: readonly ThumbnailImage[] = [
-  { file: "solution-ads.webp", description: "광고 성과 대시보드를 보며 회의하는 광고대행 팀 사진", width: 355, height: 444 },
+  { file: "solution-ads.webp", description: "광고 성과 대시보드를 보며 회의하는 사진", width: 355, height: 444 },
   { file: "solution-homepage.webp", description: "반응형 홈페이지를 작업하는 웹디자이너 사진", width: 355, height: 444 },
   { file: "solution-automation.webp", description: "업무 자동화 흐름을 설명하는 컨설턴트 사진", width: 355, height: 444 },
   { file: "retirement-checklist.webp", description: "체크 표시가 된 퇴직 준비 체크리스트 사진", width: 355, height: 444 },
@@ -112,7 +112,7 @@ const thumbnailByFile = new Map(thumbnailCatalog.map((image) => [image.file, ima
 type ThumbnailRule = { name: string; categories?: readonly string[]; keywords: readonly string[]; pool: readonly string[] };
 
 const thumbnailRules: readonly ThumbnailRule[] = [
-  { name: "solution-ads", keywords: ["광고대행", "검색광고", "광고비", "ad-agency", "search-ads"], pool: ["solution-ads.webp"] },
+  { name: "solution-ads", keywords: ["검색광고", "광고비", "search-ads"], pool: ["solution-ads.webp"] },
   { name: "solution-homepage", keywords: ["검색형 홈페이지", "홈페이지 제작", "그룹웨어", "랜딩페이지", "homepage", "groupware"], pool: ["solution-homepage.webp"] },
   { name: "solution-automation", keywords: ["업무 자동화", "자동화 컨설팅", "챗봇", "automation", "chatbot"], pool: ["solution-automation.webp"] },
   { name: "solution", categories: ["웹솔루션 인사이트"], keywords: [], pool: ["solution-ads.webp", "solution-homepage.webp", "solution-automation.webp"] },

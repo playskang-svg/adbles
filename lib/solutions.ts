@@ -26,11 +26,11 @@ const allSolutions: Solution[] = [
   {
     slug: "ads",
     mascot: { includes: "클릭 수보다 중요한 건 문의예요. 어떤 광고가 문의·구매로 이어졌는지까지 추적해서 보여 드려요." },
-    label: "온라인·SNS광고대행",
-    title: "온라인·SNS광고대행 — 은퇴 후 사업, 광고비가 문의로 바뀌는지 보이게",
+    label: "광고 운영 안내",
+    title: "광고 운영 안내 — 광고비가 문의로 바뀌는지 보이게",
     summary: "5060 창업을 준비하는 분이 첫 고객을 만날 수 있도록, 네이버·구글 검색광고, 인스타그램·페이스북 SNS광고, 당근 광고를 업종과 예산에 맞게 세팅하고, 클릭이 아니라 문의·구매로 이어지는지까지 추적해 운영합니다.",
     image: "/hero-images/hero1.jpg",
-    imageAlt: "광고 성과 대시보드를 함께 보며 회의하는 광고대행 팀",
+    imageAlt: "광고 성과 대시보드를 함께 보며 회의하는 모습",
     ctaHref: "/contact?service=ads",
     ctaLabel: "광고 진단 요청하기",
     forWhom: [
@@ -114,7 +114,7 @@ const allSolutions: Solution[] = [
   },
 ];
 
-// 온라인·SNS광고대행은 서비스 목록·메뉴에서 제거했다(2026-12-18). 상세 주소는 유지한다.
+// 광고 운영 안내는 서비스 목록·메뉴에서 제거했다(2026-12-18). 상세 주소는 유지한다.
 export const solutions: Solution[] = allSolutions.filter((s) => s.slug !== "ads");
 
 export function getSolution(slug: string) {

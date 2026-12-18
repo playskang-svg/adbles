@@ -154,7 +154,7 @@ export default async function Home() {
               <div className="hx-value"><code>STEP 04 · 올리기</code><h3>Cloudflare로 배포하고 측정합니다</h3><p>완성한 사이트는 Cloudflare Workers로 배포합니다. 검색 등록과 문의 측정을 붙여, 어떤 검색어로 고객이 오는지 확인하며 고쳐 나갑니다.</p></div>
             </div>
             <p style={{color:"rgba(255,255,255,.72)",lineHeight:1.8,wordBreak:"keep-all",marginTop:28}}>쓰는 툴은 AI 코딩 도구, 미리캔버스, Google Flow·ImageFX, Cloudflare Workers입니다. 툴보다 중요한 것은 순서입니다. 정하고, 만들고, 검수하고, 측정하는 흐름이 있어야 창업 후에도 고객 문의로 이어집니다.</p>
-            <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.8,wordBreak:"keep-all",marginTop:16}}>직접 만드실 수 있게 정보는 열어 둡니다. 다만 창업 단계에서는 시간이 가장 소중합니다. 본업과 창업 준비에 집중하고, 웹사이트와 광고, 업무 처리는 맡기고 싶으시다면 상담을 남겨 주세요. <a href="/contact" style={{color:"var(--hx-cyan)",fontWeight:800}}>상담 남기기 →</a></p>
+            <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.8,wordBreak:"keep-all",marginTop:16}}>만드는 방법은 열어 두었습니다. 웹사이트도, 상세페이지도, 랜딩페이지도 누구나 만들 수 있습니다. 다만 창업 단계에서 가장 소중한 것은 시간입니다. 그 시간을 내 핵심역량으로 고객을 만나고 수익을 만드는 데 쓰면 레버리지가 훨씬 커집니다. 웹사이트·상세페이지·랜딩페이지는 맡기고 본업에 집중하고 싶으시다면 상담을 남겨 주세요. <a href="/contact" style={{color:"var(--hx-cyan)",fontWeight:800}}>상담 남기기 →</a></p>
           </div>
         </section>
 

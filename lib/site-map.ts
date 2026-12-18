@@ -24,7 +24,7 @@ export const siteRoot = {
   name: "애드블스",
   domain: "adbles.com",
   href: "/",
-  summary: "온라인광고대행·검색형 홈페이지·업무 자동화 컨설팅을 하는 웹솔루션 회사의 본 사이트입니다.",
+  summary: "검색형 홈페이지·업무 자동화 컨설팅을 하는 웹솔루션 회사의 본 사이트입니다.",
 } as const;
 
 export const siteNodes: readonly SiteNode[] = [

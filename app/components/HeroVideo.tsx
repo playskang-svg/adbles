@@ -33,7 +33,7 @@ export function HeroVideo() {
       <div className="video-hero-shade" aria-hidden="true" />
       <HeroFlowGraphic />
       <div className="video-hero-inner">
-        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>은퇴 후 사업 준비 · 온라인·SNS광고대행 · 웹사이트 제작 · 업무 자동화</p>
+        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>5060 창업 준비 · 웹사이트 제작 · 업무 자동화</p>
         <h1 id="video-hero-title">
           <span className="vh-line vh-in" style={{ ["--d" as string]: ".12s" }}>은퇴 후 사업, 온라인은 처음이어도</span>
           <span className="vh-line vh-in" style={{ ["--d" as string]: ".26s" }}>애드블스가 <em className="vh-mark">처음부터 함께합니다</em></span>

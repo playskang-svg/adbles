@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     type: "website",
     locale: "ko_KR",
-    images: [{ url: "/project-og-v2.jpg", width: 1200, height: 630, alt: "애드블스 — 온라인광고대행·검색형 홈페이지·자동화 컨설팅" }],
+    images: [{ url: "/project-og-v2.jpg", width: 1200, height: 630, alt: "애드블스 — 검색형 홈페이지·자동화 컨설팅" }],
   },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESCRIPTION, images:["/project-og-v2.jpg"] },
 };

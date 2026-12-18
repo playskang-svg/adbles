@@ -31,8 +31,19 @@ export default async function AiGuidePage({ params }: { params: Promise<{ slug: 
       <InnerHeader path={`/ai-build/${guide.slug}`} eyebrow="웹솔루션 인사이트" title={guide.title} description={guide.summary} />
       <main className="content-shell">
         {walk && <RecipeWalkthrough walk={walk} />}
-        {walk && <h2 className="rw-more">한 번 더 정리</h2>}
-        {guide.sections.map((s) => (
+        {walk ? (
+          <details className="rw-text-more">
+            <summary>글로 읽기 (자세한 설명)</summary>
+            {guide.sections.map((s) => (
+              <section key={s.heading}>
+                <h3>{s.heading}</h3>
+                {s.body.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </section>
+            ))}
+          </details>
+        ) : guide.sections.map((s) => (
           <section key={s.heading}>
             <h2>{s.heading}</h2>
             {s.body.map((p, i) => (

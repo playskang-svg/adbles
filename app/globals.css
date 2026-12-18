@@ -2329,3 +2329,15 @@ body:has(.mobile-menu-layer) .adb-chat-fab{visibility:hidden}
 }
 .rw-summary h2,.rw-head h3,.rw-more{font-weight:800;letter-spacing:-.02em}
 .rw-shots figure:not(.is-phone) img{max-width:820px}
+.rw-lead{margin:0;font-size:clamp(19px,2.4vw,22px);font-weight:800;color:#0f3f45;word-break:keep-all}
+.rw-chips{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.rw-chips li{padding:12px 18px;border-radius:14px;background:#fff;border:2px solid #0f6f75;color:#0f4f55;font-weight:800;font-size:16.5px;word-break:keep-all}
+.rw-bad{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#f4f4f4;border:2px dashed #c6c6c6}
+.rw-bad span{display:block;font-size:13px;font-weight:800;color:#a33}
+.rw-bad p{margin:4px 0 0;font-size:16px;color:#777;text-decoration:line-through}
+.rw-shots.is-multi:not(.has-phone){grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.rw-links{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.rw-links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;background:#0f6f75;color:#fff;font-weight:800;text-decoration:none}
+.rw-links a:hover{background:#0b585d}
+.rw-text-more{max-width:900px;margin:0 auto 32px;border:1px solid #e2e8ea;border-radius:16px;padding:0 20px}
+.rw-text-more summary{cursor:pointer;padding:16px 0;font-weight:800}

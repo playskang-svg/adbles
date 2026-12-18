@@ -27,13 +27,9 @@ export const metadata: Metadata = {
   },
   icons: {
     // 2026-12-18 파비콘을 명함 AD 모노그램으로 교체(svg는 다크 모드에서 흰색). ico·png 바이너리는 API 푸시로 교체할 수 없어 기존 AD 마크 파일을 유지한다(후속 로컬 커밋으로 재생성 필요). ?v= 는 브라우저 케시 갱신용.
-    icon: [
-      { url: "/favicon.svg?v=20261218", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=20261217", sizes: "16x16 32x32 48x48" },
-      { url: "/icon-192.png?v=20261217", type: "image/png", sizes: "192x192" },
-    ],
+    icon: [{ url: "/favicon.svg?v=20261218", type: "image/svg+xml" }],
     shortcut: "/favicon.svg?v=20261218",
-    apple: { url: "/apple-touch-icon.png?v=20261217", sizes: "180x180" },
+    apple: { url: "/favicon.svg?v=20261218", type: "image/svg+xml" },
   },
   openGraph: {
     title: SITE_NAME,

@@ -2181,3 +2181,23 @@ body:has(.mobile-menu-layer) .adb-chat-fab{visibility:hidden}
   .brand-header .brand-copy small{max-width:none;font-size:11px;white-space:nowrap}
   .site-header .brand-header,.inner-brand-row .brand-header{gap:9px}
 }
+
+/* 2026-12-18: 푸터 사이트 정보 왼쪽 여백에 정보 영상, 섹션 상하 여백 축소 */
+.footer-info-video{margin:0;min-width:0}
+.footer-info-video video{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:16px;background:#0b1a2e;box-shadow:0 14px 30px rgba(11,26,46,.16)}
+.footer-info-video figcaption{display:grid;gap:5px;margin-top:12px;color:#60757d;font-size:12px;line-height:1.6;word-break:keep-all}
+.footer-info-video figcaption strong{color:var(--navy);font-size:13px}
+.footer-info-video figcaption a{color:var(--teal);font-weight:800;text-decoration:none}
+.hx-blog{padding:52px 0 48px}
+.hx-faq{padding:60px 0;margin-top:0}
+.hx-insight{padding:72px 0 28px}
+.hx-overview{padding:76px 0 64px}
+.hx-services{padding:76px 0 60px}
+.hx-audience{padding:8px 0 72px}
+.hx-process{padding:72px 0}
+.hx-contact{padding:64px 0}
+@media(max-width:560px){
+  .hx-overview,.hx-services,.hx-values,.hx-process,.hx-insight,.hx-blog{padding-top:48px;padding-bottom:42px}
+  .hx-faq{padding:48px 0}
+  .hx-contact{padding:48px 0}
+}

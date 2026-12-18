@@ -2221,3 +2221,42 @@ body:has(.mobile-menu-layer) .adb-chat-fab{visibility:hidden}
 }
 .vh-qa dd .nw{white-space:nowrap}
 @media(min-width:1101px){.video-hero-fx{width:min(30vw,420px);right:max(20px,calc((100vw - 1320px) / 2))}.video-hero h1.vh-question{font-size:clamp(36px,4.6vw,68px)}}
+.vh-q2 .vh-mark::after{animation-delay:1.8s}
+
+/* 2026-12-18 v2 첫 화면: 가운데 정렬, 화면 가득, 질문 두 개가 차례로 뜬다 */
+.video-hero{min-height:calc(100svh - 112px);justify-content:center}
+.vh-shade-strong{background:radial-gradient(ellipse at 50% 45%,rgba(8,22,31,.72) 0%,rgba(8,22,31,.9) 70%,rgba(8,22,31,.96) 100%)}
+.video-hero-inner.vh-center{text-align:center;display:flex;flex-direction:column;align-items:center;padding:72px 24px 96px}
+.vh-center .video-hero-kicker{margin-bottom:26px;font-size:16px;color:#5fe0d6;letter-spacing:.02em}
+.video-hero h1.vh-question{font-size:clamp(40px,6.4vw,92px);line-height:1.2;font-weight:900;letter-spacing:-.04em;max-width:none}
+.vh-question .vh-line+.vh-line{margin-top:.18em}
+.vh-q2{color:#fff}
+.vh-br-m{display:none}
+.vh-answer{margin:38px 0 0;font-size:clamp(17px,1.7vw,21px);line-height:1.75;color:rgba(255,255,255,.78);word-break:keep-all}
+.vh-answer b{color:#fff;font-weight:800}
+.vh-center .video-hero-actions{justify-content:center;margin-top:30px}
+.vh-proof{margin:22px 0 0;font-size:14px;color:rgba(255,255,255,.6)}
+.vh-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:#fff;text-decoration:none;font-size:18px;animation:vh-bob 2s ease-in-out 3.4s infinite both}
+@keyframes vh-bob{0%,100%{transform:translate(-50%,0);opacity:.7}50%{transform:translate(-50%,8px);opacity:1}}
+@media(max-width:1100px){.video-hero{min-height:calc(100svh - 84px)}.video-hero-inner.vh-center{padding:56px 22px 88px}}
+@media(max-width:600px){
+  .vh-br-m{display:inline}
+  .video-hero h1.vh-question{font-size:clamp(32px,9.6vw,42px);line-height:1.26}
+  .vh-question .vh-line+.vh-line{margin-top:.5em}
+  .vh-center .video-hero-kicker{font-size:14px;margin-bottom:20px}
+  .vh-answer{font-size:15.5px;margin-top:28px}
+  .video-hero-inner.vh-center{padding:44px 20px 84px}
+}
+@media (prefers-reduced-motion:reduce){.vh-scroll{animation:none}}
+
+/* 두 번째 섹션 맨 앞: 깃허브 공개 소스 카드 */
+.gh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.gh-card{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;transition:border-color .2s,background .2s,transform .2s;min-width:0}
+.gh-card:hover{border-color:rgba(95,224,214,.6);background:rgba(255,255,255,.09);transform:translateY(-2px)}
+.gh-step{font-size:12.5px;font-weight:800;color:#5fe0d6}
+.gh-card b{font-size:21px;font-weight:800}
+.gh-card code{font-size:12.5px;color:rgba(255,255,255,.55);overflow-wrap:anywhere}
+.gh-desc{font-size:15px;line-height:1.65;color:rgba(255,255,255,.82);word-break:keep-all;flex:1}
+.gh-go{margin-top:6px;font-size:14px;font-weight:800;color:#5fe0d6}
+@media(max-width:1000px){.gh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gh-grid{grid-template-columns:1fr}}

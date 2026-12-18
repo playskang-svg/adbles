@@ -83,6 +83,16 @@ const coreServices = [
   },
 ];
 
+// 두 번째 섹션 맨 앞: 실제로 쓰는 깃허브 공개 소스(2026-12-18 저장소 주소 확인). 설명은 과장 없이 하는 일만.
+const githubSources = [
+  { step: "만들기 · AI 코딩 도구", name: "Claude Code", repo: "anthropics/claude-code", desc: "하고 싶은 말을 적으면 화면과 기능 코드를 짜 주는 AI 코딩 도구입니다." },
+  { step: "만들기 · AI 코딩 도구", name: "Codex CLI", repo: "openai/codex", desc: "OpenAI가 공개한 코딩 도구입니다. 같은 일을 다른 AI로 해 볼 때 씁니다." },
+  { step: "만들기 · AI 코딩 도구", name: "Gemini CLI", repo: "google-gemini/gemini-cli", desc: "구글 제미나이로 코드를 만드는 공개 도구입니다. 구글 계정으로 시작합니다." },
+  { step: "뼈대 · 사이트 틀", name: "vinext", repo: "cloudflare/vinext", desc: "이 사이트가 쓰는 틀입니다. Next.js 방식 그대로 Cloudflare에 올릴 수 있습니다." },
+  { step: "올리기 · 배포", name: "Cloudflare 템플릿", repo: "cloudflare/templates", desc: "바로 띄울 수 있는 사이트·기능 예제 모음입니다. 빈 화면에서 시작하지 않아도 됩니다." },
+  { step: "올리기 · 배포", name: "Wrangler", repo: "cloudflare/workers-sdk", desc: "만든 사이트를 명령 한 줄로 인터넷에 올리는 Cloudflare 도구입니다." },
+];
+
 const steps = [
   { title: "무료 진단", body: "지금 쓰는 홈페이지와 업무 흐름을 먼저 봅니다." },
   { title: "설계 제안", body: "검색어·채널·자동화 우선순위와 범위, 일정을 정리해 드립니다." },
@@ -96,6 +106,7 @@ const generalFaq: [string, string][] = [
 ];
 
 // 메인 팝업: 솔루션 데이터(lib/solutions.ts)에서 그대로 가져온다. 새 안내를 띄우려면 id 를 바꿔 넣는다.
+const POPUP_ON = false;
 const homepageSolution = solutions.find(s => s.slug === "homepage");
 const popupDocs: PopupDoc[] = homepageSolution ? [{
   id: "homepage-groupware-2026-12b",
@@ -147,9 +158,21 @@ export default async function Home() {
         {/* AI 웹사이트 제작 도구와 방법 */}
         <section className="hx-values" id="ai-build" aria-labelledby="ai-build-title">
           <div className="hx-wrap">
-            <p className="hx-eyebrow light">// AI로 만드는 방법</p>
-            <h2 id="ai-build-title">AI를 활용해 웹사이트를 만드는 툴과 방법, 처음부터 알려드립니다</h2>
-            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>개발을 몰라도 괜찮습니다. 저희가 모아 둔 툴과 방법을 그대로 공개합니다. 보시고 직접 만드셔도 됩니다. 무엇을 만들지 먼저 정하고, AI로 빠르게 만들고, 사람이 검수해 배포하는 순서입니다. 아래 포트폴리오도 이 방법으로 만들었습니다.</p>
+            <p className="hx-eyebrow light">// 만드는 방법 · GITHUB 소스</p>
+            <h2 id="ai-build-title">직접 알리고 싶다면, 만드는 법부터 드립니다</h2>
+            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>애드블스가 쓰는 깃허브 공개 소스입니다. 모두 무료로 받을 수 있고, 이 사이트도 이 도구들로 만들었습니다.</p>
+            <div className="gh-grid">
+              {githubSources.map((g) => (
+                <a className="gh-card" key={g.repo} href={`https://github.com/${g.repo}`} target="_blank" rel="noopener">
+                  <span className="gh-step">{g.step}</span>
+                  <b>{g.name}</b>
+                  <code>github.com/{g.repo}</code>
+                  <span className="gh-desc">{g.desc}</span>
+                  <span className="gh-go">깃허브에서 보기 ↗</span>
+                </a>
+              ))}
+            </div>
+            <h3 style={{color:"#fff",fontSize:"clamp(22px,3vw,30px)",margin:"48px 0 0",wordBreak:"keep-all"}}>이 소스로 만드는 순서</h3>
             <div className="hx-values-grid">
               <div className="hx-value"><code>STEP 01 · 정하기</code><h3>고객이 찾는 말부터 정합니다</h3><p>업종, 지역, 고객이 검색하는 말을 먼저 정리합니다. AI에게 맡기기 전에, 누구를 위한 사이트인지와 문의 방법이 분명해야 합니다.</p></div>
               <div className="hx-value"><code>STEP 02 · 만들기</code><h3>AI 코딩 도구로 화면과 기능을 만듭니다</h3><p>AI 코딩 도구로 페이지 구조, 문구 초안, 문의·상담 기능을 빠르게 만듭니다. 이미지는 미리캔버스와 Google Flow·ImageFX를 필요할 때 씁니다.</p></div>
@@ -417,7 +440,8 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <SitePopup docs={popupDocs} />
+      {/* 2026-12-18 사용자 지시: 첫 화면 질문을 가리지 않게 메인 팝업은 끈다. 다시 켜려면 POPUP_ON 을 true 로. */}
+      {POPUP_ON && <SitePopup docs={popupDocs} />}
       <Reveal />
 
       <SiteFooter/>

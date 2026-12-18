@@ -34,10 +34,10 @@ const values = [
 ];
 
 const audiences = [
-  { tag: "5060 START", title: "은퇴 후 사업을 준비하는 분", pain: "경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막할 때", fit: ["ads", "homepage"] },
+  { tag: "5060 START", title: "은퇴 후 사업을 준비하는 분", pain: "경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막할 때", fit: ["homepage"] },
   { tag: "CLINIC · ACADEMY", title: "병원·학원·전문직", pain: "상담 문의가 전화·카톡·폼으로 흩어져 놓치는 고객이 생길 때", fit: ["homepage", "automation"] },
   { tag: "SMALL BUSINESS", title: "소상공인·중소기업", pain: "회사 소개 사이트가 검색에 안 나오고, 사내 업무는 메신저와 엑셀로 돌아갈 때", fit: ["homepage", "automation"] },
-  { tag: "BRAND", title: "온라인 판매·브랜드", pain: "광고비는 늘어나는데 어떤 채널이 매출을 만드는지 모를 때", fit: ["ads", "automation"] },
+  { tag: "BRAND", title: "온라인 판매·브랜드", pain: "광고비는 늘어나는데 어떤 채널이 매출을 만드는지 모를 때", fit: ["automation"] },
 ] as const;
 
 // 핵심 가치 아래 흐르는 템플릿 띠: web.adbles.com 업종별 템플릿 84종 중 24개(첫 화면 캡처, public/template-strip).
@@ -124,9 +124,9 @@ export default async function Home() {
   ];
 
   const jsonLd = {"@context":"https://schema.org","@graph":[
-    {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",description:"온라인·SNS광고대행·웹사이트 제작(검색형 홈페이지·랜딩페이지·상세페이지·붙박이형 그룹웨어)·업무 자동화 컨설팅",url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/ad-monogram.svg`},makesOffer:solutions.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.label,url:`${SITE_URL}/solutions/${s.slug}`}})),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"contact@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
+    {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",description:"웹사이트 제작(검색형 홈페이지·랜딩페이지·상세페이지·붙박이형 그룹웨어)·업무 자동화 컨설팅",url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/ad-monogram.svg`},makesOffer:solutions.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.label,url:`${SITE_URL}/solutions/${s.slug}`}})),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"contact@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
     {"@type":"WebSite","@id":`${SITE_URL}/#website`,url:SITE_URL,name:SITE_NAME,description:SITE_DESCRIPTION,publisher:{"@id":`${SITE_URL}/#organization`},inLanguage:"ko-KR",potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:`${SITE_URL}/search?q={search_term_string}`},"query-input":"required name=search_term_string"}},
-    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["은퇴 후 사업","퇴직 후 창업","5060 창업","온라인광고대행","SNS광고대행","웹사이트 제작","검색형 홈페이지","소상공인 홈페이지","랜딩페이지","상세페이지","그룹웨어","업무 자동화","AI 챗봇"]},
+    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["은퇴 후 사업","퇴직 후 창업","5060 창업","웹사이트 제작","검색형 홈페이지","소상공인 홈페이지","랜딩페이지","상세페이지","그룹웨어","업무 자동화","AI 챗봇"]},
     {"@type":"FAQPage","@id":`${SITE_URL}/#faq`,mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}
   ]};
 
@@ -268,11 +268,6 @@ export default async function Home() {
               ))}
             </div>
             <p className="hx-service-legal">표시 금액은 시중 평균 대비 낮춘 런칭 프로모션 할인가이며 부가세 별도입니다. 회사 이메일 외부 유료 계정, AI 외부 API 토큰·서버 비용은 실비로 따로 듭니다. <a href="https://web.adbles.com/#plans" target="_blank" rel="noopener">전체 요금표 보기</a></p>
-            <a className="hx-service-sub" href="/solutions/ads">
-              <code>+ PLUS</code>
-              <span><b>온라인·SNS광고대행도 함께 맡습니다.</b> 네이버·구글·메타·당근 광고를 만든 웹사이트와 연결해, 클릭이 아니라 문의까지 추적합니다.</span>
-              <strong>광고대행 보기 <span aria-hidden="true">→</span></strong>
-            </a>
           </div>
         </section>
 

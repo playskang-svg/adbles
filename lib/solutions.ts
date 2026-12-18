@@ -22,7 +22,7 @@ export type Solution = {
   subs?: SubService[];
 };
 
-export const solutions: Solution[] = [
+const allSolutions: Solution[] = [
   {
     slug: "ads",
     mascot: { includes: "클릭 수보다 중요한 건 문의예요. 어떤 광고가 문의·구매로 이어졌는지까지 추적해서 보여 드려요." },
@@ -114,12 +114,14 @@ export const solutions: Solution[] = [
   },
 ];
 
+// 온라인·SNS광고대행은 서비스 목록·메뉴에서 제거했다(2026-12-18). 상세 주소는 유지한다.
+export const solutions: Solution[] = allSolutions.filter((s) => s.slug !== "ads");
+
 export function getSolution(slug: string) {
-  return solutions.find((s) => s.slug === slug);
+  return allSolutions.find((s) => s.slug === slug);
 }
 
 export const mainMenu = [
-  { href: "/solutions/ads", label: "온라인·SNS광고대행" },
   { href: "/solutions/homepage", label: "웹사이트 제작" },
   { href: "/solutions/automation", label: "자동화 컨설팅" },
   { href: "/blog", label: "블로그" },
@@ -137,8 +139,7 @@ export const siteMenu: SiteMenuItem[] = [
   ] },
    { href: "/solutions", label: "포트폴리오", desc: "운영 중인 사이트와 제작 사례", children: [
     { href: "/solutions", label: "포트폴리오 전체 보기" },
-    { href: "/solutions/ads", label: "온라인·SNS광고대행" },
-    { href: "/solutions/homepage", label: "웹사이트 제작" },
+      { href: "/solutions/homepage", label: "웹사이트 제작" },
     ...webServices.map((w) => ({ href: `/solutions/homepage/${w.slug}`, label: w.label, sub: true })),
     { href: "/solutions/automation", label: "업무 자동화 컨설팅" },
     { href: "https://web.adbles.com/", label: "홈페이지 제작 신청 ↗", external: true },

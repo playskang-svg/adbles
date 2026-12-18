@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MascotTip } from "../components/Mascot";
 import { InnerHeader, SiteFooter } from "../components/SiteChrome";
 
-export const metadata:Metadata={title:"회사 소개",description:"애드블스는 퇴직을 앞두고 5060 창업을 고민하는 분을 위해, 창업 준비 정보와 온라인·SNS광고대행, 웹사이트 제작, 업무 자동화를 한 팀에서 연결해 첫 고객을 만나는 길을 돕는 회사입니다.",alternates:{canonical:"/about"}};
+export const metadata:Metadata={title:"소개",description:"애드블스는 퇴직을 앞두고 5060 창업을 고민하는 분을 위해, 창업 준비 정보와 온라인·SNS광고대행, 웹사이트 제작, 업무 자동화를 한 팀에서 연결해 첫 고객을 만나는 길을 돕는 회사입니다.",alternates:{canonical:"/about"}};
 
-export default function About(){return <><InnerHeader path="/about" eyebrow="회사 소개" title="퇴직을 앞두고 은퇴 후 사업을 고민하신다면" description="경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막하신가요. 애드블스는 퇴직을 앞둔 분이 5060 창업을 준비할 때, 무엇부터 해야 할지 고민별로 정리해 드리고 필요한 준비를 처음부터 끝까지 함께합니다. 광고·홈페이지·상담을 따로 고민하지 마세요. 고객이 찾고, 문의하고, 답받고, 기록으로 남는 전 과정을 한 팀이 설계합니다."/><main className="content-shell">
+export default function About(){return <><InnerHeader path="/about" eyebrow="소개" title="퇴직을 앞두고 은퇴 후 사업을 고민하신다면" description="경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막하신가요. 애드블스는 퇴직을 앞둔 분이 5060 창업을 준비할 때, 무엇부터 해야 할지 고민별로 정리해 드리고 필요한 준비를 처음부터 끝까지 함께합니다. 광고·홈페이지·상담을 따로 고민하지 마세요. 고객이 찾고, 문의하고, 답받고, 기록으로 남는 전 과정을 한 팀이 설계합니다."/><main className="content-shell">
   <h2>이런 상태라면 구조 문제입니다</h2>
   <ul>
     <li>사업은 시작했는데 고객이 어디서 오는지 모릅니다.</li>

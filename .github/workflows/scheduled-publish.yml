@@ -1,0 +1,60 @@
+name: Scheduled publish
+
+on:
+  schedule:
+    # 21:00 UTC = 06:00 KST (next day). Runs daily.
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      ADBLES_CLOUDFLARE_API_TOKEN: ${{ secrets.ADBLES_CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.ADBLES_CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish due scheduled posts (KST)
+        run: node scripts/publish-due.mjs
+
+      - name: Commit published changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "adbles-bot"
+            git config user.email "bot@adbles.com"
+            git add -A
+            git commit -m "Publish scheduled posts $(TZ=Asia/Seoul date +%F)"
+            git push
+          else
+            echo "No posts due today."
+          fi
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Cloudflare Pages
+        if: env.ADBLES_CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler pages deploy dist --project-name=adbles --branch=main --commit-dirty=true
+
+      - name: Deploy skipped notice
+        if: env.ADBLES_CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::ADBLES_CLOUDFLARE_API_TOKEN secret is not set. Skipping Cloudflare deploy."

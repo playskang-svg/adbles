@@ -21,13 +21,13 @@ export default function About(){return <><InnerHeader path="/about" eyebrow="소
     <li><strong>찾게 합니다</strong> — 검색형 홈페이지로 고객이 먼저 찾게 합니다.</li>
     <li><strong>문의하게 합니다</strong> — 검색해서 들어온 고객이 상담 신청까지 가도록 랜딩페이지를 잇습니다.</li>
     <li><strong>놓치지 않습니다</strong> — 24시간 AI 상담 챗봇과 상담 구조로 영업시간 외 문의까지 받습니다.</li>
-    <li><strong>남기고 줄입니다</strong> — 붙박이형 그룹웨어와 업무 자동화로 기록은 남기고 반복은 줄입니다.</li>
+    <li><strong>남기고 줄입니다</strong> — 맞춤형 그룹웨어와 업무 자동화로 기록은 남기고 반복은 줄입니다.</li>
   </ol>
   <p>디지털 도구가 처음이어도 괜찮습니다. 무엇을 왜 쓰는지는 한 팀이 처음부터 끝까지 보고 설명하고, 사업하시는 분은 본업에 집중하시면 됩니다.</p>
 
   <h2>창업 준비를 이렇게 돕습니다</h2>
   <ul>
-    <li><a href="/solutions/homepage">웹사이트 제작</a> — 검색에 노출되는 구조의 홈페이지, 랜딩페이지·상세페이지, 회사 방식에 맞춘 붙박이형 그룹웨어를 만듭니다.</li>
+    <li><a href="/solutions/homepage">웹사이트 제작</a> — 검색에 노출되는 구조의 홈페이지, 랜딩페이지·상세페이지, 회사 방식에 맞춘 맞춤형 그룹웨어를 만듭니다.</li>
     <li><a href="/solutions/automation">업무 자동화 컨설팅</a> — 반복 업무 자동화와 24시간 AI 상담 챗봇을 설계·구축합니다.</li>
   </ul>
 

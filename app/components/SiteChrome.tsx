@@ -35,7 +35,7 @@ export function SiteFooter() {
       <section className="footer-intro" aria-labelledby="footer-site-name">
         <Brand/>
         <h2 id="footer-site-name">검색에 걸리는 홈페이지,<br/>성과가 보이는 광고, 일이 줄어드는 자동화</h2>
-        <p>애드블스는 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어)과 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 블로그에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
+        <p>애드블스는 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·맞춤형 그룹웨어)과 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 블로그에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
         <div className="footer-contact" aria-label="사이트 운영 및 문의 정보">
           <p><span>관리자</span><strong>어썸라이프</strong></p>
           <p><span>이메일 문의</span><a href="mailto:contact@adbles.com">contact@adbles.com</a></p>
@@ -49,7 +49,7 @@ export function SiteFooter() {
           <a href="/solutions/homepage">웹사이트 제작</a>
           <a href="/solutions/homepage/landing-page">랜딩페이지</a>
           <a href="/solutions/homepage/detail-page">상세페이지</a>
-          <a href="/solutions/homepage/groupware">붙박이형 그룹웨어</a>
+          <a href="/solutions/homepage/groupware">맞춤형 그룹웨어</a>
           <a href="/solutions/automation">업무 자동화 컨설팅</a>
           <a href="https://web.adbles.com/" target="_blank" rel="noopener">홈페이지 제작 신청</a>
           <a href="https://auto.adbles.com/" target="_blank" rel="noopener">자동화·AI 챗봇 상담</a>

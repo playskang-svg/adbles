@@ -28,13 +28,13 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 const values = [
-  { code: "SEARCH", title: "검색을 먼저 설계합니다", body: "어떤 검색어로 고객이 찾아오는지부터 정하고, 광고·홈페이지·글을 그 검색어에 맞춰 만듭니다." },
+  { code: "SEARCH", title: "검색을 먼저 설계합니다", body: "어떤 검색어로 고객이 찾아오는지부터 정하고, 홈페이지와 글을 그 검색어에 맞춰 만듭니다." },
   { code: "TRACK", title: "문의까지 추적합니다", body: "클릭 수가 아니라 전화·문의·구매가 어디서 왔는지 측정해 예산과 화면을 고칩니다." },
   { code: "AUTOMATE", title: "만든 뒤 일이 줄어듭니다", body: "접수·견적·예약처럼 반복되는 일은 자동화와 AI 챗봇으로 넘겨 사람은 상담에 집중합니다." },
 ];
 
 const audiences = [
-  { tag: "5060 START", title: "은퇴 후 사업을 준비하는 분", pain: "경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막할 때", fit: ["homepage"] },
+  { tag: "5060 START", title: "어디서 시작할지 막막할 때", pain: "경험은 충분한데 온라인과 홈페이지는 처음이라 첫 단추가 안 끼워질 때", fit: ["homepage"] },
   { tag: "CLINIC · ACADEMY", title: "병원·학원·전문직", pain: "상담 문의가 전화·카톡·폼으로 흩어져 놓치는 고객이 생길 때", fit: ["homepage", "automation"] },
   { tag: "SMALL BUSINESS", title: "소상공인·중소기업", pain: "회사 소개 사이트가 검색에 안 나오고, 사내 업무는 메신저와 엑셀로 돌아갈 때", fit: ["homepage", "automation"] },
   { tag: "BRAND", title: "온라인 판매·브랜드", pain: "광고비는 늘어나는데 어떤 채널이 매출을 만드는지 모를 때", fit: ["automation"] },
@@ -84,14 +84,14 @@ const coreServices = [
 ];
 
 const steps = [
-  { title: "무료 진단", body: "지금 쓰는 광고 계정·홈페이지·업무 흐름을 먼저 봅니다." },
+  { title: "무료 진단", body: "지금 쓰는 홈페이지와 업무 흐름을 먼저 봅니다." },
   { title: "설계 제안", body: "검색어·채널·자동화 우선순위와 범위, 일정을 정리해 드립니다." },
-  { title: "구축·세팅", body: "광고 세팅, 홈페이지·그룹웨어 제작, 자동화를 만듭니다." },
+  { title: "구축·세팅", body: "홈페이지·그룹웨어 제작과 자동화를 만듭니다." },
   { title: "측정·개선", body: "문의·전환을 추적하고 정기 리포트로 공유하며 고쳐 나갑니다." },
 ];
 
 const generalFaq: [string, string][] = [
-  ["세 가지 서비스를 따로 맡겨도 되나요?", "네. 광고만, 홈페이지만, 자동화만 맡기셔도 됩니다. 필요한 경우에만 서로 연결해 설계합니다."],
+  ["필요한 것만 맡겨도 되나요?", "네. 홈페이지만, 자동화만 맡기셔도 됩니다. 필요한 경우에만 서로 연결해 설계합니다."],
   ["상담은 어떻게 신청하나요?", "무료 상담 요청 페이지에 지금 상황을 남기시거나 contact@adbles.com 으로 메일을 보내 주세요."],
 ];
 
@@ -146,7 +146,7 @@ export default async function Home() {
           <div className="hx-wrap">
             <p className="hx-eyebrow light">// AI로 만드는 방법</p>
             <h2 id="ai-build-title">AI를 활용해 웹사이트를 만드는 툴과 방법, 처음부터 알려드립니다</h2>
-            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>5060 창업을 준비하시면 개발을 몰라도 괜찮습니다. 저희가 모아 둔 툴과 방법을 그대로 공개합니다. 보시고 직접 만드셔도 됩니다. 무엇을 만들지 먼저 정하고, AI로 빠르게 만들고, 사람이 검수해 배포하는 순서입니다. 아래 포트폴리오도 이 방법으로 만들었습니다.</p>
+            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>개발을 몰라도 괜찮습니다. 저희가 모아 둔 툴과 방법을 그대로 공개합니다. 보시고 직접 만드셔도 됩니다. 무엇을 만들지 먼저 정하고, AI로 빠르게 만들고, 사람이 검수해 배포하는 순서입니다. 아래 포트폴리오도 이 방법으로 만들었습니다.</p>
             <div className="hx-values-grid">
               <div className="hx-value"><code>STEP 01 · 정하기</code><h3>고객이 찾는 말부터 정합니다</h3><p>업종, 지역, 고객이 검색하는 말을 먼저 정리합니다. AI에게 맡기기 전에, 누구를 위한 사이트인지와 문의 방법이 분명해야 합니다.</p></div>
               <div className="hx-value"><code>STEP 02 · 만들기</code><h3>AI 코딩 도구로 화면과 기능을 만듭니다</h3><p>AI 코딩 도구로 페이지 구조, 문구 초안, 문의·상담 기능을 빠르게 만듭니다. 이미지는 미리캔버스와 Google Flow·ImageFX를 필요할 때 씁니다.</p></div>
@@ -168,22 +168,22 @@ export default async function Home() {
           <div className="hx-wrap hx-overview-grid">
             <div>
               <p className="hx-eyebrow">// ABOUT ADBLES</p>
-              <h2 id="ov-title">퇴직을 앞둔 분의 은퇴 후 사업,<br/>광고·홈페이지·자동화를 <em>하나의 흐름</em>으로</h2>
+              <h2 id="ov-title">경험은 충분한데, 고객은 어디서 만나죠?<br/>검색·홈페이지·상담을 <em>하나의 흐름</em>으로</h2>
             </div>
             {/* 편지지에 손글씨로 쓴 소개 + 형광펜. 서비스·문의·바로가기는 아래 서비스/문의 섹션에 있어 뺐다.
                 손글씨 글꼴은 이 글에 쓰인 글자만 담은 파일(public/fonts/nanum-pen-letter.woff2)이라, 문구를 바꾸면 글꼴 파일도 다시 만든다. */}
             <div className="hx-overview-copy">
               <article className="hx-letter hx-reveal" aria-label="애드블스 소개">
-                <p>고객이 검색하고, 광고를 보고, 홈페이지에서 문의하고, 그 문의가 처리되기까지.</p>
+                <p>고객이 검색해서 찾고, 홈페이지에서 문의하고, 그 문의에 답하고 기록이 남기까지.</p>
                 <p>애드블스는 이 과정을 <mark className="hx-hl" style={{ ["--hl-d" as string]: "0.35s" }}>끊기지 않게 잇는 일</mark>을 합니다.</p>
-                <p className="hx-letter-gap">광고·홈페이지·사내 업무를 따로 맡기면 <mark className="hx-hl" style={{ ["--hl-d" as string]: "1.05s" }}>어디서 고객이 새는지</mark> 보이지 않습니다.</p>
+                <p className="hx-letter-gap">홈페이지·상담·사내 업무가 따로 놀면 <mark className="hx-hl" style={{ ["--hl-d" as string]: "1.05s" }}>어디서 고객이 새는지</mark> 보이지 않습니다.</p>
                 <p>그래서 <mark className="hx-hl" style={{ ["--hl-d" as string]: "1.75s" }}>한 팀이 처음부터 끝까지</mark> 보고 설계합니다.</p>
                 <p className="hx-letter-sign">— 애드블스 드림</p>
               </article>
             </div>
             {/* 넓은 화면: 제목 아래 빈 곳, 좁은 화면: 내용 맨 아래 */}
             <MascotTip pose="wave" title="안녕하세요, 애디예요!" className="hx-overview-mascot">
-              광고를 보고 들어온 고객이 문의까지 오는 길, 어디서 끊기는지 같이 찾아 드릴게요. 궁금한 건 오른쪽 아래 <b>Ai애디</b>에게 물어보세요.
+              검색해서 들어온 고객이 문의까지 오는 길, 어디서 끊기는지 같이 찾아 드릴게요. 궁금한 건 오른쪽 아래 <b>Ai애디</b>에게 물어보세요.
             </MascotTip>
           </div>
         </section>
@@ -207,7 +207,7 @@ export default async function Home() {
           <div className="hx-wrap" style={{marginTop:64}} aria-labelledby="portfolio-title">
             <p className="hx-eyebrow light">// PORTFOLIO</p>
             <h3 id="portfolio-title" style={{color:"#fff",fontSize:"clamp(28px,4vw,40px)",margin:"10px 0 12px",wordBreak:"keep-all"}}>포트폴리오</h3>
-            <p style={{color:"rgba(255,255,255,.82)",maxWidth:720,lineHeight:1.7,wordBreak:"keep-all"}}>위 방법으로 만든 포트폴리오입니다. 실제로 운영 중인 대표 사이트 두 곳을 먼저 보여 드립니다. 은퇴 후 사업을 준비하실 때, 고객이 찾고 문의하는 구조가 어떻게 생겼는지 확인해 보세요.</p>
+            <p style={{color:"rgba(255,255,255,.82)",maxWidth:720,lineHeight:1.7,wordBreak:"keep-all"}}>위 방법으로 만든 포트폴리오입니다. 실제로 운영 중인 대표 사이트 두 곳을 먼저 보여 드립니다. 고객이 찾고 문의하는 구조가 어떻게 생겼는지, 직접 눌러 보며 확인해 보세요.</p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:20,marginTop:28}}>
               <a style={{display:"block",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.16)",borderRadius:20,padding:28,color:"#fff",textDecoration:"none"}} href="https://jeakyung.com" target="_blank" rel="noopener">
                 <span style={{display:"inline-block",color:"var(--hx-cyan)",fontSize:13,fontWeight:800,marginBottom:12}}>대표 포트폴리오 · 운영 중</span>
@@ -249,7 +249,7 @@ export default async function Home() {
             {/* 2026-12-17: 애플 스토어식 카드(두 색 제목 · 글자 위 · 사진 아래 · 둥근 큰 카드 · 모바일 가로 넘기기) */}
             <div className="hx-shelf-head">
               <p className="hx-eyebrow">// SERVICES</p>
-              <h2 id="solution-title"><b>은퇴 후 사업에 필요한 핵심 솔루션 3가지.</b> <span>고객은 웹사이트로, 회사 일은 ERP·그룹웨어로, 반복 업무는 AI로.</span></h2>
+              <h2 id="solution-title"><b>고민을 푸는 세 가지 방법.</b> <span>고객은 웹사이트로, 회사 일은 ERP·그룹웨어로, 반복 업무는 AI로.</span></h2>
             </div>
             <div className="hx-service-grid">
               {coreServices.map((s, i) => (
@@ -343,7 +343,7 @@ export default async function Home() {
               </MascotTip>
               <div className="hx-faq-cta">
                 <strong>답을 못 찾으셨나요?</strong>
-                <p>광고·홈페이지·자동화 중 어디서 막혔는지만 알려 주셔도, 무엇부터 바꾸면 좋을지 같이 정리해 드려요.</p>
+                <p>홈페이지·상담·자동화 중 어디서 막혔는지만 알려 주셔도, 무엇부터 바꾸면 좋을지 같이 정리해 드려요.</p>
                 <a className="btn-primary" href="/contact?service=consult">상담 요청하기</a>
               </div>
             </div>
@@ -377,7 +377,7 @@ export default async function Home() {
             <div>
               <p className="hx-eyebrow light">// CONTACT</p>
               <h2 id="contact-title">어디서부터 손봐야 할지<br/>모르겠다면, 먼저 물어보세요</h2>
-              <p>5060 창업을 준비 중이거나 막 시작하셨다면, 지금 무엇부터 해야 할지 고민부터 함께 정리해 드립니다.</p>
+              <p>무엇부터 해야 할지 막막하시다면, 고민부터 함께 정리해 드립니다.</p>
             </div>
             <div className="hx-contact-card">
               <a href="/contact?service=consult" className="btn-primary">창업 고민 상담</a>

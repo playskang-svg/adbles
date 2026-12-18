@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { InnerHeader, SiteFooter } from "../../components/SiteChrome";
 import { ArticleThumbnail } from "../../components/ArticleMedia";
 import { getPublishedPosts } from "../../../lib/repository";
-import { blogTopics } from "../../../lib/blog";
+import { blogTopics, visibleBlogTopics } from "../../../lib/blog";
 import { SITE_URL } from "../../../lib/site";
 
 export const revalidate = 3600;
@@ -37,7 +37,7 @@ export default async function BlogTopicPage({ params }: { params: Promise<{ topi
     <main className="content-shell blog-index">
       <nav className="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">블로그</a><span>›</span><span aria-current="page">{t.label}</span></nav>
       <nav className="blog-topic-chips" aria-label="블로그 주제">
-        {blogTopics.map((x) => <a key={x.slug} href={`/blog/${x.slug}`} aria-current={x.slug === t.slug ? "page" : undefined} className={x.slug === t.slug ? "is-active" : undefined}>{x.label}</a>)}
+        {visibleBlogTopics.map((x) => <a key={x.slug} href={`/blog/${x.slug}`} aria-current={x.slug === t.slug ? "page" : undefined} className={x.slug === t.slug ? "is-active" : undefined}>{x.label}</a>)}
       </nav>
       {posts.length === 0 ? <p>아직 글이 없습니다.</p> :
       <div className="newsroom-category-grid">

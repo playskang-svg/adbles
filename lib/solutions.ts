@@ -152,7 +152,6 @@ export const siteMenu: SiteMenuItem[] = [
     { href: "/blog/pension", label: "국민연금·퇴직연금" },
     { href: "/blog/health-insurance", label: "건강보험료·건강검진" },
     { href: "/blog/support-tax", label: "정부지원금·세금" },
-    { href: "/blog/side-job", label: "부업·N잡" },
     { href: "/blog/career", label: "재취업·창업" },
     { href: "/blog/ai", label: "AI 활용" },
   ] },

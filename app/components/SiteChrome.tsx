@@ -60,7 +60,7 @@ export function SiteFooter() {
           <a href="/blog">블로그 전체</a>
           <a href="/tools">퇴직금 계산기</a>
           <a href="/official-info">실업급여·국민연금</a>
-          <a href="/challenge">퇴직 후 부업</a>
+          <a href="/challenge">5060 창업</a>
           <a href="/health">건강검진·질병예방</a><a href="/site">사이트 모음</a>
         </nav>
         <nav aria-label="사이트 신뢰 정보">

@@ -2,8 +2,12 @@ import { COMPANY_NAME, COMPANY_URL, SITE_NAME, SITE_TAGLINE, SITE_URL } from "..
 import { GROUPWARE_URL, PARTNER_URL, siteMenu } from "../../lib/solutions";
 import { MobileMenu } from "./MobileMenu";
 
-export function Brand() {
-  // 2026-12-18 명함 AD 모노그램(네이비, 밝은 배경용) + 기존 '애드블스' 글자 워드마크 조합. 헤더·푸터 공통.
+export function Brand({ variant = "default" }:{ variant?: "default" | "header" } = {}) {
+  // 헤더 전용: 파트너 헤더처럼 어두운 네이비 배경에 흰색 AD 모노그램 + ADBLES + 슬로건. 푸터 등 기본 브랜드는 그대로 둔다.
+  if (variant === "header") {
+    return <a className="brand brand-text brand-header" href="/" aria-label={`${SITE_NAME} 홈`}><img className="brand-logo" src="/ad-monogram-white.svg" alt="" width={742} height={567}/><span className="brand-copy"><strong className="brand-word">ADBLES</strong><small>퇴직이 기회가 된다</small></span></a>;
+  }
+  // 2026-12-18 명함 AD 모노그램(네이비, 밝은 배경용) + 기존 '애드블스' 글자 워드마크 조합. 푸터 공통.
   return <a className="brand brand-text" href="/" aria-label={`${SITE_NAME} 홈`}><img className="brand-logo" src="/ad-monogram.svg" alt="" width={742} height={567}/><span className="brand-copy"><strong className="brand-word">{SITE_NAME}</strong><small>{SITE_TAGLINE}</small></span></a>;
 }
 
@@ -22,7 +26,7 @@ export function InnerHeader({ eyebrow, title, description, path, crumbs=[], crum
   const url=path?`${SITE_URL}${path}`:undefined;
   const current=crumbLabel??title;
   const jsonLd=url?{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":`${url}#webpage`,url,name:title,description,inLanguage:"ko-KR",isPartOf:{"@id":`${SITE_URL}/#website`}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"홈",item:SITE_URL},...crumbs.map((c,i)=>({"@type":"ListItem",position:i+2,name:c.name,item:`${SITE_URL}${c.href}`})),{"@type":"ListItem",position:crumbs.length+2,name:current,item:url}]}]}:null;
-  return <>{jsonLd&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>}<div className="inner-brand-row sticky-bar"><Brand/><PortalNav className="inner-portal-nav"/><MobileMenu/></div><header className="inner-header">{path&&<nav className="breadcrumb inner-breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span>{crumbs.map(c=><span key={c.href} className="crumb-mid"><a href={c.href}>{c.name}</a><span>›</span></span>)}<span aria-current="page">{current}</span></nav>}<p className="eyebrow inner-eyebrow">{eyebrow}</p><h1>{title}</h1>{description&&<p className="inner-description">{description}</p>}</header></>;
+  return <>{jsonLd&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>}<div className="inner-brand-row sticky-bar"><Brand variant="header"/><PortalNav className="inner-portal-nav"/><MobileMenu/></div><header className="inner-header">{path&&<nav className="breadcrumb inner-breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span>{crumbs.map(c=><span key={c.href} className="crumb-mid"><a href={c.href}>{c.name}</a><span>›</span></span>)}<span aria-current="page">{current}</span></nav>}<p className="eyebrow inner-eyebrow">{eyebrow}</p><h1>{title}</h1>{description&&<p className="inner-description">{description}</p>}</header></>;
 }
 
 export function SiteFooter() {

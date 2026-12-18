@@ -2067,3 +2067,117 @@ body:has(.mobile-menu-layer) .adb-chat-fab{visibility:hidden}
   .site-header .brand .brand-logo,.inner-brand-row .brand .brand-logo{height:32px}
   .footer-intro .brand .brand-logo{height:34px}
 }
+
+/* ===== 2026-12-18 상단 헤더: 파트너 헤더처럼 어두운 네이비 + 흰색 로고 조합 =====
+   홈(.site-header)과 하위 페이지 고정 바(.inner-brand-row.sticky-bar)만 바꾼다.
+   푸터 브랜드와 본문·링크·메뉴 기능은 그대로 둔다. */
+.site-header,
+.inner-brand-row.sticky-bar{
+  background:#0b1a2e!important;
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  box-shadow:0 10px 28px rgba(4,16,30,.18);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+/* 헤더 전용 브랜드: 흰색 AD 모노그램 + ADBLES + 슬로건 */
+.brand-header{color:#fff;min-width:0}
+.brand-header .brand-copy{gap:3px;white-space:nowrap}
+.brand-header .brand-copy strong.brand-word{
+  padding-right:0;
+  color:#fff;
+  -webkit-text-fill-color:#fff;
+  background:none;
+  font-size:clamp(23px,1.9vw,27px);
+  font-weight:850;
+  letter-spacing:.04em;
+  line-height:1.1;
+  word-break:keep-all;
+}
+.brand-header .brand-copy strong.brand-word::after{display:none}
+.brand-header:hover .brand-copy strong.brand-word{background-image:none;color:#fff}
+.brand-header .brand-copy small{
+  color:#b9c9d8;
+  font-size:12px;
+  font-weight:650;
+  letter-spacing:-.01em;
+  line-height:1.35;
+  white-space:nowrap;
+  word-break:keep-all;
+}
+/* 메뉴 글자·아이콘은 밝게, 눌렀을 때만 흰색으로 또렷하게 */
+.site-header .main-nav a,
+.inner-brand-row .inner-portal-nav a,
+.site-header .mega-nav .mega-top,
+.inner-brand-row .mega-nav .mega-top{color:#e6edf5}
+.site-header .main-nav a:hover,
+.site-header .main-nav a:focus-visible,
+.inner-brand-row .inner-portal-nav a:hover,
+.inner-brand-row .inner-portal-nav a:focus-visible{color:#fff}
+.site-header .gw-links,
+.inner-brand-row .gw-links{color:#c3d2e0}
+.site-header .gw-links a:hover,
+.site-header .gw-links a:focus-visible,
+.inner-brand-row .gw-links a:hover,
+.inner-brand-row .gw-links a:focus-visible{color:#fff}
+.site-header .search-link{color:#e6edf5}
+.site-header .search-link:hover,
+.site-header .search-link:focus-visible{color:#fff}
+.site-header .search-link span{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff}
+/* 상담 신청 등 헤더 버튼은 네이비 위에서 눈에 띄게 */
+.site-header .tool-link{background:var(--orange);color:#fff}
+.site-header .tool-link:hover,
+.site-header .tool-link:focus-visible{background:#f08a3c;color:#fff}
+/* 메가메뉴 드롭다운도 네이비 계열로 */
+.site-header .mega-panel,
+.inner-brand-row .mega-panel{
+  background:#10243c;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 20px 46px rgba(3,12,24,.38);
+}
+.site-header .mega-panel a,
+.inner-brand-row .mega-panel a{color:#dbe6f0}
+.site-header .mega-panel a:hover,
+.site-header .mega-panel a:focus-visible,
+.inner-brand-row .mega-panel a:hover,
+.inner-brand-row .mega-panel a:focus-visible{background:rgba(255,255,255,.1);color:#fff}
+.site-header .mega-panel li.mega-sub a,
+.inner-brand-row .mega-panel li.mega-sub a{color:#aebfd2}
+.site-header .mega-panel li.mega-sub a::before,
+.inner-brand-row .mega-panel li.mega-sub a::before{background:rgba(255,255,255,.35)}
+.site-header .mega-panel li.mega-sub a:hover::before,
+.site-header .mega-panel li.mega-sub a:focus-visible::before,
+.inner-brand-row .mega-panel li.mega-sub a:hover::before,
+.inner-brand-row .mega-panel li.mega-sub a:focus-visible::before{background:var(--orange)}
+/* 모바일 메뉴 버튼 */
+.site-header .mobile-menu-toggle,
+.inner-brand-row .mobile-menu-toggle{
+  color:#fff;
+  background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.3);
+}
+/* 모바일 메뉴 서랍도 네이비로 일관되게 */
+.mobile-menu-drawer{background:#0b1a2e;color:#e6edf5}
+.mobile-menu-drawer>header{border-bottom-color:rgba(255,255,255,.35)}
+.mobile-menu-drawer>header div>span{color:#9fc3d8}
+.mobile-menu-drawer>header strong{color:#fff}
+.mobile-menu-drawer .mobile-menu-close{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.mobile-menu-drawer nav .mm-quick a{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff}
+.mobile-menu-drawer nav .mm-quick a[href^="/contact"]{border-color:var(--orange);background:var(--orange);color:#fff}
+.mobile-menu-drawer .mm-group{border-bottom-color:rgba(255,255,255,.16)}
+.mobile-menu-drawer nav strong{color:#fff}
+.mobile-menu-drawer nav small{color:#aebfd2}
+.mobile-menu-drawer .mm-group.is-open .mm-group-toggle strong{color:#ffd9b8}
+.mobile-menu-drawer .mm-sub{background:rgba(255,255,255,.07)}
+.mobile-menu-drawer nav .mm-sub a{color:#dbe6f0}
+.mobile-menu-drawer nav .mm-sub a[aria-current="page"]{background:rgba(255,255,255,.14);color:#fff}
+.mobile-menu-drawer nav .mm-sub .mm-indent a{color:#aebfd2}
+.mobile-menu-drawer nav .mm-sub .mm-indent a::before{background:rgba(255,255,255,.35)}
+.mobile-menu-drawer>footer.mm-foot>a{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff}
+.mobile-menu-drawer>footer.mm-foot>p{color:#aebfd2}
+.mobile-menu-drawer>footer.mm-foot>p a{color:#ffd9b8}
+@media(max-width:600px){
+  .brand-header .brand-copy strong.brand-word{font-size:20px;letter-spacing:.03em}
+  .brand-header .brand-copy small{max-width:none;font-size:11px;white-space:nowrap}
+  .site-header .brand-header,.inner-brand-row .brand-header{gap:9px}
+}

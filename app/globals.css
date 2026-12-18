@@ -2057,3 +2057,13 @@ body:has(.mobile-menu-layer) .adb-chat-fab{visibility:hidden}
   .footer-contact a{font-size:13px}
   .byline .byline-ai{font-size:11px}
 }
+
+/* ===== 2026-12-18 명함 AD 모노그램 로고(742:567 비율 유지, 왜곡 금지) ===== */
+.brand.brand-text{gap:12px;min-width:0}
+.brand .brand-logo{width:auto;height:42px;aspect-ratio:742/567;flex:0 0 auto;object-fit:contain;filter:none}
+.footer-intro .brand .brand-logo{height:38px}
+@media(max-width:600px){
+  .brand.brand-text{gap:9px}
+  .site-header .brand .brand-logo,.inner-brand-row .brand .brand-logo{height:32px}
+  .footer-intro .brand .brand-logo{height:34px}
+}

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { InnerHeader, SiteFooter } from "../../components/SiteChrome";
 import { aiGuides, getAiGuide } from "../../../lib/ai-guides";
+import { walkthroughs } from "../../../lib/ai-walkthroughs";
+import { RecipeWalkthrough } from "../../components/RecipeWalkthrough";
 
 export function generateStaticParams() {
   return aiGuides.map((g) => ({ slug: g.slug }));
@@ -23,10 +25,13 @@ export default async function AiGuidePage({ params }: { params: Promise<{ slug: 
   const guide = getAiGuide(slug);
   if (!guide) notFound();
   const others = aiGuides.filter((g) => g.slug !== guide.slug);
+  const walk = walkthroughs[guide.slug];
   return (
     <>
       <InnerHeader path={`/ai-build/${guide.slug}`} eyebrow="웹솔루션 인사이트" title={guide.title} description={guide.summary} />
       <main className="content-shell">
+        {walk && <RecipeWalkthrough walk={walk} />}
+        {walk && <h2 className="rw-more">한 번 더 정리</h2>}
         {guide.sections.map((s) => (
           <section key={s.heading}>
             <h2>{s.heading}</h2>

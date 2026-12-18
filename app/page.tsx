@@ -20,7 +20,7 @@ import { blogTopics, SOLUTION_CATEGORY, topicHref } from "../lib/blog";
 // 연혁·파트너·대표 인사말·오시는 길은 확인된 자료가 생기면 넣는다(지어서 쓰지 않는다).
 
 export const metadata: Metadata = {
-  title: { absolute: "애드블스 | 온라인·SNS광고대행·웹사이트 제작·자동화 컨설팅" },
+  title: { absolute: "애드블스 | 은퇴 후 사업 온라인·SNS광고대행·홈페이지 제작" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
@@ -34,9 +34,9 @@ const values = [
 ];
 
 const audiences = [
-  { tag: "LOCAL", title: "지역 매장·소상공인", pain: "플레이스·당근에 보이긴 하는데 예약·문의로 이어지지 않을 때", fit: ["ads", "homepage"] },
+  { tag: "5060 START", title: "은퇴 후 사업을 준비하는 분", pain: "경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막할 때", fit: ["ads", "homepage"] },
   { tag: "CLINIC · ACADEMY", title: "병원·학원·전문직", pain: "상담 문의가 전화·카톡·폼으로 흩어져 놓치는 고객이 생길 때", fit: ["homepage", "automation"] },
-  { tag: "SMB · B2B", title: "중소기업·B2B", pain: "회사 소개 사이트가 검색에 안 나오고, 사내 업무는 메신저와 엑셀로 돌아갈 때", fit: ["homepage", "automation"] },
+  { tag: "SMALL BUSINESS", title: "소상공인·중소기업", pain: "회사 소개 사이트가 검색에 안 나오고, 사내 업무는 메신저와 엑셀로 돌아갈 때", fit: ["homepage", "automation"] },
   { tag: "BRAND", title: "온라인 판매·브랜드", pain: "광고비는 늘어나는데 어떤 채널이 매출을 만드는지 모를 때", fit: ["ads", "automation"] },
 ] as const;
 
@@ -126,7 +126,7 @@ export default async function Home() {
   const jsonLd = {"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",description:"온라인·SNS광고대행·웹사이트 제작(검색형 홈페이지·랜딩페이지·상세페이지·붙박이형 그룹웨어)·업무 자동화 컨설팅",url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/brand-mark-v2.png`},makesOffer:solutions.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.label,url:`${SITE_URL}/solutions/${s.slug}`}})),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"contact@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
     {"@type":"WebSite","@id":`${SITE_URL}/#website`,url:SITE_URL,name:SITE_NAME,description:SITE_DESCRIPTION,publisher:{"@id":`${SITE_URL}/#organization`},inLanguage:"ko-KR",potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:`${SITE_URL}/search?q={search_term_string}`},"query-input":"required name=search_term_string"}},
-    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["온라인광고대행","SNS광고대행","웹사이트 제작","검색형 홈페이지","랜딩페이지","상세페이지","그룹웨어","업무 자동화","AI 챗봇"]},
+    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["은퇴 후 사업","퇴직 후 창업","5060 창업","온라인광고대행","SNS광고대행","웹사이트 제작","검색형 홈페이지","소상공인 홈페이지","랜딩페이지","상세페이지","그룹웨어","업무 자동화","AI 챗봇"]},
     {"@type":"FAQPage","@id":`${SITE_URL}/#faq`,mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}
   ]};
 
@@ -148,7 +148,7 @@ export default async function Home() {
           <div className="hx-wrap hx-overview-grid">
             <div>
               <p className="hx-eyebrow">// ABOUT ADBLES</p>
-              <h2 id="ov-title">광고, 홈페이지, 업무 자동화를<br/><em>하나의 흐름</em>으로 설계하는 웹솔루션 회사</h2>
+              <h2 id="ov-title">퇴직을 앞둔 분의 은퇴 후 사업,<br/>광고·홈페이지·자동화를 <em>하나의 흐름</em>으로</h2>
             </div>
             {/* 편지지에 손글씨로 쓴 소개 + 형광펜. 서비스·문의·바로가기는 아래 서비스/문의 섹션에 있어 뺐다.
                 손글씨 글꼴은 이 글에 쓰인 글자만 담은 파일(public/fonts/nanum-pen-letter.woff2)이라, 문구를 바꾸면 글꼴 파일도 다시 만든다. */}
@@ -209,7 +209,7 @@ export default async function Home() {
             {/* 2026-12-17: 애플 스토어식 카드(두 색 제목 · 글자 위 · 사진 아래 · 둥근 큰 카드 · 모바일 가로 넘기기) */}
             <div className="hx-shelf-head">
               <p className="hx-eyebrow">// SERVICES</p>
-              <h2 id="solution-title"><b>애드블스 핵심 솔루션 3가지.</b> <span>고객은 웹사이트로, 회사 일은 ERP·그룹웨어로, 반복 업무는 AI로.</span></h2>
+              <h2 id="solution-title"><b>은퇴 후 사업에 필요한 핵심 솔루션 3가지.</b> <span>고객은 웹사이트로, 회사 일은 ERP·그룹웨어로, 반복 업무는 AI로.</span></h2>
             </div>
             <div className="hx-service-grid">
               {coreServices.map((s, i) => (
@@ -242,7 +242,7 @@ export default async function Home() {
             <div className="hx-head">
               <div>
                 <p className="hx-eyebrow">// WHO WE HELP</p>
-                <h2 id="aud-title">이런 고민이라면 맞습니다</h2>
+                <h2 id="aud-title">퇴직 후 창업, 이런 고민이라면 맞습니다</h2>
               </div>
             </div>
             <div className="hx-audience-grid">
@@ -342,7 +342,7 @@ export default async function Home() {
             <div>
               <p className="hx-eyebrow light">// CONTACT</p>
               <h2 id="contact-title">어디서부터 손봐야 할지<br/>모르겠다면, 먼저 물어보세요</h2>
-              <p>지금 쓰는 광고·홈페이지·업무 방식을 알려 주시면 무엇부터 바꾸면 좋을지 정리해 드립니다.</p>
+              <p>은퇴 후 사업을 준비 중이거나 막 시작하셨다면, 지금 광고·홈페이지·상담 중 어디서 고객이 새는지부터 함께 확인해 드립니다.</p>
             </div>
             <div className="hx-contact-card">
               <a href="/contact?service=consult" className="btn-primary">무료 상담 요청</a>

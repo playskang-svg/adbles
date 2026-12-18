@@ -33,10 +33,10 @@ export function HeroVideo() {
       <div className="video-hero-shade" aria-hidden="true" />
       <HeroFlowGraphic />
       <div className="video-hero-inner">
-        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>검색광고 · SNS광고대행 · 웹사이트 제작 · 업무 자동화</p>
+        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>은퇴 후 사업 준비 · 온라인·SNS광고대행 · 웹사이트 제작 · 업무 자동화</p>
         <h1 id="video-hero-title">
-          <span className="vh-line vh-in" style={{ ["--d" as string]: ".12s" }}>손님은 더 오게, 일은 더 쉽게</span>
-          <span className="vh-line vh-in" style={{ ["--d" as string]: ".26s" }}>애드블스가 <em className="vh-mark">한 번에 맡습니다</em></span>
+          <span className="vh-line vh-in" style={{ ["--d" as string]: ".12s" }}>은퇴 후 사업, 온라인은 처음이어도</span>
+          <span className="vh-line vh-in" style={{ ["--d" as string]: ".26s" }}>애드블스가 <em className="vh-mark">처음부터 함께합니다</em></span>
         </h1>
         {/* 2026-12-17 사용자 지시: 제목 아래 작은 설명 문단·메일 줄은 아래 섹션과 같은 내용이라 삭제, 첫 화면 높이도 줄임 */}
         <div className="video-hero-actions vh-in" style={{ ["--d" as string]: ".42s" }}>

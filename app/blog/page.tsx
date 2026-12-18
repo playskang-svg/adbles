@@ -19,7 +19,7 @@ export default async function BlogPage() {
   const posts = await getPublishedPosts();
   const groups = groupPostsByTopic(posts);
   return <>
-    <InnerHeader path="/blog" eyebrow="ADBLES BLOG" title="애드블스 블로그" description="공식 자료로 확인한 생활·제도 정보와 웹솔루션 실무 글을 주제별로 모았습니다."/>
+    <InnerHeader path="/blog" eyebrow="ADBLES BLOG" title="애드블스 블로그" description="퇴직 후의 경제활동을 설계합니다. 공식 자료로 확인한 생활·제도 정보와 웹솔루션 실무 글을 주제별로 모았습니다."/>
     <main className="content-shell blog-index">
       <nav className="blog-topic-chips" aria-label="블로그 주제">
         {groups.map(({ topic, posts }) => topic.slug

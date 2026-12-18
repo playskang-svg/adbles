@@ -1,34 +1,43 @@
 import type { Metadata } from "next";
 import { MascotTip } from "../components/Mascot";
 import { InnerHeader, SiteFooter } from "../components/SiteChrome";
-import { HeroCarousel } from "../components/HeroCarousel";
-import { SITE_TAGLINE } from "../../lib/site";
 
-export const metadata:Metadata={title:"회사 소개",description:"애드블스는 온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 생활·제도 정보 블로그도 함께 운영합니다.",alternates:{canonical:"/about"}};
+export const metadata:Metadata={title:"회사 소개",description:"애드블스는 은퇴 후 사업을 시작하려는 분을 위해 온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 한 팀에서 연결해, 광고부터 상담과 업무 처리까지 문의가 끊기지 않게 설계하는 웹솔루션 회사입니다.",alternates:{canonical:"/about"}};
 
-export default function About(){return <><InnerHeader path="/about" eyebrow="ABOUT ADBLES" title="마케팅 웹솔루션 파트너, 애드블스" description="온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 한 팀에서 연결해 설계합니다."/><main className="content-shell"><h2>애드블스가 하는 일</h2><ul><li><a href="/solutions/ads">온라인광고대행</a> — 네이버·구글·메타·당근 광고를 문의·구매 기준으로 운영합니다.</li><li><a href="/solutions/homepage">웹사이트 제작</a> — 검색에 노출되는 구조의 홈페이지, 랜딩페이지·상세페이지, 회사 방식에 맞춘 붙박이형 그룹웨어를 만듭니다.</li><li><a href="/solutions/automation">업무 자동화 컨설팅</a> — 반복 업무 자동화와 24시간 AI 상담 챗봇을 설계·구축합니다.</li></ul><MascotTip pose="wave">안녕하세요, 애드블스 안내 로봇 애디예요. 광고·홈페이지·자동화를 따로따로 맡기지 않고, 한 팀에서 이어서 설계해요.</MascotTip><p>문의: <a href="mailto:contact@adbles.com">contact@adbles.com</a></p><h2>애드블스 블로그</h2>
+export default function About(){return <><InnerHeader path="/about" eyebrow="회사 소개" title="퇴직을 앞두고 은퇴 후 사업을 고민하신다면" description="경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막하신가요. 애드블스는 퇴직을 앞둔 분이 은퇴 후 사업을 준비할 때, 문의가 끊기지 않게 처음부터 끝까지 잇는 서비스를 제공합니다. 온라인·SNS광고대행, 웹사이트 제작, 업무 자동화 컨설팅을 따로 맡기지 마세요. 고객이 찾고, 문의하고, 답받고, 기록으로 남는 전 과정을 한 팀이 설계합니다."/><main className="content-shell">
+  <h2>이런 상태라면 구조 문제입니다</h2>
+  <ul>
+    <li>사업은 시작했는데 고객이 어디서 오는지 모릅니다.</li>
+    <li>광고비는 나가는데 상담 신청은 그대로입니다.</li>
+    <li>홈페이지는 있는데 검색하면 경쟁사가 먼저 나옵니다.</li>
+    <li>문의가 와도 답이 늦어 고객을 놓칩니다.</li>
+    <li>광고, 홈페이지, 상담이 따로 놀아 어디서 고객이 새는지 보이지 않습니다.</li>
+    <li>디지털 도구가 낯설어 같은 반복 업무에 매일 사람이 묶입니다.</li>
+  </ul>
+  <p>퇴직을 앞두고 은퇴 후 사업을 고민하거나, 이미 시작하셨다면 업력에서 오는 경험은 강점이지만, 고객을 만나는 방식은 예전과 다릅니다. 문제는 광고, 홈페이지, 상담, 업무를 각각 따로 맡길 때 생깁니다. 조각 사이에서 고객이 새는데, 어디서 새는지 보이지 않기 때문입니다.</p>
 
-  <section className="about-statement">
-    <div className="about-statement-copy">
-      <p className="eyebrow">{SITE_TAGLINE}</p>
-      <h2>퇴직 후 막막함을,<br/><em>실행 가능한 계획으로.</em></h2>
-      <p className="about-lead">내 돈이 몇 달을 버틸지 계산하고, 오늘 필요한 한 가지부터 시작하세요.</p>
-      <div className="hero-actions">
-        <a className="primary-button" href="/tools/retirement-runway">내 준비기간 계산하기 <span aria-hidden="true">→</span></a>
-        <a className="text-button" href="/challenge">30일 수입 챌린지</a>
-      </div>
-    </div>
-    <figure className="hero-project-visual">
-      <HeroCarousel />
-      <figcaption><span>SECOND INCOME PROJECT</span><strong>경험을 수입으로 바꾸는 두 번째 시작</strong></figcaption>
-    </figure>
-  </section>
+  <h2>애드블스는 조각이 아니라 연결을 만듭니다</h2>
+  <ol>
+    <li><strong>찾게 합니다</strong> — 검색형 홈페이지와 온라인·SNS광고로 고객이 먼저 찾게 합니다.</li>
+    <li><strong>문의하게 합니다</strong> — 광고 문구와 이어지는 랜딩페이지로 상담 신청까지 연결합니다.</li>
+    <li><strong>놓치지 않습니다</strong> — 24시간 AI 상담 챗봇과 상담 구조로 영업시간 외 문의까지 받습니다.</li>
+    <li><strong>남기고 줄입니다</strong> — 붙박이형 그룹웨어와 업무 자동화로 기록은 남기고 반복은 줄입니다.</li>
+  </ol>
+  <p>디지털 도구가 처음이어도 괜찮습니다. 무엇을 왜 쓰는지는 한 팀이 처음부터 끝까지 보고 설명하고, 사업하시는 분은 본업에 집중하시면 됩니다.</p>
 
-  <div className="article-copy policy-copy">
-  <h2>퇴직하면 가장 먼저 무엇을 해야 할까요?</h2><p>정답은 사람마다 다르지만 시작점은 비슷합니다. 한 달에 꼭 필요한 돈을 알고, 지금 가진 자금으로 버틸 시간을 계산하고, 놓치면 안 되는 제도와 날짜를 챙기는 일입니다. 애드블스 블로그는 이 세 가지를 정리한 뒤 새로운 일과 수입을 준비하도록 안내합니다.</p>
-  <h2>정보보다 ‘내가 할 다음 행동’을 남깁니다</h2><p>글을 읽고도 다시 검색해야 한다면 충분한 도움이 되지 못합니다. 그래서 가능한 한 계산식, 비교표, 체크리스트와 공식 확인 경로를 함께 제공합니다. 독자는 자기 숫자를 넣고, 자기 지역과 조건을 확인하고, 오늘 할 일 한 가지를 고를 수 있습니다.</p>
-  <h2>과장된 성공담보다 현실적인 기준을 다룹니다</h2><p>새로운 수입에는 시간과 시행착오가 필요합니다. 예상 매출만 보여주지 않고 시작 비용, 투입 시간, 첫 고객을 찾는 방법과 중단 기준을 함께 살핍니다. 투자·세무·건강처럼 개인차가 큰 주제는 단정하지 않고 확인해야 할 조건을 구분합니다.</p>
-  <h2>콘텐츠는 어떻게 만들어지나요?</h2><p>편집실이 독자의 질문을 정하고 공개된 1차 자료와 실제 계산을 바탕으로 초안을 만듭니다. AI는 자료 정리와 문장 구조를 도울 수 있지만, 숫자·날짜·대상 조건·링크는 발행 전에 다시 확인합니다. 다른 글을 요약하는 데서 끝내지 않고 직접 사용할 표와 판단 기준을 더합니다.</p>
-  <div className="policy-links"><a href="/">전체 글 살펴보기 →</a><a href="/editorial-policy">편집·검증 원칙 보기 →</a><a href="/author">운영자 소개 보기 →</a></div>
+  <h2>애드블스가 하는 일</h2>
+  <ul>
+    <li><a href="/solutions/ads">온라인·SNS광고대행</a> — 네이버·구글·메타·당근 광고를 클릭이 아니라 문의·구매 기준으로 운영합니다.</li>
+    <li><a href="/solutions/homepage">웹사이트 제작</a> — 검색에 노출되는 구조의 홈페이지, 랜딩페이지·상세페이지, 회사 방식에 맞춘 붙박이형 그룹웨어를 만듭니다.</li>
+    <li><a href="/solutions/automation">업무 자동화 컨설팅</a> — 반복 업무 자동화와 24시간 AI 상담 챗봇을 설계·구축합니다.</li>
+  </ul>
+
+  <MascotTip pose="wave">안녕하세요, 애드블스 안내 로봇 애디예요. 광고·홈페이지·자동화를 따로따로 맡기지 않고, 한 팀에서 이어서 설계해요.</MascotTip>
+
+  <h2>상담 신청</h2>
+  <p>퇴직을 앞두고 은퇴 후 사업을 고민 중이시거나 이미 시작하셨다면, 지금 광고, 홈페이지, 상담 중 어디서 고객이 새는지부터 함께 확인합니다. 업종과 현재 상태를 남겨 주세요.</p>
+  <div className="hero-actions">
+    <a className="primary-button" href="/contact?service=consult">상담 신청하기 <span aria-hidden="true">→</span></a>
+    <a className="text-button" href="mailto:contact@adbles.com">contact@adbles.com</a>
   </div>
 </main><SiteFooter/></>}

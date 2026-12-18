@@ -149,7 +149,7 @@ export default async function Home() {
           <div className="hx-wrap">
             <p className="hx-eyebrow light">// AI로 만드는 방법</p>
             <h2 id="ai-build-title">AI를 활용해 웹사이트를 만드는 툴과 방법, 처음부터 알려드립니다</h2>
-            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>5060 창업을 준비하시면 개발을 몰라도 괜찮습니다. 무엇을 만들지 먼저 정하고, AI로 빠르게 만들고, 사람이 검수해 배포하는 순서입니다. 아래 포트폴리오도 이 방법으로 만들었습니다.</p>
+            <p style={{color:"rgba(255,255,255,.82)",maxWidth:760,lineHeight:1.8,wordBreak:"keep-all"}}>5060 창업을 준비하시면 개발을 몰라도 괜찮습니다. 저희가 모아 둔 툴과 방법을 그대로 공개합니다. 보시고 직접 만드셔도 됩니다. 무엇을 만들지 먼저 정하고, AI로 빠르게 만들고, 사람이 검수해 배포하는 순서입니다. 아래 포트폴리오도 이 방법으로 만들었습니다.</p>
             <div className="hx-values-grid">
               <div className="hx-value"><code>STEP 01 · 정하기</code><h3>고객이 찾는 말부터 정합니다</h3><p>업종, 지역, 고객이 검색하는 말을 먼저 정리합니다. AI에게 맡기기 전에, 누구를 위한 사이트인지와 문의 방법이 분명해야 합니다.</p></div>
               <div className="hx-value"><code>STEP 02 · 만들기</code><h3>AI 코딩 도구로 화면과 기능을 만듭니다</h3><p>AI 코딩 도구로 페이지 구조, 문구 초안, 문의·상담 기능을 빠르게 만듭니다. 이미지는 미리캔버스와 Google Flow·ImageFX를 필요할 때 씁니다.</p></div>
@@ -157,6 +157,7 @@ export default async function Home() {
               <div className="hx-value"><code>STEP 04 · 올리기</code><h3>Cloudflare로 배포하고 측정합니다</h3><p>완성한 사이트는 Cloudflare Workers로 배포합니다. 검색 등록과 문의 측정을 붙여, 어떤 검색어로 고객이 오는지 확인하며 고쳐 나갑니다.</p></div>
             </div>
             <p style={{color:"rgba(255,255,255,.72)",lineHeight:1.8,wordBreak:"keep-all",marginTop:28}}>쓰는 툴은 AI 코딩 도구, 미리캔버스, Google Flow·ImageFX, Cloudflare Workers입니다. 툴보다 중요한 것은 순서입니다. 정하고, 만들고, 검수하고, 측정하는 흐름이 있어야 창업 후에도 고객 문의로 이어집니다.</p>
+            <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.8,wordBreak:"keep-all",marginTop:16}}>직접 만드실 수 있게 정보는 열어 둡니다. 다만 창업 단계에서는 시간이 가장 소중합니다. 본업과 창업 준비에 집중하고, 웹사이트와 광고, 업무 처리는 맡기고 싶으시다면 상담을 남겨 주세요. <a href="/contact" style={{color:"var(--hx-cyan)",fontWeight:800}}>상담 남기기 →</a></p>
           </div>
         </section>
 

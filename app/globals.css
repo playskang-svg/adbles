@@ -1682,11 +1682,38 @@ aside.mascot-tip > img.mascot-img.mascot-img{display:block;width:112px;max-width
   background-image:
     linear-gradient(90deg,transparent var(--mg),rgba(226,92,92,.5) var(--mg),rgba(226,92,92,.5) calc(var(--mg) + 1.5px),transparent calc(var(--mg) + 1.5px)),
     repeating-linear-gradient(180deg,transparent 0,transparent calc(var(--lh) - 1px),rgba(86,136,176,.3) calc(var(--lh) - 1px),rgba(86,136,176,.3) var(--lh)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(170,140,80,.08));
   background-position:0 0,0 calc(var(--pt) - 6px),0 0,0 0;
-  box-shadow:0 1px 1px rgba(16,48,61,.06),0 3px 8px rgba(16,48,61,.07),0 24px 44px -24px rgba(11,29,39,.5);
+  /* 종이 섬유 질감과 가장자리 음영, 떠 있는 입체감 */
+  background-blend-mode:normal,normal,multiply,normal;
+  box-shadow:
+    inset 0 0 0 1px rgba(120,96,52,.14),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset -18px -22px 34px -18px rgba(146,112,58,.28),
+    inset 14px 16px 30px -20px rgba(255,255,255,.85),
+    0 1px 1px rgba(16,48,61,.08),
+    0 4px 10px rgba(16,48,61,.09),
+    0 18px 28px -14px rgba(11,29,39,.34),
+    0 38px 58px -28px rgba(11,29,39,.5);
+  transition:rotate .45s ease,box-shadow .45s ease;
 }
+/* 우하단 모서리 말림: 말려 올라간 종이 뒷면과 그 아래 그림자 */
+.hx-letter::after{
+  content:"";position:absolute;right:0;bottom:0;width:74px;height:74px;pointer-events:none;
+  border-radius:0 0 6px 0;
+  background:
+    linear-gradient(315deg,transparent 0 49%,rgba(120,96,52,.28) 50%,rgba(255,255,255,.0) 52%),
+    linear-gradient(315deg,#e9dfc6 0%,#f7efdb 34%,#fffdf4 58%,#e3d5b4 82%,#cbb98d 100%);
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+  filter:drop-shadow(-7px -7px 9px rgba(84,62,28,.30));
+  transform-origin:bottom right;
+  transition:width .45s ease,height .45s ease;
+}
+.hx-letter:hover{rotate:-.35deg;box-shadow:inset 0 0 0 1px rgba(120,96,52,.14),inset 0 1px 0 rgba(255,255,255,.9),inset -18px -22px 34px -18px rgba(146,112,58,.28),inset 14px 16px 30px -20px rgba(255,255,255,.85),0 2px 2px rgba(16,48,61,.08),0 8px 16px rgba(16,48,61,.10),0 26px 38px -16px rgba(11,29,39,.36),0 48px 70px -30px rgba(11,29,39,.52)}
+.hx-letter:hover::after{width:88px;height:88px}
+@media (prefers-reduced-motion:reduce){.hx-letter,.hx-letter::after{transition:none}}
+@media (max-width:640px){.hx-letter::after{width:52px;height:52px}.hx-letter:hover::after{width:60px;height:60px}}
 /* 위쪽 마스킹테이프 */
 .hx-letter::before{content:"";position:absolute;top:-15px;left:50%;width:128px;height:32px;translate:-50% 0;rotate:2.5deg;background:rgba(232,219,178,.78);box-shadow:0 1px 2px rgba(0,0,0,.08);
   clip-path:polygon(0 12%,3% 0,50% 3%,97% 0,100% 14%,97% 34%,100% 56%,97% 78%,100% 100%,52% 97%,3% 100%,0 84%,3% 62%,0 40%,3% 22%)}

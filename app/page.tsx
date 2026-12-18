@@ -135,7 +135,7 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd)}}/>
       <a className="skip-link" href="#main-content">본문으로 바로가기</a>
       <header className="site-header">
-        <Brand/>
+        <Brand variant="header"/>
         <PortalNav className="main-nav"/>
         <div className="header-tools"><a className="search-link" href="/search" aria-label="글 검색">검색 <span>⌕</span></a><MobileMenu/></div>
       </header>

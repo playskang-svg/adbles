@@ -55,31 +55,31 @@ const templateStrip: [slug: string, name: string, kind: string][] = [
 const PRINT_BANNER_ON = false;
 const PRINT_URL = "https://web.adbles.com/print";
 
-// 첫 화면 핵심 3축(2026-12-17 가격표, 부가세 별도·런칭 프로모션 할인가). 결제 금액의 원본은 web.adbles.com 주문 화면이다.
+// 셀프 제작 레시피 3종. 가격은 표시하지 않고 만드는 툴과 방법, 포트폴리오로 잇는다.
 const coreServices = [
   {
-    no: "01", eyebrow: "개발비 0원", tint: "#eaf1fb", title: "웹사이트 제작·리뉴얼", href: "https://web.adbles.com/#plans", external: true,
+    no: "01", eyebrow: "셀프 레시피", tint: "#eaf1fb", title: "웹사이트 레시피", href: "/ai-build/recipe-website", external: false,
     image: "/hero-images/hero2.jpg", imageAlt: "듀얼 모니터로 반응형 홈페이지 화면을 작업하는 웹디자이너", pos: "62% 50%",
-    price: "월 19,000원~", priceNote: "개발비 0원 · 1년 선결제",
-    body: "업종별 포트폴리오 84종을 보고 고르는 검색형 웹사이트를 만들고, 오래된 사이트는 주소와 글을 살려 새로 만듭니다.",
-    tags: ["기본형 월 19,000원", "프리미엄 월 49,000원", "SEO·맞춤 도메인"],
-    cta: "요금 보고 신청하기",
+    price: "AI 코딩 도구 + Cloudflare", priceNote: "정하기 → 만들기 → 검수 → 배포",
+    body: "고객이 찾는 말부터 정하고 AI 코딩 도구로 화면을 만든 뒤, 어사이드 브라우저로 검수해 Cloudflare로 공개하는 방법입니다.",
+    tags: ["검색형 홈페이지", "포트폴리오 시안 84종", "SEO·맞춤 도메인"],
+    cta: "레시피 보고 따라 하기",
   },
   {
-    no: "02", eyebrow: "시중 대비 70% 할인", tint: "#efebf9", title: "맞춤형 ERP·그룹웨어", href: "/solutions/homepage/groupware", external: false,
+    no: "02", eyebrow: "셀프 레시피", tint: "#efebf9", title: "그룹웨어 레시피", href: "/ai-build/recipe-groupware", external: false,
     image: "/hero-images/hero1.jpg", imageAlt: "회의실 화면에 띄운 업무 대시보드를 보며 이야기하는 직원들", pos: "50% 40%",
-    price: "초기 90만 원~ + 월 5만 원", priceNote: "착수금 50% 후 진행",
+    price: "AI 코딩 도구 + D1 데이터베이스", priceNote: "업무 순서부터 적고 작게 시작",
     body: "전자결재·게시판·사내레터·회사 이메일을 우리 회사 일하는 순서대로 묶고, 쓰던 ERP·회계 프로그램과 이어 드립니다.",
     tags: ["전자결재", "사내레터·게시판", "회사 이메일 연동"],
-    cta: "그룹웨어 자세히 보기",
+    cta: "레시피 보고 따라 하기",
   },
   {
-    no: "03", eyebrow: "진단비 본 구축 시 차감", tint: "#fcefe3", title: "AI 업무자동화 컨설팅", href: "/solutions/automation", external: false,
+    no: "03", eyebrow: "셀프 레시피", tint: "#fcefe3", title: "랜딩·상세페이지 레시피", href: "/ai-build/recipe-landing", external: false,
     image: "/hero-images/hero3.jpg", imageAlt: "노트북으로 업무 자동화 흐름을 설명하는 컨설턴트와 사장님", pos: "50% 50%",
-    price: "진단 99,000원~", priceNote: "구축 49만 원~ · 진단비는 본 구축 시 차감",
-    body: "문의 접수·견적·보고서처럼 매일 반복하는 일을 찾아, 핵심 업무 하나부터 자동화와 AI 챗봇으로 바꿉니다.",
-    tags: ["업무 진단·흐름도", "시범(PoC) 구축", "AI 상담 챗봇"],
-    cta: "자동화 자세히 보기",
+    price: "미리캔버스 + AI 코딩 도구", priceNote: "한 가지 행동으로 모으는 구성",
+    body: "광고나 검색으로 들어온 사람이 상담·구매 한 가지 행동으로 이어지게, 제목·근거·문의 버튼 순서로 만드는 방법입니다.",
+    tags: ["랜딩페이지", "상세페이지", "상담 연결"],
+    cta: "레시피 보고 따라 하기",
   },
 ];
 
@@ -267,7 +267,7 @@ export default async function Home() {
                 </a>
               ))}
             </div>
-            <p className="hx-service-legal">표시 금액은 시중 평균 대비 낮춘 런칭 프로모션 할인가이며 부가세 별도입니다. 회사 이메일 외부 유료 계정, AI 외부 API 토큰·서버 비용은 실비로 따로 듭니다. <a href="https://web.adbles.com/#plans" target="_blank" rel="noopener">전체 요금표 보기</a></p>
+            <p className="hx-service-legal">레시피를 보고 직접 만드셔도 됩니다. 방향을 고르기 어렵다면 <a href="/solutions">포트폴리오·시안</a>부터 보세요. 하다 막히면 상담을 요청하세요.</p>
           </div>
         </section>
 

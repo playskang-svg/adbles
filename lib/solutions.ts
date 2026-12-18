@@ -130,13 +130,13 @@ export const mainMenu = [
 export type SiteMenuChild = { href: string; label: string; external?: boolean; sub?: boolean };
 export type SiteMenuItem = { href: string; label: string; desc: string; external?: boolean; children?: SiteMenuChild[] };
 export const siteMenu: SiteMenuItem[] = [
-   { href: "/about", label: "회사 소개", desc: "애드블스와 편집실, 콘텐츠 원칙", children: [
+   { href: "/about", label: "소개", desc: "애드블스와 편집실, 콘텐츠 원칙", children: [
     { href: "/about", label: "애드블스 소개" },
     { href: "/author", label: "운영자 및 편집실" },
     { href: "/editorial-policy", label: "콘텐츠 원칙" },
   ] },
-   { href: "/solutions", label: "솔루션", desc: "광고대행 · 웹사이트 제작 · 업무 자동화", children: [
-    { href: "/solutions", label: "솔루션 전체 보기" },
+   { href: "/solutions", label: "포트폴리오", desc: "운영 중인 사이트와 제작 사례", children: [
+    { href: "/solutions", label: "포트폴리오 전체 보기" },
     { href: "/solutions/ads", label: "온라인·SNS광고대행" },
     { href: "/solutions/homepage", label: "웹사이트 제작" },
     ...webServices.map((w) => ({ href: `/solutions/homepage/${w.slug}`, label: w.label, sub: true })),
@@ -174,7 +174,7 @@ export const siteMenu: SiteMenuItem[] = [
     { href: "/health", label: "건강검진·질병예방" },
     { href: "/blog/free-tools", label: "무료 도구 활용법" },
   ] },
-   { href: "/contact", label: "고객 문의", desc: "무료 상담, 오류 제보, 글 검색", children: [
+   { href: "/#faq", label: "FAQ", desc: "자주 묻는 질문, 무료 상담, 오류 제보", children: [
     { href: "/contact?service=consult", label: "무료 상담 요청" },
     { href: "/contact", label: "문의·오류 제보" },
     { href: "/search", label: "전체 글 검색" },

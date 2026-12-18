@@ -337,7 +337,7 @@ export default async function Home() {
         </section>}
 
         {/* 7. FAQ */}
-        <section className="hx-faq" aria-labelledby="faq-title">
+        <section className="hx-faq" id="faq" aria-labelledby="faq-title">
           <div className="hx-wrap hx-faq-grid">
             <div className="hx-faq-intro">
               <p className="hx-eyebrow">// FAQ</p>

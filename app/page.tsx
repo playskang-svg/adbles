@@ -351,7 +351,7 @@ export default async function Home() {
             {/* 첫 화면은 웹솔루션 인사이트(위 6번) 위주로 두고, 생활·제도 정보 글은 블로그 메뉴에서 보게 한다(글은 그대로). */}
             <p className="hx-blog-lead">퇴직금·실업급여·건강보험료 같은 생활·제도 정보 글 {infoPosts.length.toLocaleString("ko-KR")}편은 블로그에서 주제별로 보실 수 있습니다.</p>
             <nav className="blog-topic-chips" aria-label="블로그 주제">
-              {blogTopics.filter(t => t.category !== SOLUTION_CATEGORY).map(t => <a key={t.slug} href={`/blog/${t.slug}`}>{t.label}</a>)}
+              {blogTopics.filter(t => !t.hidden && t.category !== SOLUTION_CATEGORY).map(t => <a key={t.slug} href={`/blog/${t.slug}`}>{t.label}</a>)}
             </nav>
           </div>
         </section>

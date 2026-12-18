@@ -8,7 +8,7 @@ import { groupPostsByTopic } from "../../lib/blog";
 
 export const metadata: Metadata = {
   title: "블로그 — 퇴직·생활 정보와 웹솔루션 인사이트",
-  description: "퇴직금·실업급여·국민연금·건강보험·지원금·부업·재취업·AI 활용 정보를 공식 자료로 확인해 주제별로 정리한 애드블스 블로그.",
+  description: "퇴직금·실업급여·국민연금·건강보험·지원금·5060 창업·재취업·AI 활용 정보를 공식 자료로 확인해 주제별로 정리한 애드블스 블로그.",
   alternates: { canonical: "/blog" },
 };
 
@@ -25,7 +25,7 @@ export default async function BlogPage() {
         {groups.map(({ topic, posts }) => topic.slug
           ? <a key={topic.category} href={`/blog/${topic.slug}`}>{topic.label} <small>{posts.length}</small></a>
           : null)}
-        <a href="/tools">퇴직금 계산기</a><a href="/official-info">실업급여·국민연금 확인처</a><a href="/challenge">퇴직 후 부업 워크북</a><a href="/health">건강검진·질병예방</a>
+        <a href="/tools">퇴직금 계산기</a><a href="/official-info">실업급여·국민연금 확인처</a><a href="/challenge">5060 창업 워크북</a><a href="/health">건강검진·질병예방</a>
       </nav>
       {groups.map(({ topic, posts }) => (
         <section className="newsroom-category-block" key={topic.category} id={topic.slug || undefined}>

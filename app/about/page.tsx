@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { MascotTip } from "../components/Mascot";
 import { InnerHeader, SiteFooter } from "../components/SiteChrome";
 
-export const metadata:Metadata={title:"회사 소개",description:"애드블스는 은퇴 후 사업을 시작하려는 분을 위해 온라인·SNS광고대행, 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·붙박이형 그룹웨어), 업무 자동화 컨설팅을 한 팀에서 연결해, 광고부터 상담과 업무 처리까지 문의가 끊기지 않게 설계하는 웹솔루션 회사입니다.",alternates:{canonical:"/about"}};
+export const metadata:Metadata={title:"회사 소개",description:"애드블스는 퇴직을 앞두고 5060 창업을 고민하는 분을 위해, 창업 준비 정보와 온라인·SNS광고대행, 웹사이트 제작, 업무 자동화를 한 팀에서 연결해 첫 고객을 만나는 길을 돕는 회사입니다.",alternates:{canonical:"/about"}};
 
-export default function About(){return <><InnerHeader path="/about" eyebrow="회사 소개" title="퇴직을 앞두고 은퇴 후 사업을 고민하신다면" description="경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막하신가요. 애드블스는 퇴직을 앞둔 분이 은퇴 후 사업을 준비할 때, 문의가 끊기지 않게 처음부터 끝까지 잇는 서비스를 제공합니다. 온라인·SNS광고대행, 웹사이트 제작, 업무 자동화 컨설팅을 따로 맡기지 마세요. 고객이 찾고, 문의하고, 답받고, 기록으로 남는 전 과정을 한 팀이 설계합니다."/><main className="content-shell">
+export default function About(){return <><InnerHeader path="/about" eyebrow="회사 소개" title="퇴직을 앞두고 은퇴 후 사업을 고민하신다면" description="경험은 충분한데 온라인·광고·홈페이지는 처음이라 어디서 시작할지 막막하신가요. 애드블스는 퇴직을 앞둔 분이 5060 창업을 준비할 때, 무엇부터 해야 할지 고민별로 정리해 드리고 필요한 준비를 처음부터 끝까지 함께합니다. 광고·홈페이지·상담을 따로 고민하지 마세요. 고객이 찾고, 문의하고, 답받고, 기록으로 남는 전 과정을 한 팀이 설계합니다."/><main className="content-shell">
   <h2>이런 상태라면 구조 문제입니다</h2>
   <ul>
     <li>사업은 시작했는데 고객이 어디서 오는지 모릅니다.</li>
@@ -25,7 +25,7 @@ export default function About(){return <><InnerHeader path="/about" eyebrow="회
   </ol>
   <p>디지털 도구가 처음이어도 괜찮습니다. 무엇을 왜 쓰는지는 한 팀이 처음부터 끝까지 보고 설명하고, 사업하시는 분은 본업에 집중하시면 됩니다.</p>
 
-  <h2>애드블스가 하는 일</h2>
+  <h2>창업 준비를 이렇게 돕습니다</h2>
   <ul>
     <li><a href="/solutions/ads">온라인·SNS광고대행</a> — 네이버·구글·메타·당근 광고를 클릭이 아니라 문의·구매 기준으로 운영합니다.</li>
     <li><a href="/solutions/homepage">웹사이트 제작</a> — 검색에 노출되는 구조의 홈페이지, 랜딩페이지·상세페이지, 회사 방식에 맞춘 붙박이형 그룹웨어를 만듭니다.</li>
@@ -34,10 +34,10 @@ export default function About(){return <><InnerHeader path="/about" eyebrow="회
 
   <MascotTip pose="wave">안녕하세요, 애드블스 안내 로봇 애디예요. 광고·홈페이지·자동화를 따로따로 맡기지 않고, 한 팀에서 이어서 설계해요.</MascotTip>
 
-  <h2>상담 신청</h2>
+  <h2>고민부터 같이 정리해요</h2>
   <p>퇴직을 앞두고 은퇴 후 사업을 고민 중이시거나 이미 시작하셨다면, 지금 광고, 홈페이지, 상담 중 어디서 고객이 새는지부터 함께 확인합니다. 업종과 현재 상태를 남겨 주세요.</p>
   <div className="hero-actions">
-    <a className="primary-button" href="/contact?service=consult">상담 신청하기 <span aria-hidden="true">→</span></a>
+    <a className="primary-button" href="/contact?service=consult">창업 고민 상담하기 <span aria-hidden="true">→</span></a>
     <a className="text-button" href="mailto:contact@adbles.com">contact@adbles.com</a>
   </div>
 </main><SiteFooter/></>}

@@ -20,7 +20,7 @@ import { blogTopics, SOLUTION_CATEGORY, topicHref } from "../lib/blog";
 // 연혁·파트너·대표 인사말·오시는 길은 확인된 자료가 생기면 넣는다(지어서 쓰지 않는다).
 
 export const metadata: Metadata = {
-  title: { absolute: "애드블스 | 은퇴 후 사업 온라인·SNS광고대행·홈페이지 제작" },
+  title: { absolute: "애드블스 | 5060 창업, 퇴직 후 창업 준비를 돕습니다" },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
@@ -362,10 +362,10 @@ export default async function Home() {
             <div>
               <p className="hx-eyebrow light">// CONTACT</p>
               <h2 id="contact-title">어디서부터 손봐야 할지<br/>모르겠다면, 먼저 물어보세요</h2>
-              <p>은퇴 후 사업을 준비 중이거나 막 시작하셨다면, 지금 광고·홈페이지·상담 중 어디서 고객이 새는지부터 함께 확인해 드립니다.</p>
+              <p>5060 창업을 준비 중이거나 막 시작하셨다면, 지금 무엇부터 해야 할지 고민부터 함께 정리해 드립니다.</p>
             </div>
             <div className="hx-contact-card">
-              <a href="/contact?service=consult" className="btn-primary">무료 상담 요청</a>
+              <a href="/contact?service=consult" className="btn-primary">창업 고민 상담</a>
               <a href="mailto:contact@adbles.com" className="hx-contact-mail">contact@adbles.com</a>
               <div className="hx-contact-links"><a href="https://web.adbles.com/">홈페이지 요금 보기 →</a><a href="https://auto.adbles.com/">자동화 사례 보기 →</a></div>
             </div>

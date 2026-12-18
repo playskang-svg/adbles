@@ -156,6 +156,30 @@ export default async function Home() {
             <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.9,wordBreak:"keep-all",marginTop:28}}>웹솔루션 인사이트를 보고 따라만 하시면 누구나 만들 수 있습니다. 궁금한 주제부터 보세요. <a href="/ai-build/tools" style={{color:"var(--hx-cyan)",fontWeight:800}}>AI 툴 고르기</a> · <a href="/ai-build/aside-browser" style={{color:"var(--hx-cyan)",fontWeight:800}}>어사이드 브라우저</a> · <a href="/ai-build/prompts" style={{color:"var(--hx-cyan)",fontWeight:800}}>프롬프트 주는 법</a> · <a href="/ai-build/deploy" style={{color:"var(--hx-cyan)",fontWeight:800}}>배포하고 공개하기</a> · <a href="/ai-build/pricing" style={{color:"var(--hx-cyan)",fontWeight:800}}>요금제 고르기</a> · <a href="/ai-build/help" style={{color:"var(--hx-cyan)",fontWeight:800}}>막힐 때 상담</a></p>
             <p style={{color:"rgba(255,255,255,.72)",lineHeight:1.8,wordBreak:"keep-all",marginTop:28}}>쓰는 툴은 AI 코딩 도구, 미리캔버스, Google Flow·ImageFX, Cloudflare Workers입니다. 툴보다 중요한 것은 순서입니다. 정하고, 만들고, 검수하고, 측정하는 흐름이 있어야 창업 후에도 고객 문의로 이어집니다.</p>
             <div style={{position:"relative",marginTop:28,borderRadius:20,overflow:"hidden",border:"1px solid rgba(63,208,201,.28)",backgroundImage:"linear-gradient(100deg,rgba(8,22,38,.94) 0%,rgba(8,22,38,.86) 55%,rgba(8,22,38,.45) 100%),url(/hero-images/hero3.jpg)",backgroundSize:"cover",backgroundPosition:"72% 50%",padding:"34px 30px",boxShadow:"0 24px 48px rgba(0,0,0,.35)"}}><p style={{color:"rgba(255,255,255,.92)",lineHeight:1.85,wordBreak:"keep-all",margin:0,maxWidth:680}}>만드는 방법은 열어 두었습니다. 웹사이트도, 상세페이지도, 랜딩페이지도 누구나 만들 수 있습니다. 다만 창업 단계에서 가장 소중한 것은 시간입니다. 그 시간을 내 핵심역량으로 고객을 만나고 수익을 만드는 데 쓰면 레버리지가 훨씬 커집니다. 웹사이트·상세페이지·랜딩페이지는 맡기고 본업에 집중하고 싶으시다면 상담을 남겨 주세요. <a href="/contact" style={{color:"var(--hx-cyan)",fontWeight:800}}>상담 남기기 →</a></p></div>
+            <h3 style={{color:"#fff",fontSize:"clamp(24px,3.4vw,34px)",margin:"44px 0 8px",wordBreak:"keep-all"}}>이런 고민, AI로 이렇게 풉니다</h3>
+            <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.8,wordBreak:"keep-all"}}>카드를 눌러 넘기면 AI로 해결하는 방법이 보입니다.</p>
+            <style>{`/* 사례 카드 넘김: 앞면 문제, 뒷면 AI 해결법 */
+.case-flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.case-flip{perspective:1200px;min-height:260px}
+.case-flip summary{list-style:none;cursor:pointer}
+.case-flip summary::-webkit-details-marker{display:none}
+.case-flip-inner{position:relative;min-height:260px;transform-style:preserve-3d;transition:transform .6s ease}
+.case-flip[open] .case-flip-inner{transform:rotateY(180deg)}
+.case-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:26px;box-sizing:border-box;word-break:keep-all;line-height:1.75}
+.case-front{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff}
+.case-back{background:#0e2a3f;border:1px solid rgba(63,208,201,.45);color:rgba(255,255,255,.92);transform:rotateY(180deg)}
+.case-face b{display:block;font-size:20px;margin:10px 0;color:#fff}
+.case-face .case-tag{color:var(--hx-cyan);font-size:13px;font-weight:800}
+.case-face .case-hint{color:var(--hx-cyan);font-weight:800}
+.case-back a{color:var(--hx-cyan);font-weight:800}
+@media (prefers-reduced-motion:reduce){.case-flip-inner{transition:none}}
+`}</style>
+            <div className="case-flip-grid">
+              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 01 · 문제</span><b>검색하면 경쟁사만 나옵니다</b>홈페이지는 만들었는데, 고객이 검색하는 말로 우리 가게가 안 보입니다. 광고를 끊으면 문의도 끊깁니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>검색하면 경쟁사만 나옵니다</b>고객이 찾는 말을 먼저 적고, 그 말마다 페이지를 나눠 AI 코딩 도구로 만듭니다. 검색 등록과 문의 측정을 붙이면 어떤 말에서 문의가 오는지 보입니다.<br/><a href="/ai-build/recipe-website">웹사이트 레시피 보기 →</a></span></span></summary></details>
+              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 02 · 문제</span><b>밤에 온 문의를 놓칩니다</b>영업이 끝나면 전화도, 카톡도 답이 늦어집니다. 아침에 보면 이미 다른 곳으로 갔습니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>밤에 온 문의를 놓칩니다</b>자주 묻는 질문과 상담 신청을 랜딩페이지 한 곳으로 모으고, AI 상담이 먼저 응대하게 합니다. 필요한 건만 담당자에게 넘어옵니다.<br/><a href="/ai-build/recipe-landing">랜딩페이지 레시피 보기 →</a></span></span></summary></details>
+              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 03 · 문제</span><b>상품 사진만 있고 안 팔립니다</b>상세페이지에 사진과 스펙만 있습니다. 고객은 왜 사야 하는지, 자기 고민이 풀리는지 알 수 없습니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>상품 사진만 있고 안 팔립니다</b>고민·해법·사용법·자주 묻는 질문 순서로 다시 짭니다. 미리캔버스와 AI 이미지로 부족한 장면을 채우고, 확인 안 된 후기는 넣지 않습니다.<br/><a href="/ai-build/recipe-detail">상세페이지 레시피 보기 →</a></span></span></summary></details>
+              <details className="case-flip"><summary><span className="case-flip-inner"><span className="case-face case-front"><span className="case-tag">사례 04 · 문제</span><b>같은 내용을 세 번 입력합니다</b>메일 보고, 엑셀 정리, 메신저 공유까지 같은 내용을 반복합니다. 직원이 늘어도 일이 안 줄어듭니다.<br/><span className="case-hint">눌러서 해결법 보기 →</span></span><span className="case-face case-back"><span className="case-tag">AI 해결법</span><b>같은 내용을 세 번 입력합니다</b>매일 쓰는 업무 순서부터 적고, 게시판·사내레터처럼 작은 기능부터 그룹웨어로 만듭니다. 데이터는 한곳에 모아 두 번 입력하지 않게 합니다.<br/><a href="/ai-build/recipe-groupware">그룹웨어 레시피 보기 →</a></span></span></summary></details>
+            </div>
           </div>
         </section>
 

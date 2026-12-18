@@ -3,8 +3,8 @@ import { GROUPWARE_URL, PARTNER_URL, siteMenu } from "../../lib/solutions";
 import { MobileMenu } from "./MobileMenu";
 
 export function Brand() {
-  // 2026-12-17 사용자 지시: 로고 그림 없이 '애드블스' 글자 워드마크(그라데이션 + 주황 점). 파비콘·구조화 데이터 로고 그림은 그대로 둔다.
-  return <a className="brand brand-text" href="/" aria-label={`${SITE_NAME} 홈`}><span className="brand-copy"><strong className="brand-word">{SITE_NAME}</strong><small>{SITE_TAGLINE}</small></span></a>;
+  // 2026-12-18 명함 AD 모노그램(네이비, 밝은 배경용) + 기존 '애드블스' 글자 워드마크 조합. 헤더·푸터 공통.
+  return <a className="brand brand-text" href="/" aria-label={`${SITE_NAME} 홈`}><img className="brand-logo" src="/ad-monogram.svg" alt="" width={742} height={567}/><span className="brand-copy"><strong className="brand-word">{SITE_NAME}</strong><small>{SITE_TAGLINE}</small></span></a>;
 }
 
 export function PortalNav({ className="portal-nav" }:{className?:string}){

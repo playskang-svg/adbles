@@ -8,7 +8,7 @@ export function Brand({ variant = "default" }:{ variant?: "default" | "header" }
     return <a className="brand brand-text brand-header" href="/" aria-label={`${SITE_NAME} 홈`}><img className="brand-logo" src="/ad-monogram-white.svg" alt="" width={742} height={567}/><span className="brand-copy"><strong className="brand-word">ADBLES</strong><small>퇴직이 기회가 된다</small></span></a>;
   }
   // 2026-12-18 명함 AD 모노그램(네이비, 밝은 배경용) + 기존 '애드블스' 글자 워드마크 조합. 푸터 공통.
-  return <a className="brand brand-text" href="/" aria-label={`${SITE_NAME} 홈`}><img className="brand-logo" src="/ad-monogram.svg" alt="" width={742} height={567}/><span className="brand-copy"><strong className="brand-word">{SITE_NAME}</strong><small>{SITE_TAGLINE}</small></span></a>;
+  return <a className="brand brand-text" href="/" aria-label={`${SITE_NAME} 홈`}><img className="brand-logo" src="/ad-monogram.svg" alt="" width={742} height={567}/><span className="brand-copy"><strong className="brand-word">ADBLES</strong><small>퇴직이 기회가 된다</small></span></a>;
 }
 
 export function PortalNav({ className="portal-nav" }:{className?:string}){
@@ -62,9 +62,9 @@ export function SiteFooter() {
           <a href="/challenge">5060 창업</a>
           <a href="/health">건강검진·질병예방</a><a href="/site">사이트 모음</a>
         </nav>
-        <figure className="footer-info-video">
-          <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" controls muted loop playsInline preload="metadata" aria-label="애드블스 소개 영상" />
-          <figcaption><strong>정보 영상</strong><span>검색·홈페이지·상담이 이어지는 흐름을 짧게 보세요.</span><a href="/ai-build">AI로 만드는 방법 보기 →</a></figcaption>
+        <figure className="footer-info-video" style={{margin:0,minWidth:0}}>
+          <img style={{width:"100%",height:"auto",display:"block",borderRadius:14}} src="/hero-images/hero3.jpg" alt="노트북으로 업무 흐름을 설명하는 모습" loading="lazy" />
+          <figcaption><strong>AI로 만드는 방법</strong><span>검색·홈페이지·상담이 이어지는 흐름을 레시피로 정리했습니다.</span><a href="/ai-build">AI로 만드는 방법 보기 →</a></figcaption>
         </figure>
         <nav aria-label="사이트 신뢰 정보">
           <strong>사이트 정보</strong>

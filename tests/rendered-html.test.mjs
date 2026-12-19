@@ -75,7 +75,9 @@ test("renders the finished Korean content site", async () => {
   assert.match(footer, /관리자<\/span><strong>어썸라이프/);
   assert.match(footer, /mailto:master@adbles\.com/);
   assert.match(footer, /개인정보처리방침/);
-  assert.match(footer, /광고·이용 안내/);
+  assert.match(footer, /제휴·이용 안내/);
+  assert.match(footer, /문의가 들어오는 상담/);
+  assert.doesNotMatch(footer, /성과가 보이는 광고/);
   assert.match(footer, /이용약관/);
   assert.match(footer, /문의·오류 제보/);
   assert.match(footer, /애드블스가 운영합니다/);

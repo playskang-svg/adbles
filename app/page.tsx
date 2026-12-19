@@ -33,11 +33,10 @@ const values = [
   { code: "AUTOMATE", title: "만든 뒤 일이 줄어듭니다", body: "접수·견적·예약처럼 반복되는 일은 자동화와 AI 챗봇으로 넘겨 사람은 상담에 집중합니다." },
 ];
 
+// 카드 순서: 위에 공감되는 뾰족한 문제, 아래에 해결안. 핵심 문제 두 가지만 남긴다. 지어낸 통계·성과 수치는 쓰지 않는다.
 const audiences = [
-  { tag: "5060 START", title: "어디서 시작할지 막막할 때", pain: "경험은 충분한데 온라인과 홈페이지는 처음이라 첫 단추가 안 끼워질 때", fit: ["homepage"] },
-  { tag: "CLINIC · ACADEMY", title: "병원·학원·전문직", pain: "상담 문의가 전화·카톡·폼으로 흩어져 놓치는 고객이 생길 때", fit: ["homepage", "automation"] },
-  { tag: "SMALL BUSINESS", title: "소상공인·중소기업", pain: "회사 소개 사이트가 검색에 안 나오고, 사내 업무는 메신저와 엑셀로 돌아갈 때", fit: ["homepage", "automation"] },
-  { tag: "BRAND", title: "온라인 판매·브랜드", pain: "광고비는 늘어나는데 어떤 채널이 매출을 만드는지 모를 때", fit: ["automation"] },
+  { tag: "퇴직 후 첫 창업", title: "명함은 만들었는데, 검색하면 남의 업체만 나옵니다", pain: "고객이 검색하는 말로 홈페이지를 맞춰 내 업체가 먼저 보이게 하고, 명함 QR에서 바로 상담으로 잇습니다.", fit: ["homepage"] },
+  { tag: "문의가 새는 곳", title: "밤 11시에 온 문의, 아침에 보니 다른 곳과 계약했더라", pain: "흩어진 문의를 한곳에 모으고 밤에는 AI 상담이 먼저 받아, 아침에 바로 이어받게 합니다.", fit: ["homepage", "automation"] },
 ] as const;
 
 // 핵심 가치 아래 흐르는 템플릿 띠: web.adbles.com 업종별 템플릿 84종 중 24개(첫 화면 캡처, public/template-strip).
@@ -269,7 +268,7 @@ export default async function Home() {
           <div className="hx-wrap">
             <div className="hx-head">
               <div>
-                <p className="hx-eyebrow">// WHO WE HELP</p>
+                <p className="hx-eyebrow">먼저, 지금 막힌 곳</p>
                 <h2 id="aud-title">퇴직 후 창업, 이런 고민이라면 맞습니다</h2>
               </div>
             </div>

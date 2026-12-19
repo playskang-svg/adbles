@@ -268,7 +268,7 @@ export default async function Home() {
             {/* 2026-12-17: 애플 스토어식 카드(두 색 제목 · 글자 위 · 사진 아래 · 둥근 큰 카드 · 모바일 가로 넘기기) */}
             <div className="hx-shelf-head">
               <p className="hx-eyebrow">// SERVICES</p>
-              <h2 id="solution-title"><b>고민을 푸는 세 가지 방법.</b> <span>고객은 웹사이트로, 회사 일은 ERP·그룹웨어로, 반복 업무는 AI로.</span></h2>
+              <h2 id="solution-title"><b>고객은 웹사이트로, 회사 일은 ERP·그룹웨어로, 반복 업무는 AI로.</b></h2>
             </div>
             <div className="hx-service-grid">
               {coreServices.map((s, i) => (

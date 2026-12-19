@@ -230,7 +230,7 @@ export default async function Home() {
         </section>
 
         {/* 3. 서비스 */}
-        <section className="hx-services" aria-labelledby="solution-title">
+        <section className="hx-services" id="ai-build" aria-labelledby="solution-title">
           <div className="hx-wrap">
             {PRINT_BANNER_ON && (
               <a className="hx-print-strip" href={PRINT_URL} target="_blank" rel="noopener">
@@ -313,7 +313,7 @@ export default async function Home() {
             <div className="newsroom-category-grid hx-post-grid is-3">
               {insightPosts.slice(0, 6).map((post) => (
                 <article className="post-card" key={post.slug}>
-                  <Link href={`/posts/${post.slug}`} className="post-card-link" style={{display: 'contents'}}>
+                  <Link href={`/posts/${post.slug}`} className="post-card-link">
                     <ArticleThumbnail post={post} variant="search" />
                     <div className="post-body"><p className="post-meta">{post.category} · {post.readingMinutes}분</p><h3>{post.title}</h3><p>{post.excerpt}</p></div>
                   </Link>

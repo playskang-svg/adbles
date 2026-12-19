@@ -37,7 +37,7 @@ export default async function BlogPage() {
           <div className="newsroom-category-grid">
             {posts.slice(0, PER_TOPIC).map((post) => (
               <article className="post-card" key={post.slug}>
-                <Link href={`/posts/${post.slug}`} className="post-card-link" style={{display: 'contents'}}>
+                <Link href={`/posts/${post.slug}`} className="post-card-link">
                   <ArticleThumbnail post={post} variant="search" />
                   <div className="post-body"><p className="post-meta">{post.category} · {post.readingMinutes}분</p><h3>{post.title}</h3><p>{post.excerpt}</p></div>
                 </Link>

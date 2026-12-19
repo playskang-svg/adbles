@@ -61,7 +61,7 @@ export const FACTS = `
 
 [포트폴리오]
 - 애드블스가 직접 만들어 운영 중인 사이트와 제작 사례: https://adbles.com/solutions , 분야별 사이트 모음: https://adbles.com/site
-- 병원·학원·매장·기업 등 업종별 홈페이지 시안 84종은 홈 화면 포트폴리오에서 본다. 맡겨서 만드는 신청과 시안 보기: https://web.adbles.com
+- 병원·학원·매장·기업 등 업종별 제작 페이지 84종은 홈 화면 포트폴리오에서 본다. 맡겨서 만드는 신청과 제작 페이지 보기: https://web.adbles.com
 
 [맡길 때: 웹사이트 제작] 안내: https://adbles.com/solutions/homepage
 - 검색형 홈페이지, 랜딩페이지, 상세페이지(스마트스토어·쿠팡·자사몰 상품 상세), 리뉴얼·유지보수, 검색엔진 등록·분석 세팅.

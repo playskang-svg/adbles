@@ -60,7 +60,7 @@ export default async function AiGuidePage({ params }: { params: Promise<{ slug: 
           ))}
         </ul>
         <div className="hero-actions">
-          <a className="primary-button" href="/solutions">포트폴리오·시안 보러 가기 <span aria-hidden="true">→</span></a>
+          <a className="primary-button" href="/solutions">포트폴리오·제작 페이지 보러 가기 <span aria-hidden="true">→</span></a>
           <a className="text-button" href="/contact?service=consult">막힌 부분 상담 요청하기</a>
           <a className="text-button" href="/ai-build">주제 목록으로</a>
         </div>

@@ -21,7 +21,7 @@ export default function AiBuildIndex() {
           ))}
         </ul>
         <div className="hero-actions">
-          <a className="primary-button" href="/solutions">포트폴리오·시안 먼저 보기 <span aria-hidden="true">→</span></a>
+          <a className="primary-button" href="/solutions">포트폴리오·제작 페이지 먼저 보기 <span aria-hidden="true">→</span></a>
           <a className="text-button" href="/contact?service=consult">막힌 부분 상담 요청하기</a>
         </div>
       </main>

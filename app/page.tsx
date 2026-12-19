@@ -61,7 +61,7 @@ const coreServices = [
     image: "/hero-images/hero2.jpg", imageAlt: "듀얼 모니터로 반응형 홈페이지 화면을 작업하는 웹디자이너", pos: "62% 50%",
     price: "AI 코딩 도구 + Cloudflare", priceNote: "정하기 → 만들기 → 검수 → 배포",
     body: "고객이 찾는 말부터 정하고 AI 코딩 도구로 화면을 만든 뒤, 어사이드 브라우저로 검수해 Cloudflare로 공개하는 방법입니다.",
-    tags: ["검색형 홈페이지", "포트폴리오 시안 84종", "SEO·맞춤 도메인"],
+    tags: ["검색형 홈페이지", "업종별 제작 페이지 84종", "SEO·맞춤 도메인"],
     cta: "레시피 보고 따라 하기",
   },
   {
@@ -105,7 +105,7 @@ const generalFaq: [string, string][] = [
   ["컴퓨터를 잘 몰라도 시작할 수 있나요?", "네. 'AI로 만들기' 레시피는 처음 하는 분 기준으로 쓰는 툴과 순서를 적어 두었습니다. 따라 하다 막히면 그 화면을 그대로 남겨 상담을 요청해 주세요."],
   ["직접 만들어야 하나요, 맡길 수도 있나요?", "둘 다 됩니다. 레시피로 직접 만들어 보셔도 되고, 시간이 없거나 막히는 부분만 맡기셔도 됩니다. 홈페이지만, 자동화만 따로 맡기셔도 됩니다."],
   ["비용은 얼마인가요?", "사이트에 가격을 따로 표시하지 않습니다. 직접 만드실 때 드는 툴 요금 기준은 'AI로 만들기'의 요금제 고르기 글에 정리했고, 맡기실 때는 필요한 범위를 확인한 뒤 상담에서 안내해 드립니다."],
-  ["실제로 만든 사례를 볼 수 있나요?", "네. 포트폴리오 메뉴에서 애드블스가 직접 만들어 운영 중인 사이트와 병원·학원·매장 등 업종별 시안 84종을 보실 수 있습니다."],
+  ["실제로 만든 사례를 볼 수 있나요?", "네. 포트폴리오 메뉴에서 애드블스가 직접 만들어 운영 중인 사이트와 병원·학원·매장 등 업종별 제작 페이지 84종을 보실 수 있습니다."],
   ["상담은 어떻게 신청하나요?", "무료 상담 요청 페이지에 지금 상황을 남기시거나 오른쪽 아래 Ai애디에서 '담당자와 직접 상담'을 눌러 연락처를 남겨 주세요. 첫 진단은 무료입니다."],
 ];
 
@@ -133,7 +133,7 @@ export default async function Home() {
   const ownSiteCount = siteNodes.filter((s) => s.ownership === "자사 운영").length;
   const solutionBySlug = Object.fromEntries(solutions.map((s) => [s.slug, s]));
   const stats = [
-    { value: TEMPLATE_TOTAL, suffix: "종", label: "업종별 홈페이지 포트폴리오", note: "병원·학원·매장·기업 등 업종별 시안" },
+    { value: TEMPLATE_TOTAL, suffix: "종", label: "업종별 홈페이지 포트폴리오", note: "병원·학원·매장·기업 등 업종별 제작 페이지" },
     { value: siteNodes.filter((s) => s.ownership === "자사 운영").length, suffix: "곳", label: "직접 만들고 운영하는 사이트", note: "개발 포트폴리오, 지금도 운영 중" },
     { value: allPosts.length, suffix: "편", label: "검색용으로 쓴 공개 글", note: "이 사이트에 발행된 글 기준" },
     { value: coreServices.length, suffix: "가지", label: "한 팀이 맡는 핵심 솔루션", note: "웹사이트 · ERP·그룹웨어 · AI 자동화" },
@@ -236,32 +236,32 @@ export default async function Home() {
             <h3 id="portfolio-title" style={{color:"#fff",fontSize:"clamp(28px,4vw,40px)",margin:"10px 0 12px",wordBreak:"keep-all"}}>포트폴리오</h3>
             <p style={{color:"rgba(255,255,255,.82)",maxWidth:720,lineHeight:1.7,wordBreak:"keep-all"}}>위 방법으로 만든 포트폴리오입니다. 실제로 운영 중인 대표 사이트 두 곳을 먼저 보여 드립니다. 고객이 찾고 문의하는 구조가 어떻게 생겼는지, 직접 눌러 보며 확인해 보세요.</p>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:20,marginTop:28}}>
-              <a style={{display:"block",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.16)",borderRadius:20,padding:28,color:"#fff",textDecoration:"none"}} href="https://jeakyung.com" target="_blank" rel="noopener">
+              <a style={{display:"block",backgroundImage:"linear-gradient(rgba(10,22,40,.88),rgba(10,22,40,.94)),url(/site-previews/jeakyung-com.webp)",backgroundSize:"cover",backgroundPosition:"top center",border:"1px solid rgba(255,255,255,.16)",borderRadius:20,padding:28,color:"#fff",textDecoration:"none"}} href="https://jeakyung.com" target="_blank" rel="noopener">
                 <span style={{display:"inline-block",color:"var(--hx-cyan)",fontSize:13,fontWeight:800,marginBottom:12}}>대표 포트폴리오 · 운영 중</span>
                 <b style={{display:"block",fontSize:24,marginBottom:12,wordBreak:"keep-all"}}>재경로지스 jeakyung.com</b>
                 <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.7,wordBreak:"keep-all"}}>물류 회사의 홈페이지와 그룹웨어 제작을 지원한 사례입니다. 회사 소개와 서비스 안내로 고객이 찾게 하고, 사내 업무는 그룹웨어로 이어지게 했습니다. 홈페이지와 업무 시스템이 따로 놀지 않는 구조입니다.</p>
                 <span style={{display:"inline-block",marginTop:18,color:"var(--hx-cyan)",fontWeight:800}}>jeakyung.com 보기 →</span>
               </a>
-              <a style={{display:"block",background:"rgba(255,255,255,.06)",border:"1px solid rgba(255,255,255,.16)",borderRadius:20,padding:28,color:"#fff",textDecoration:"none"}} href="https://bluehelp.kr" target="_blank" rel="noopener">
+              <a style={{display:"block",backgroundImage:"linear-gradient(rgba(10,22,40,.88),rgba(10,22,40,.94)),url(https://s0.wp.com/mshots/v1/https%3A%2F%2Fbluehelp.kr?w=1280)",backgroundSize:"cover",backgroundPosition:"top center",border:"1px solid rgba(255,255,255,.16)",borderRadius:20,padding:28,color:"#fff",textDecoration:"none"}} href="https://bluehelp.kr" target="_blank" rel="noopener">
                 <span style={{display:"inline-block",color:"var(--hx-cyan)",fontSize:13,fontWeight:800,marginBottom:12}}>대표 포트폴리오 · 운영 중</span>
                 <b style={{display:"block",fontSize:24,marginBottom:12,wordBreak:"keep-all"}}>블루헬프 bluehelp.kr</b>
                 <p style={{color:"rgba(255,255,255,.82)",lineHeight:1.7,wordBreak:"keep-all"}}>대구·경북 건물·시설 수리 업체의 사이트입니다. 작업 이름과 지역으로 검색해 들어온 고객이 사진과 증상을 보내 상담을 시작할 수 있게, 작업 안내와 시공 기록, 문의 방법을 한 흐름으로 정리했습니다.</p>
                 <span style={{display:"inline-block",marginTop:18,color:"var(--hx-cyan)",fontWeight:800}}>bluehelp.kr 보기 →</span>
               </a>
             </div>
-            <p style={{marginTop:28,color:"rgba(255,255,255,.72)",lineHeight:1.7,wordBreak:"keep-all"}}>아래는 업종별 포트폴리오 시안 {TEMPLATE_TOTAL}종입니다. 실제 운영 사례가 아니라, 내 업종에 맞는 방향을 고르기 위한 시안입니다.</p>
+            <p style={{marginTop:28,color:"rgba(255,255,255,.72)",lineHeight:1.7,wordBreak:"keep-all"}}>아래는 업종별 제작 페이지 {TEMPLATE_TOTAL}종입니다. 내 업종에 맞는 제작 페이지를 눌러 직접 확인해 보세요.</p>
           </div>
-          <div className="hx-marquee" aria-label={`업종별 포트폴리오 시안 ${TEMPLATE_TOTAL}종 미리보기`}>
+          <div className="hx-marquee" aria-label={`업종별 제작 페이지 ${TEMPLATE_TOTAL}종 미리보기`}>
             <div className="hx-marquee-track">
               {[0, 1].map((copy) => templateStrip.map(([slug, name, kind]) => (
                 <a key={`${copy}-${slug}`} className="hx-tpl" href={`https://web.adbles.com/templates/${slug}/`} target="_blank" rel="noopener" aria-hidden={copy === 1 || undefined} tabIndex={copy === 1 ? -1 : undefined}>
-                  <img src={`/template-strip/${slug}.webp`} alt={copy === 0 ? `${kind} 포트폴리오 시안: ${name}` : ""} width="320" height="200" loading="lazy" decoding="async"/>
+                  <img src={`/template-strip/${slug}.webp`} alt={copy === 0 ? `${kind} 제작 페이지: ${name}` : ""} width="320" height="200" loading="lazy" decoding="async"/>
                   <span><em>{kind}</em>{name}</span>
                 </a>
               )))}
             </div>
           </div>
-          <div className="hx-wrap hx-marquee-cta"><a href="https://web.adbles.com/#templates" target="_blank" rel="noopener">포트폴리오 {TEMPLATE_TOTAL}종 전체 보기 →</a></div>
+          <div className="hx-wrap hx-marquee-cta"><a href="https://web.adbles.com/#templates" target="_blank" rel="noopener">제작 페이지 {TEMPLATE_TOTAL}종 전체 보기 →</a></div>
         </section>
 
         {/* 3. 서비스 */}
@@ -294,7 +294,7 @@ export default async function Home() {
                 </a>
               ))}
             </div>
-            <p className="hx-service-legal">레시피를 보고 직접 만드셔도 됩니다. 방향을 고르기 어렵다면 <a href="/solutions">포트폴리오·시안</a>부터 보세요. 하다 막히면 상담을 요청하세요.</p>
+            <p className="hx-service-legal">레시피를 보고 직접 만드셔도 됩니다. 방향을 고르기 어렵다면 <a href="/solutions">포트폴리오·제작 페이지</a>부터 보세요. 하다 막히면 상담을 요청하세요.</p>
           </div>
         </section>
 

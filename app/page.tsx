@@ -152,6 +152,33 @@ export default async function Home() {
         {/* 첫 화면: 큰 질문 하나 + 누구에게/무엇을/왜 애드블스 세 줄 */}
         <HeroVideo siteCount={ownSiteCount}/>
 
+        {/* 직접 제작 vs 맡기기: 만드는 법은 공개하되, 시간 레버리지를 추천한다. 도구 나열은 하위 페이지로. */}
+        <section aria-labelledby="leverage-title" style={{background:"#f7f5ef",padding:"72px 0"}}>
+          <div className="hx-wrap">
+            <p className="hx-eyebrow">// 직접 만들 것인가, 맡길 것인가</p>
+            <h2 id="leverage-title" style={{fontSize:"clamp(28px,4vw,44px)",lineHeight:1.25,margin:"10px 0 16px",wordBreak:"keep-all"}}>AI로 직접 만들 수 있습니다.<br/>그런데 그 시간에, 사업은 누가 합니까?</h2>
+            <p style={{maxWidth:760,lineHeight:1.8,wordBreak:"keep-all",fontSize:17}}>만드는 법은 숨기지 않겠습니다. AI 툴을 잘 쓰면 홈페이지도, 업무 시스템도 직접 만들 수 있고, 그 순서까지 알려 드립니다. 다만 만드는 시간과 사업하는 시간은 다릅니다. 검색에 걸리게 다듬고, 문의가 새지 않게 지키고, 문제가 생기면 바로 고치는 일까지 혼자 떠안으면 정작 고객을 만날 시간이 사라집니다.</p>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:20,marginTop:32}}>
+              <article style={{background:"#fff",border:"1px solid rgba(20,40,60,.1)",borderRadius:20,padding:28}}>
+                <b style={{display:"block",fontSize:20,marginBottom:10,wordBreak:"keep-all"}}>내 시간은 핵심에만</b>
+                <p style={{lineHeight:1.75,wordBreak:"keep-all",margin:0}}>알리는 일은 맡기고, 소중한 시간은 고객과 상품, 본업의 핵심 역량에 쓰십시오. 그게 시간을 버는 레버리지입니다.</p>
+              </article>
+              <article style={{background:"#fff",border:"1px solid rgba(20,40,60,.1)",borderRadius:20,padding:28}}>
+                <b style={{display:"block",fontSize:20,marginBottom:10,wordBreak:"keep-all"}}>흉내가 아니라, 깊이 있게</b>
+                <p style={{lineHeight:1.75,wordBreak:"keep-all",margin:0}}>화면만 그럴듯하게 만드는 데서 멈추지 않습니다. 고객이 검색하는 말부터 문의가 들어오는 길까지, 깊이 있게 설계해 제작합니다.</p>
+              </article>
+              <article style={{background:"#fff",border:"1px solid rgba(20,40,60,.1)",borderRadius:20,padding:28}}>
+                <b style={{display:"block",fontSize:20,marginBottom:10,wordBreak:"keep-all"}}>만든 뒤가 진짜 시작</b>
+                <p style={{lineHeight:1.75,wordBreak:"keep-all",margin:0}}>홈페이지는 만들고 끝이 아닙니다. 수정하고, 점검하고, 더 잘 팔리게 고치는 유지 관리까지 이어서 맡아 드립니다.</p>
+              </article>
+            </div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:14,alignItems:"center",marginTop:32}}>
+              <a className="btn-primary" href="/contact?service=consult">알리는 일, 맡기기 상담</a>
+              <a href="/ai-build" style={{fontWeight:800}}>직접 만드는 법부터 보기 →</a>
+            </div>
+          </div>
+        </section>
+
 
 
 

@@ -1993,6 +1993,13 @@ body:has(.mobile-menu-layer) .adb-chat-fab{visibility:hidden}
 .hx-service-go{position:absolute;right:20px;bottom:20px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#1d1d1f;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .2s,transform .2s}
 .hx .hx-service:hover .hx-service-go{background:#fff;transform:translateX(2px)}
 .hx-services .hx-service-legal{color:#6e6e73}
+/* 서비스 카드 4개: 데스크톱은 2열×2줄로 채워 빈 열이 남지 않게 한다(태블릿·모바일은 아래 선반 방식 유지) */
+@media (min-width:1001px){
+  .hx .hx-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hx .hx-service{min-height:500px}
+  .hx .hx-service figure{height:250px;flex-basis:250px}
+  .hx .hx-service-body .hx-service-desc{max-width:560px}
+}
 .hx-services .hx-service-sub{border:0;border-radius:20px;background:#fff;box-shadow:2px 4px 12px rgba(0,0,0,.06);transition:box-shadow .3s cubic-bezier(0,0,.5,1),transform .3s cubic-bezier(0,0,.5,1)}
 .hx-services .hx-service-sub:hover{background:#fff;transform:scale(1.005);box-shadow:2px 4px 16px rgba(0,0,0,.14)}
 /* 태블릿·모바일: 옆으로 넘기는 선반, 다음 카드가 살짝 보이게 */

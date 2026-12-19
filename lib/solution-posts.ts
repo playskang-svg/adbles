@@ -154,4 +154,62 @@ ${fig("/hero-images/hero3.jpg", "노트북으로 업무 자동화 흐름을 설�
 <h2>정리</h2>
 <p>챗봇은 사람을 없애는 도구가 아니라 사람이 중요한 상담에 집중하게 돕는 도구입니다. 업종에 맞는 챗봇 구성은 <a href="/solutions/automation">업무 자동화 컨설팅</a>에서 확인하세요.</p>`,
   },
+  {
+    id: 9107,
+    title: "영상 하나로 다섯 채널을 여는 법 — 살림핀다 첫 릴스, 하루 만에 만든 기록",
+    slug: "salim-pinda-first-reel-multichannel",
+    excerpt: "상품 하나, 15초 영상 하나로 인스타그램·스레드·유튜브·네이버 클립까지 연 실제 과정. 계정 개설부터 상품 페이지, 댓글 자동 DM, 채널별 게시 문구와 증명 링크까지 그대로 공개합니다.",
+    category: C,
+    tags: ["릴스 마케팅", "쇼츠", "쿠팡 파트너스", "멀티채널", "살림핀다"],
+    status: "published",
+    publishedAt: "2026-12-19",
+    scheduledAt: null,
+    readingMinutes: 7,
+    visual: "5채널",
+    authorName: "애드블스 솔루션팀",
+    body: `<p>내 사업을 알리는 일은 채널이 많다고 되는 게 아닙니다. 영상 하나를 제대로 만들고, 그 영상이 갈 곳을 먼저 깔아 두는 것. 오늘 그 순서를 실제로 실행해 봤습니다.</p>
+<figure class="article-image"><img src="/article-images/salim-pinda/00-profile.svg" alt="살림핀다 프로필 이미지" width="720" height="720" loading="lazy" decoding="async"><figcaption>새 브랜드 살림핀다. 집에서 바로 쓰는 살림템만 골라 짧은 영상으로 소개합니다</figcaption></figure>
+<p>첫 상품은 겨울철 창문 결로 물을 받아 주는 물흡수 테이프로 정했습니다.</p>
+<h2>왜 결로였나</h2>
+<p>아침마다 창문에 물이 맺혀 줄줄 흐르는 집은 겨울마다 반복됩니다. 그냥 두면 창틀에 물이 고이고, 곰팡이로 이어집니다. 영상으로 보여주기 쉽고, 바로 사야 하는 상품이 붙고, 계절마다 다시 찾는 고민입니다.</p>
+<ul><li>만 원 안팎이라 처음 사는 부담이 적을 것</li><li>혼자서 붙일 수 있고 공구가 필요 없을 것</li><li>떼어내면 원상복구가 돼 전세·월세 집에도 맞을 것</li><li>리뷰가 많고 평점이 안정적일 것</li></ul>
+<p>대신 한계도 분명히 말하기로 했습니다. 이 테이프는 결로 자체를 없애는 상품이 아닙니다. 흘러내린 물을 받아 창틀에 고이지 않게 하는 용도이고, 물을 먹으면 말리거나 갈아야 합니다. 하지 않은 체험담, 가짜 후기는 넣지 않았습니다.</p>
+<h2>영상보다 도착지를 먼저 만들었다</h2>
+<p>조회수가 나와도 클릭이 갈 곳이 없으면 그대로 버려집니다. 그래서 영상보다 <a href="https://fix.pinda.kr/salim" target="_blank" rel="noopener noreferrer">상품 페이지</a>를 먼저 만들었습니다. 맨 위에 제휴 고지, 그 아래 상품명 검색칸, 그리고 한 줄 목록형 카드가 쌓입니다. 왼쪽 작은 상품 이미지, 가운데 상품명, 오른쪽에 빛이 은은하게 흐르는 리뷰보기 버튼. 행을 누르면 쿠팡 제휴 링크로 이동합니다. 새 상품은 데이터 파일에 한 줄 추가하면 최신 상품이 자동으로 맨 위에 옵니다.</p>
+<p>링크 발급은 상품 1개만 했습니다. 쿠팡 파트너스 링크를 한 번에 많이 호출하면 제한이 걸리기 때문입니다. 필요한 만큼만, 천천히. 이 원칙은 앞으로도 지킵니다.</p>
+<h2>15초 영상, 자막이 주인공</h2>
+<figure class="article-image"><img src="/article-images/salim-pinda/01-condensation.svg" alt="아침마다 창문에 물이 줄줄, 그냥 두면 곰팡이 됩니다 자막이 있는 결로 첫 화면" width="720" height="1280" loading="lazy" decoding="async"><figcaption>첫 2초 후킹 문장과 상단 제휴 고지</figcaption></figure>
+<p>첫 2초에 후킹 문장을 박았습니다. "아침마다 창문에 물이 줄줄, 그냥 두면 곰팡이 됩니다." 첫 화면 위쪽에는 쿠팡 파트너스 제휴 고지를 작게 넣었습니다.</p>
+<figure class="article-image"><img src="/article-images/salim-pinda/02-window-sill.svg" alt="창틀에 고인 물" width="720" height="1280" loading="lazy" decoding="async"><figcaption>결로는 못 막아도, 고이는 물은 받을 수 있다는 점을 정확히 말합니다</figcaption></figure>
+<figure class="article-image"><img src="/article-images/salim-pinda/03-tape.svg" alt="창틀에 물흡수 테이프를 붙이는 장면" width="720" height="1280" loading="lazy" decoding="async"><figcaption>붙이는 장면과 물을 흡수하는 장면</figcaption></figure>
+<figure class="article-image"><img src="/article-images/salim-pinda/04-comment.svg" alt="댓글 안내 장면" width="720" height="1280" loading="lazy" decoding="async"><figcaption>마지막은 댓글 안내로 끝냅니다</figcaption></figure>
+<p>나레이션과 배경음악은 넣지 않았습니다. 짧을수록 끝까지 보고 다시 보게 되고, 자막이 잘 보이면 소리 없이 봐도 이해됩니다. 다음 영상부터는 글자를 더 크고 굵게, 한 줄씩 나타나게 만들 계획입니다.</p>
+<h2>같은 영상, 채널마다 다른 문법</h2>
+<p>영상 하나를 만들면 다섯 채널에 퍼뜨립니다. 단, 복사해서 붙여 넣지 않습니다. 채널마다 문법이 다릅니다.</p>
+<p>인스타그램 릴스는 설명 맨 앞에 제휴 고지를 넣고, 댓글 안내와 해시태그로 마무리했습니다. 댓글을 달면 상품 페이지 링크가 DM으로 자동 발송되게 설정했습니다. 처음에는 "링크"라고 써야 했지만, 아무 댓글이나 달아도 링크가 가게 바꿨습니다. 시청자에게 조건을 걸 이유가 없습니다.</p>
+<p>스레드는 반말로, 첫 줄 후킹과 짧은 줄바꿈, 댓글을 부르는 질문으로 썼습니다. 스레드에는 댓글 자동 DM이 없습니다. 그래서 링크는 본문이 아니라 답글에 달았습니다.</p>
+<p>유튜브는 기존 여행 채널과 섞지 않고 새 채널을 팠습니다. 쇼츠 설명 맨 앞에 제휴 고지와 상품 링크를 넣고, 유료 프로모션 포함으로 표시했습니다.</p>
+<p>네이버 클립은 제목 칸이 없어 설명에 광고 고지부터 넣고, 광고·협찬 설정을 켰습니다. 네이버에 링크가 있는 상품은 쇼핑커넥트로 발급받고, 없으면 쿠팡 링크를 그대로 씁니다.</p>
+<p>마지막으로 네이버 블로그 글까지 이어집니다. 키워드 자동완성으로 태그부터 정하고, 이미지 다섯 장 이상과 소제목으로 나눈 검색 글을 쓴 뒤, 만든 클립을 본문에 삽입합니다. 블로그 글은 검수 후 발행하는 단계라 이 칼럼을 쓰는 시점에는 아직 발행 전입니다.</p>
+<h2>증명자료</h2>
+<p>말로만 하지 않겠습니다. 오늘 실제로 열린 주소들입니다.</p>
+<table><thead><tr><th>채널</th><th>주소</th><th>확인한 것</th></tr></thead><tbody>
+<tr><td>인스타그램 릴스</td><td><a href="https://www.instagram.com/p/DhIRJcmxmBQ/" target="_blank" rel="noopener noreferrer">instagram.com/p/DhIRJcmxmBQ</a></td><td>프로필에 게시물 1개와 썸네일 표시, 설명 전체 확인</td></tr>
+<tr><td>스레드</td><td><a href="https://www.threads.com/@salim.pinda/post/DhISp63DnnF" target="_blank" rel="noopener noreferrer">threads.com/@salim.pinda</a></td><td>영상 게시, 답글에 상품 링크와 미리보기 표시</td></tr>
+<tr><td>유튜브 채널</td><td><a href="https://www.youtube.com/@salimpinda_kr" target="_blank" rel="noopener noreferrer">youtube.com/@salimpinda_kr</a></td><td>새 채널 개설, 소개와 상품 링크 표시</td></tr>
+<tr><td>유튜브 쇼츠</td><td><a href="https://youtube.com/shorts/jIUs3hnpJzI" target="_blank" rel="noopener noreferrer">youtube.com/shorts/jIUs3hnpJzI</a></td><td>공개 게시, 유료 프로모션 표시</td></tr>
+<tr><td>네이버 클립</td><td><a href="https://clip.naver.com/@travelgear_tips?tab=all&amp;filter=all" target="_blank" rel="noopener noreferrer">clip.naver.com/@travelgear_tips</a></td><td>stillsk 계정 프로필에 공개 상태로 등록</td></tr>
+<tr><td>상품 페이지</td><td><a href="https://fix.pinda.kr/salim" target="_blank" rel="noopener noreferrer">fix.pinda.kr/salim</a></td><td>검색칸, 상품 카드, 리뷰보기 버튼 표시</td></tr>
+<tr><td>댓글 자동 DM</td><td>DMpop 캠페인 '살림핀다 댓글 링크'</td><td>모든 댓글 조건, 진행 중 상태</td></tr>
+</tbody></table>
+<p>아직 확인되지 않은 것도 솔직히 적습니다.</p>
+<ul><li>네이버 블로그 글은 발행 전입니다.</li><li>인스타그램 프로필 링크는 앱에서 넣는 단계가 남아 있습니다.</li><li>유튜브 설명 링크를 눌리게 하려면 채널 인증이 필요할 수 있습니다.</li><li>조회수·클릭·수수료 숫자는 아직 없습니다. 성과라고 말할 단계가 아닙니다.</li></ul>
+<h2>이 과정에서 배운 것</h2>
+<p>첫째, 채널을 여는 것보다 도착지를 먼저 만드는 게 중요합니다. 상품 페이지와 자동 DM이 없었으면 영상은 그냥 조회수로 끝났을 겁니다.</p>
+<p>둘째, 고지는 숨기지 않는 게 오히려 낫습니다. 영상 첫 화면, 설명 맨 앞, 답글, DM까지 제휴 고지를 넣어도 동선은 그대로 작동합니다. 약관을 지키는 방식이 오래 갑니다.</p>
+<p>셋째, 한 번 만든 흐름은 스킬로 남겨야 합니다. 오늘 과정을 순서 문서로 만들어 두었으니, 다음 상품부터는 기획·링크 발급·영상·다섯 채널 게시를 같은 순서로 반복하면 됩니다. 하나를 검증하고, 그 공식을 복제하는 것. 그게 혼자서 규모를 키우는 방법입니다.</p>
+<h2>다음 단계</h2>
+<p>하루 1편, 문제 해결·비교·준비물 목록 세 가지 포맷을 돌립니다. 판단은 조회수가 아니라 클릭으로 합니다. 조회수만 많고 클릭이 없으면 상품과 동선 문제이고, 조회수가 적어도 구매가 나오면 계속할 가치가 있습니다. 2주 뒤 숫자를 이 칼럼에 이어서 공개하겠습니다.</p>
+<p>내 사업을 알리는 일, 혼자 다 하실 필요 없습니다. 영상 하나가 다섯 채널로 퍼지는 구조부터 만들어 보세요. 어디서부터 시작해야 할지 막막하시면, <a href="/contact?service=consult">애드블스 상담</a>에서 그 구조를 함께 만들어 드립니다.</p>`,
+  },
 ];

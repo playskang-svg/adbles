@@ -50,6 +50,7 @@ export function SiteFooter() {
               <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/homepage" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>웹사이트 제작<span aria-hidden="true">↗</span></a></li>
               <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/homepage/groupware" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>그룹웨어·ERP<span aria-hidden="true">↗</span></a></li>
               <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/automation" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>AI 업무자동화<span aria-hidden="true">↗</span></a></li>
+              <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/notion-erp" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>노션 템플릿 ERP 연동<span aria-hidden="true">↗</span></a></li>
               <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/ads" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>온라인·SNS 광고대행<span aria-hidden="true">↗</span></a></li>
             </ul>
           </nav>
@@ -64,6 +65,7 @@ export function SiteFooter() {
           <a href="/solutions/homepage/detail-page">상세페이지</a>
           <a href="/solutions/homepage/groupware">맞춤형 그룹웨어</a>
           <a href="/solutions/automation">업무 자동화 컨설팅</a>
+          <a href="/solutions/notion-erp">노션 템플릿 ERP 연동</a>
           <a href="https://web.adbles.com/" target="_blank" rel="noopener">홈페이지 제작 신청</a>
           <a href="https://auto.adbles.com/" target="_blank" rel="noopener">자동화·AI 챗봇 상담</a>
         </nav>

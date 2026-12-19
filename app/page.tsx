@@ -80,6 +80,14 @@ const coreServices = [
     tags: ["랜딩페이지", "상세페이지", "상담 연결"],
     cta: "레시피 보고 따라 하기",
   },
+  {
+    no: "04", eyebrow: "노션 템플릿 ERP 연동", tint: "#e7f4ec", title: "노션으로 시작해 ERP까지, 직원 추가 로그인 없이", href: "/solutions/notion-erp", external: false,
+    image: "/hero-images/hero1.jpg", imageAlt: "업무 대시보드를 함께 보며 회의하는 모습", pos: "50% 40%",
+    price: "문의 놓치지 않는 영업관리부터", priceNote: "노션 계정 없이 그룹웨어 아이디로 운영",
+    body: "노션 템플릿으로 시작해 그룹웨어·ERP 화면으로 연동합니다. 직원들은 자기 담당과 권한만큼만 보고, 대표님은 전체를 봅니다.",
+    tags: ["영업관리 템플릿", "아이디별 권한", "그룹웨어 연동"],
+    cta: "노션 ERP 연동 자세히 보기",
+  },
 ];
 
 

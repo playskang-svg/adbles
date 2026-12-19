@@ -41,6 +41,10 @@ export function SiteFooter() {
           <p><span>이메일 문의</span><a href="mailto:contact@adbles.com">contact@adbles.com</a></p>
           <p><span>운영사</span><strong>{COMPANY_NAME}</strong><a href={COMPANY_URL} target="_blank" rel="noreferrer">Adbles.com <span aria-hidden="true">↗</span></a></p>
         </div>
+        <div style={{marginTop:30}}>
+          <p style={{margin:0,color:"var(--navy)",fontSize:20,fontWeight:800,lineHeight:1.6,letterSpacing:"-.03em",wordBreak:"keep-all"}}>평생 할 일을 여기서 찾기는 어렵지만,<br/>내 사업을 알리고 수익으로 이어지게 만드는 곳입니다.</p>
+          <a href="/contact?service=consult" className="btn-primary" style={{marginTop:18}}>상담 신청하기</a>
+        </div>
       </section>
       <div className="footer-links">
         <nav aria-label="웹솔루션">

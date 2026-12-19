@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { MascotTip } from "../components/Mascot";
 import { InnerHeader, SiteFooter } from "../components/SiteChrome";
 
-export const metadata:Metadata={title:"소개",description:"애드블스는 퇴직을 앞두고 5060 창업을 고민하는 분을 위해, 창업 준비 정보와 웹사이트 제작, 업무 자동화를 한 팀에서 연결해 첫 고객을 만나는 길을 돕는 회사입니다.",alternates:{canonical:"/about"}};
+export const metadata:Metadata={title:"소개",description:"애드블스는 퇴직을 앞두고 창업을 준비하는 분을 위해 홈페이지 제작, 맞춤형 그룹웨어·ERP, AI 업무자동화, 온라인 광고대행을 한 팀에서 연결해 첫 고객을 만나는 길을 돕는 회사입니다.",alternates:{canonical:"/about"}};
 
 export default function About(){return <><InnerHeader path="/about" eyebrow="소개" title="경험은 있는데, 고객 만나는 법이 막막하시다면" description="오랜 경험이 강점인데, 고객이 검색으로 찾고 홈페이지에서 문의하는 구조는 처음이라 막막하신가요. 무엇부터 해야 할지 고민별로 정리해 드리고, 고객이 찾고 문의하고 답받고 기록으로 남는 전 과정을 한 팀이 설계합니다."/><main className="content-shell">
   <h2>이런 상태라면 구조 문제입니다</h2>

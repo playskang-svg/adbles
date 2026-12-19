@@ -44,6 +44,15 @@ export function SiteFooter() {
         <div style={{marginTop:30}}>
           <p style={{margin:0,color:"var(--navy)",fontSize:20,fontWeight:800,lineHeight:1.6,letterSpacing:"-.03em",wordBreak:"keep-all"}}>평생 할 일을 여기서 찾기는 어렵지만,<br/>내 사업을 알리고 수익으로 이어지게 만드는 곳입니다.</p>
           <a href="/contact?service=consult" className="btn-primary" style={{marginTop:18}}>상담 신청하기</a>
+          <nav aria-label="서비스 바로가기" style={{marginTop:34,maxWidth:540}}>
+            <strong style={{display:"block",marginBottom:10,color:"var(--navy)",fontSize:13,letterSpacing:".08em"}}>서비스 바로가기</strong>
+            <ul style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:"0 28px",margin:0,padding:0,listStyle:"none"}}>
+              <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/homepage" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>웹사이트 제작<span aria-hidden="true">↗</span></a></li>
+              <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/homepage/groupware" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>그룹웨어·ERP<span aria-hidden="true">↗</span></a></li>
+              <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/automation" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>AI 업무자동화<span aria-hidden="true">↗</span></a></li>
+              <li style={{borderTop:"1px solid rgba(20,40,70,.14)"}}><a href="/solutions/ads" style={{display:"flex",justifyContent:"space-between",gap:12,padding:"11px 0",color:"var(--navy)",fontSize:14,fontWeight:700}}>온라인·SNS 광고대행<span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </nav>
         </div>
       </section>
       <div className="footer-links">

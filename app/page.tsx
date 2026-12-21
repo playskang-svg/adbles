@@ -122,7 +122,7 @@ const popupDocs: PopupDoc[] = homepageSolution ? [{
   lead: homepageSolution.summary,
   points: [0, 1, 3, 4, 5].map(n => homepageSolution.includes[n]).filter(Boolean).map(i => `${i.title}: ${i.body.split(". ")[0].replace(/\.$/, "")}.`),
   more: { href: "/solutions/homepage", label: "「웹사이트 제작」 솔루션 페이지" },
-  cta: { href: "/contact?service=consult", label: "무료 상담 요청하기" },
+  cta: { href: "https://web.adbles.com/#contact", label: "무료 상담 요청하기" },
 }] : [];
 
 export default async function Home() {
@@ -142,7 +142,7 @@ export default async function Home() {
   const jsonLd = {"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":`${SITE_URL}/#organization`,name:SITE_NAME,legalName:"애드블스",description:"웹사이트 제작(검색형 홈페이지·랜딩페이지·상세페이지·맞춤형 그룹웨어)·업무 자동화 컨설팅",url:SITE_URL,logo:{"@type":"ImageObject",url:`${SITE_URL}/ad-monogram.svg`},makesOffer:solutions.map(s=>({"@type":"Offer",itemOffered:{"@type":"Service",name:s.label,url:`${SITE_URL}/solutions/${s.slug}`}})),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:"contact@adbles.com",url:`${SITE_URL}/contact`,availableLanguage:"Korean"}},
     {"@type":"WebSite","@id":`${SITE_URL}/#website`,url:SITE_URL,name:SITE_NAME,description:SITE_DESCRIPTION,publisher:{"@id":`${SITE_URL}/#organization`},inLanguage:"ko-KR",potentialAction:{"@type":"SearchAction",target:{"@type":"EntryPoint",urlTemplate:`${SITE_URL}/search?q={search_term_string}`},"query-input":"required name=search_term_string"}},
-    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["은퇴 후 사업","퇴직 후 창업","5060 창업","웹사이트 제작","검색형 홈페이지","소상공인 홈페이지","랜딩페이지","상세페이지","그룹웨어","업무 자동화","AI 챗봇"]},
+    {"@type":"WebPage","@id":`${SITE_URL}/#webpage`,url:SITE_URL,name:`${SITE_NAME} — 웹솔루션`,description:SITE_DESCRIPTION,isPartOf:{"@id":`${SITE_URL}/#website`},about:["은퇴 후 사업","퇴직 후 창업","웹사이트 제작","검색형 홈페이지","소상공인 홈페이지","랜딩페이지","상세페이지","그룹웨어","업무 자동화","AI 챗봇"]},
     {"@type":"FAQPage","@id":`${SITE_URL}/#faq`,mainEntity:faq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}
   ]};
 
@@ -181,7 +181,7 @@ export default async function Home() {
               </article>
             </div>
             <div style={{display:"flex",flexWrap:"wrap",gap:14,alignItems:"center",marginTop:32}}>
-              <a className="btn-primary" href="/contact?service=consult">알리는 일, 맡기기 상담</a>
+              <a className="btn-primary" href="https://web.adbles.com/#contact">알리는 일, 맡기기 상담</a>
               <a href="/ai-build" style={{fontWeight:800}}>직접 만드는 법부터 보기 →</a>
             </div>
           </div>
@@ -364,14 +364,14 @@ export default async function Home() {
             <div className="hx-faq-intro">
               <p className="hx-eyebrow">// FAQ</p>
               <h2 id="faq-title">자주 묻는 질문</h2>
-              <p>더 궁금한 점은 <a href="/contact?service=consult">상담 요청</a>으로 남겨 주세요.</p>
+              <p>더 궁금한 점은 <a href="https://web.adbles.com/#contact">상담 요청</a>으로 남겨 주세요.</p>
               <MascotTip pose="explain">
                 찾는 답이 없으면 지금 상황을 그대로 남겨 주세요. 첫 진단은 무료예요.
               </MascotTip>
               <div className="hx-faq-cta">
                 <strong>답을 못 찾으셨나요?</strong>
                 <p>창업 준비·홈페이지·자동화 중 어디서 막혔는지만 알려 주셔도, 무엇부터 하면 좋을지 같이 정리해 드려요.</p>
-                <a className="btn-primary" href="/contact?service=consult">상담 요청하기</a>
+                <a className="btn-primary" href="https://web.adbles.com/#contact">상담 요청하기</a>
               </div>
             </div>
             <div className="hx-faq-list">
@@ -407,7 +407,7 @@ export default async function Home() {
               <p>무엇부터 해야 할지 막막하시다면, 고민부터 함께 정리해 드립니다.</p>
             </div>
             <div className="hx-contact-card">
-              <a href="/contact?service=consult" className="btn-primary">창업 고민 상담</a>
+              <a href="https://web.adbles.com/#contact" className="btn-primary">창업 고민 상담</a>
               <a href="mailto:contact@adbles.com" className="hx-contact-mail">contact@adbles.com</a>
               <div className="hx-contact-links"><a href="https://web.adbles.com/">홈페이지 요금 보기 →</a><a href="https://auto.adbles.com/">자동화 사례 보기 →</a></div>
             </div>

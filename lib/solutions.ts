@@ -31,7 +31,7 @@ const allSolutions: Solution[] = [
     summary: "퇴직 후 창업을 준비하는 분이 첫 고객을 만날 수 있도록, 네이버·구글 검색광고, 인스타그램·페이스북 SNS광고, 당근 광고를 업종과 예산에 맞게 세팅하고, 클릭이 아니라 문의·구매로 이어지는지까지 추적해 운영합니다.",
     image: "/hero-images/hero1.jpg",
     imageAlt: "광고 성과 대시보드를 함께 보며 회의하는 모습",
-    ctaHref: "/contact?service=ads",
+    ctaHref: "https://web.adbles.com/#contact",
     ctaLabel: "광고 진단 요청하기",
     forWhom: [
       "퇴직 후 창업해 광고를 시작했는데 어떤 키워드·소재에서 문의가 오는지 모르는 사장님",
@@ -59,7 +59,7 @@ const allSolutions: Solution[] = [
     subs: webServices,
     image: "/hero-images/hero2.jpg",
     imageAlt: "듀얼 모니터로 반응형 홈페이지와 그룹웨어 화면을 작업하는 웹디자이너",
-    ctaHref: "/contact?service=consult",
+    ctaHref: "https://web.adbles.com/#contact",
     ctaLabel: "무료 상담 요청하기",
     forWhom: [
       "은퇴 후 사업 홈페이지는 만들었는데 검색에 얼마나 나오는지, 무엇을 고쳐야 하는지 모르는 분",
@@ -119,7 +119,7 @@ const allSolutions: Solution[] = [
     summary: "노션 템플릿으로 가볍게 시작해 그룹웨어·ERP 화면으로 연동 구현합니다. 직원들은 노션 계정을 따로 만들지 않고 그룹웨어 아이디로만 로그인해, 자기 담당과 권한만큼만 보고 고칩니다. 첫 상품은 전화·카톡 문의가 머릿속에만 있는 사장님을 위한 '문의 놓치지 않는 영업관리'입니다.",
     image: "/hero-images/hero1.jpg",
     imageAlt: "업무 대시보드를 함께 보며 회의하는 모습",
-    ctaHref: "/contact?service=consult",
+    ctaHref: "https://web.adbles.com/#contact",
     ctaLabel: "노션 ERP 연동 상담하기",
     forWhom: [
       "전화·카톡 문의가 담당자 머릿속과 개인 메신저에만 있어 놓치는 일이 생기는 사장님",
@@ -212,7 +212,7 @@ export const siteMenu: SiteMenuItem[] = [
   ] },
   { href: "/#faq", label: "FAQ", desc: "자주 묻는 질문, 막히면 상담 요청", children: [
     { href: "/#faq", label: "자주 묻는 질문" },
-    { href: "/contact?service=consult", label: "무료 상담 요청" },
+    { href: "https://web.adbles.com/#contact", label: "무료 상담 요청" },
     { href: "/contact", label: "문의·오류 제보" },
     { href: "/search", label: "전체 글 검색" },
   ] },

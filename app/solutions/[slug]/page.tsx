@@ -57,6 +57,11 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         <ol className="solution-steps">{s.process.map((p, i) => <li key={p}><b>{String(i + 1).padStart(2, "0")}</b>{p}</li>)}</ol>
       </section>
       <section>
+        <h2>가격 안내</h2>
+        <ul className="solution-checks">{s.price.map((t) => <li key={t}>{t}</li>)}</ul>
+        <p>부가세 별도입니다. 연간 결제 시 15% 할인됩니다.</p>
+      </section>
+      <section>
         <h2>자주 묻는 질문</h2>
         {s.faq.map(([q, a]) => <details key={q} className="solution-faq"><summary>{q}</summary><p>{a}</p></details>)}
       </section>

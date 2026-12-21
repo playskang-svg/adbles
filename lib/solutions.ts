@@ -12,6 +12,8 @@ export type Solution = {
   imageAlt: string;
   ctaHref: string;
   ctaLabel: string;
+  // 확정 가격 안내 (2026-12-21, 부가세 별도, 연간 결제 15% 할인)
+  price: string[];
   forWhom: string[];
   includes: { title: string; body: string }[];
   process: string[];
@@ -33,6 +35,7 @@ const allSolutions: Solution[] = [
     imageAlt: "광고 성과 대시보드를 함께 보며 회의하는 모습",
     ctaHref: "https://web.adbles.com/#contact",
     ctaLabel: "광고 진단 요청하기",
+    price: ["광고 운영 월 300,000원부터 (광고비 별도, 연간 결제 시 연 3,060,000원부터)", "SNS 운영 월 490,000원부터 (연간 결제 시 연 4,998,000원부터)"],
     forWhom: [
       "퇴직 후 창업해 광고를 시작했는데 어떤 키워드·소재에서 문의가 오는지 모르는 사장님",
       "네이버 검색광고와 SNS 광고를 따로 맡겨 관리가 흩어진 회사",
@@ -61,6 +64,7 @@ const allSolutions: Solution[] = [
     imageAlt: "듀얼 모니터로 반응형 홈페이지와 그룹웨어 화면을 작업하는 웹디자이너",
     ctaHref: "https://web.adbles.com/#contact",
     ctaLabel: "무료 상담 요청하기",
+    price: ["웹사이트 기본형 월 29,900원 (연간 결제 시 연 304,980원, 15% 할인), 개발비 0원", "웹사이트 프리미엄 월 79,000원 (연간 결제 시 연 805,800원, 15% 할인)", "맞춤형 ERP·그룹웨어 초기 2,900,000원부터, 유지보수 월 100,000원 (연간 결제 시 연 1,020,000원)"],
     forWhom: [
       "은퇴 후 사업 홈페이지는 만들었는데 검색에 얼마나 나오는지, 무엇을 고쳐야 하는지 모르는 분",
       "광고 없이 검색으로 들어오는 고객(유입)을 꾸준히 늘리고 싶은 업체",
@@ -93,6 +97,7 @@ const allSolutions: Solution[] = [
     imageAlt: "노트북으로 업무 자동화 흐름을 설명하는 컨설턴트와 사장님",
     ctaHref: "https://auto.adbles.com/",
     ctaLabel: "자동화 상담 알아보기",
+    price: ["AI 업무자동화 진단 199,000원 (본 구축 시 차감)", "AI 시범 490,000원부터, AI 본 구축 2,900,000원부터"],
     forWhom: [
       "디지털 도구가 낯설어 엑셀 정리·문자 발송·보고서 작성에 하루 몇 시간씩 쓰는 분",
       "밤에 들어오는 문의를 놓쳐 고객을 잃는 매장",
@@ -121,6 +126,7 @@ const allSolutions: Solution[] = [
     imageAlt: "업무 대시보드를 함께 보며 회의하는 모습",
     ctaHref: "https://web.adbles.com/#contact",
     ctaLabel: "노션 ERP 연동 상담하기",
+    price: ["맞춤형 ERP·그룹웨어 초기 2,900,000원부터", "유지보수 월 100,000원 (연간 결제 시 연 1,020,000원, 15% 할인)"],
     forWhom: [
       "전화·카톡 문의가 담당자 머릿속과 개인 메신저에만 있어 놓치는 일이 생기는 사장님",
       "노션은 써 보고 싶은데 직원마다 계정을 만들고 권한을 나눌 일이 걱정인 회사",

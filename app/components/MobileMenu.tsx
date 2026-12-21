@@ -8,7 +8,7 @@ import { GROUPWARE_URL, PARTNER_URL, siteMenu } from "../../lib/solutions";
 // 같은 페이지를 상단 메뉴와 모바일 메뉴에서 다르게 부르면 검색엔진이 읽는 앵커텍스트가 둘로 쪼개진다.
 const quickLinks = [
   { href: "/", label: "홈" },
-  { href: "/contact?service=consult", label: "무료 상담" },
+  { href: "https://web.adbles.com/#contact", label: "무료 상담" },
   { href: "/search", label: "글 검색" },
 ] as const;
 

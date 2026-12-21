@@ -34,7 +34,7 @@ export function HeroVideo({ siteCount }: { siteCount?: number }) {
       />
       <div className="video-hero-shade vh-shade-strong" aria-hidden="true" />
       <div className="video-hero-inner vh-center">
-        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>퇴직 후 창업을 준비하는 5060께 묻습니다</p>
+        <p className="video-hero-kicker vh-in" style={{ ["--d" as string]: "0s" }}>퇴직 후 창업을 준비하는 분께 묻습니다</p>
         {/* 화두 두 개를 차례로 던진다: 첫 질문으로 멈추게 하고, 잠시 뒤 두 번째 질문(밑줄)으로 애드블스가 푸는 문제를 꺼낸다. */}
         <h1 id="video-hero-title" className="vh-question">
           <span className="vh-line vh-in" style={{ ["--d" as string]: ".2s" }}>평생 할 일은<br className="vh-br-m"/> 정하셨습니까?</span>
@@ -42,7 +42,7 @@ export function HeroVideo({ siteCount }: { siteCount?: number }) {
         </h1>
         <p className="vh-answer vh-in" style={{ ["--d" as string]: "2.4s" }}>아무도 모르는 일에는 손님이 오지 않습니다.<br/><b>애드블스는 그 일을, 찾는 사람에게 보이게 만듭니다.</b></p>
         <div className="video-hero-actions vh-in" style={{ ["--d" as string]: "2.8s" }}>
-          <a className="btn-primary" href="/contact?service=consult">무료로 진단받기</a>
+          <a className="btn-primary" href="https://web.adbles.com/#contact">무료로 진단받기</a>
           <a className="video-hero-link" href="#ai-build">직접 만드는 방법 보기 ↓</a>
         </div>
         <p className="vh-proof vh-in" style={{ ["--d" as string]: "3s" }}>{siteCount ? `직접 만들어 운영 중인 사이트 ${siteCount}곳` : "직접 만들어 운영 중인 사이트들"} · 첫 진단 무료</p>

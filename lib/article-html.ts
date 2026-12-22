@@ -91,16 +91,26 @@ export function addGlossaryLinksToHtml(html:string,glossary:Array<{term:string;u
       return token;
     }
     if(anchorDepth>0)return token;
-    let text=token;
-    for(const item of glossary.toSorted((a,b)=>b.term.length-a.term.length)){
-      if(linked.has(item.term))continue;
-      const index=text.indexOf(item.term);if(index<0)continue;
-      linked.add(item.term);
-      const link=`<a class="glossary-link" href="${escapeAttribute(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.term)} 뜻을 위키백과에서 확인">${item.term}</a>`;
-      text=`${text.slice(0,index)}${link}${text.slice(index+item.term.length)}`;
-    }
-    return text;
+    return insertFirstTermLinks(token,glossary,linked,(item)=>`<a class="glossary-link" href="${escapeAttribute(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.term)} 뜻을 위키백과에서 확인">${item.term}</a>`);
   }).join("");
+}
+
+// 2026-12-18 수정: 예전에는 삽입한 <a> 태그까지 다시 용어 검색 대상이 되어,
+// 국민연금을 링크한 뒤 연금을 찾으면 그 링크 속성(title="국민연금 뜻을…") 안에
+// 또 링크가 끼어들었다. 그 결과 본문에 '뜻을 위키백과에서 확인">' 같은
+// 깨진 마크업이 글자로 노출됐다(48개 글·100곳 확인).
+// 이제는 방금 넣은 링크 뒤에서만 다음 용어를 찾아, 링크 안에 링크가 생기지 않는다.
+function insertFirstTermLinks(text:string,items:ReadonlyArray<{term:string;url:string}>,linked:Set<string>,render:(item:{term:string;url:string})=>string){
+  let cursor=0;
+  let out="";
+  for(const item of [...items].sort((a,b)=>b.term.length-a.term.length)){
+    if(linked.has(item.term))continue;
+    const index=text.indexOf(item.term,cursor);if(index<0)continue;
+    linked.add(item.term);
+    out+=`${text.slice(cursor,index)}${render(item)}`;
+    cursor=index+item.term.length;
+  }
+  return out+text.slice(cursor);
 }
 
 const officialOrganizationLinks=[
@@ -123,14 +133,6 @@ export function addOfficialOrganizationLinksToHtml(html:string){
       return token;
     }
     if(anchorDepth>0)return token;
-    let text=token;
-    for(const item of officialOrganizationLinks){
-      if(linked.has(item.term))continue;
-      const index=text.indexOf(item.term);if(index<0)continue;
-      linked.add(item.term);
-      const link=`<a class="official-organization-link" href="${escapeAttribute(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.term)} 공식 홈페이지 열기">${item.term}</a>`;
-      text=`${text.slice(0,index)}${link}${text.slice(index+item.term.length)}`;
-    }
-    return text;
+    return insertFirstTermLinks(token,officialOrganizationLinks,linked,(item)=>`<a class="official-organization-link" href="${escapeAttribute(item.url)}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.term)} 공식 홈페이지 열기">${item.term}</a>`);
   }).join("");
 }

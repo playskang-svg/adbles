@@ -68,3 +68,15 @@ export function ensureArticleMedia(html:string, image?:string, youtubeId?:string
   }
   return result;
 }
+const glossaryTerms: Array<[string,string]> = [["프롬프트","/glossary/prompt"],["API","/glossary/api"],["자동화","/glossary/automation"],["워크플로","/glossary/workflow"],["챗봇","/glossary/chatbot"],["CRM","/glossary/crm"],["SEO","/glossary/seo"],["전환율","/glossary/conversion-rate"],["랜딩페이지","/glossary/landing-page"],["도메인","/glossary/domain"],["호스팅","/glossary/hosting"],["SSL","/glossary/ssl"],["반응형 웹","/glossary/responsive-web"],["UX","/glossary/ux"],["UI","/glossary/ui"]];
+const officialOrganizations: Array<[string,string]> = [["국세청","https://www.nts.go.kr"],["홈택스","https://www.hometax.go.kr"],["정부24","https://www.gov.kr"],["고용노동부","https://www.moel.go.kr"],["중소벤처기업부","https://www.mss.go.kr"],["소상공인시장진흥공단","https://www.semas.or.kr"],["한국인터넷진흥원","https://www.kisa.or.kr"],["개인정보보호위원회","https://www.pipc.go.kr"],["공정거래위원회","https://www.ftc.go.kr"],["금융감독원","https://www.fss.or.kr"]];
+function linkFirstOccurrences(html:string, terms:Array<[string,string]>, external:boolean){
+  let result=html;
+  for(const [term,href] of terms){
+    const pattern=new RegExp(`(?<!<a[^>]*>)(?<!\")${term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}(?![^<]*<\\/a>)`);
+    result=result.replace(pattern, external?`<a href="${href}" target="_blank" rel="noopener noreferrer">${term}</a>`:`<a href="${href}">${term}</a>`);
+  }
+  return result;
+}
+export function addGlossaryLinksToHtml(html:string){return linkFirstOccurrences(html,glossaryTerms,false);}
+export function addOfficialOrganizationLinksToHtml(html:string){return linkFirstOccurrences(html,officialOrganizations,true);}

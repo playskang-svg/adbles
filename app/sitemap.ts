@@ -1,8 +1,66 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "../lib/repository";
 import { SITE_URL } from "../lib/site";
-import { siteCategories, siteNodes, sitePath } from "../lib/site-map";
-import { getThumbnailSeo } from "../lib/article-enrichment";
+import { siteCategories, siteNodes, sitePath } from "../lib/site-structure";
+import { getThumbnailSeo } from "../lib/article-thumbnail";
 import { isNoindexPost } from "../lib/indexing";
 import { webServices } from "../lib/web-services";
-export default async function sitemap():Promise<MetadataRoute.Sitemap>{const posts=await getPublishedPosts();const latest=posts.reduce((m,p)=>p.publishedAt>m?p.publishedAt:m,"2026-08-14");const staticPages=["","/blog",...["web-solution","retirement-money","unemployment","pension","health-insurance","support-tax","side-job","career","ai","free-tools"].map(t=>`/blog/${t}`),"/solutions","/solutions/ads","/solutions/homepage","/solutions/automation","/solutions/notion-erp","/challenge","/official-info","/ai-build","/ai-build/recipe-website","/ai-build/recipe-landing","/ai-build/recipe-detail","/ai-build/recipe-groupware","/ai-build/tools","/ai-build/prompts","/ai-build/pricing","/ai-build/deploy","/ai-build/help","/ai-build/aside-browser","/tools","/tools/retirement-runway","/tools/severance-pay","/health","/site","/about","/author","/editorial-policy","/privacy","/disclosure","/terms","/contact"];return [...staticPages.map((path,index)=>({url:`${SITE_URL}${path}`,lastModified:new Date(index===0?latest:"2026-12-19"),changeFrequency:(index===0?"weekly":"monthly") as "weekly"|"monthly",priority:index===0?1:(["/solutions","/solutions/ads","/solutions/homepage","/solutions/automation","/solutions/notion-erp","/challenge","/official-info","/ai-build","/ai-build/recipe-website","/ai-build/recipe-landing","/ai-build/recipe-detail","/ai-build/recipe-groupware","/ai-build/tools","/ai-build/prompts","/ai-build/pricing","/ai-build/deploy","/ai-build/help","/ai-build/aside-browser","/tools","/health"].includes(path)?0.9:path.includes("/tools/")?0.8:0.6)})),...webServices.map(w=>({url:`${SITE_URL}/solutions/homepage/${w.slug}`,lastModified:new Date("2026-12-17"),changeFrequency:"monthly" as const,priority:0.8})),...siteCategories.map(c=>({url:`${SITE_URL}/site/${c.slug}`,lastModified:new Date("2026-12-17"),changeFrequency:"monthly" as const,priority:0.6})),...siteNodes.map(n=>({url:`${SITE_URL}${sitePath(n)}`,lastModified:new Date("2026-12-17"),changeFrequency:"monthly" as const,priority:0.6,images:[`${SITE_URL}${n.image}`]})),...posts.filter(p=>!isNoindexPost(p.slug)).map(p=>{const image=getThumbnailSeo(p);return{url:`${SITE_URL}/posts/${p.slug}`,lastModified:new Date(p.publishedAt),changeFrequency:"monthly" as const,priority:0.8,images:[`${SITE_URL}${image.src}`]};})];}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPublishedPosts();
+  const staticPages = [
+    "/",
+    "/about",
+    "/ai-build",
+    "/hanjuso-office",
+    "/diagnosis",
+    "/examples",
+    "/plans",
+    "/solutions",
+    "/cases",
+    "/pricing",
+    "/privacy",
+    "/contact",
+  ];
+  const servicePages = webServices.map((service) => `/services/${service.slug}`);
+  const categoryPages = siteCategories.map((category) => sitePath(category));
+  const nodePages = siteNodes.map((node) => sitePath(node));
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    ...staticPages,
+    ...servicePages,
+    ...categoryPages,
+    ...nodePages,
+  ].map((path) => ({
+    url: SITE_URL + (path === "/" ? "" : path),
+    lastModified: path === "/" ? new Date() : new Date("2026-12-22"),
+    changeFrequency: path === "/" ? "daily" : "weekly",
+    priority:
+      path === "/"
+        ? 1
+        : ["/ai-build", "/hanjuso-office", "/diagnosis", "/pricing"].includes(path)
+          ? 0.9
+          : path.startsWith("/services/")
+            ? 0.85
+            : 0.8,
+  }));
+
+  const articleRoutes: MetadataRoute.Sitemap = posts
+    .filter((post) => !isNoindexPost(post))
+    .map((post) => {
+      const thumbnail = getThumbnailSeo(post);
+      return {
+        url: `${SITE_URL}/blog/${post.slug}`,
+        lastModified: new Date(post.updatedAt),
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+        images: thumbnail.src ? [SITE_URL + thumbnail.src] : undefined,
+      };
+    });
+
+  const deduped = new Map<string, MetadataRoute.Sitemap[number]>();
+  for (const route of [...staticRoutes, ...articleRoutes]) {
+    if (!deduped.has(route.url)) deduped.set(route.url, route);
+  }
+  return Array.from(deduped.values());
+}

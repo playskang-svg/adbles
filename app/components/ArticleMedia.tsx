@@ -1,5 +1,5 @@
 import type { Post } from "../../lib/content";
-import { enrichArticle, getThumbnailSeo, withAssetVersion } from "../../lib/article-seo";
+import { enrichArticle, getThumbnailSeo, withAssetVersion } from "../../lib/article-enrichment";
 
 export function ArticleThumbnail({ post, variant = "card" }: { post: Post; variant?: "card" | "hero" }) {
   const image = getThumbnailSeo(post);

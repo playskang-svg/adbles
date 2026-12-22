@@ -20,8 +20,7 @@ export function HeroVideo({ siteCount }: { siteCount?: number }) {
 
   return (
     <section className="video-hero" aria-labelledby="video-hero-title">
-      <iframe src="https://www.youtube.com/embed/eTS7IhDkrcQ" title="한주소 오피스" style={{position:"relative",zIndex:2,display:"block",width:"100%",aspectRatio:"16/9",maxHeight:"70vh",border:0}} allowFullScreen />
-      <video
+     <video
         ref={videoRef}
         className="video-hero-media"
         src="/video/hero.mp4"

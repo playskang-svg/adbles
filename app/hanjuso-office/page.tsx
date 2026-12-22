@@ -77,9 +77,9 @@ const faqs = [
 
 export default function HanjusoOfficePage() {
   return (
-    <main style={{ fontFamily: "system-ui, -apple-system, 'Malgun Gothic', sans-serif", color: "#0f172a" }}>
+    <main style={{ fontFamily: "system-ui, -apple-system, 'Malgun Gothic', sans-serif", color: "#0f172a",background:"#ffffff" }}>
       <section style={{ background: "#f8fafc", padding: "72px 20px" }}>
-        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto",background:"#ffffff" }}>
           <p style={{ color: "#2563eb", fontWeight: 700, marginBottom: 12 }}>한주소오피스</p>
           <h1 style={{ fontSize: 42, lineHeight: 1.2, margin: "0 0 16px" }}>
             홈페이지, 메일, 영업관리를 한 주소에서

@@ -44,7 +44,7 @@ export function sanitizeArticleHtml(value:string){
   return html.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"");
 }
 
-export function plainTextFromHtml(value:string){
+export function articlePlainText(value:string){
   return value
     .replace(/<br\s*\/?>/gi," ")
     .replace(/<[^>]+>/g," ")
@@ -56,4 +56,15 @@ export function plainTextFromHtml(value:string){
     .replace(/&#39;/gi,"'")
     .replace(/\s+/g," ")
     .trim();
+}
+
+export function ensureArticleMedia(html:string, image?:string, youtubeId?:string, title?:string){
+  let result=html;
+  if(image&&!/article-image|<img\b/i.test(result)){
+    result=`<figure class="article-image"><img src="${escapeAttribute(image)}" alt="${escapeAttribute(title?`${title} 설명 이미지`:"본문 관련 이미지")}" loading="lazy" decoding="async"></figure>`+result;
+  }
+  if(youtubeId&&!/youtube(?:-nocookie)?\.com\/embed\//i.test(result)){
+    result+=`<figure class="article-video-embed"><iframe src="https://www.youtube-nocookie.com/embed/${escapeAttribute(youtubeId)}?autoplay=1&mute=1&playsinline=1&rel=0" title="${escapeAttribute(title?`${title} 영상`:"YouTube 영상")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`;
+  }
+  return result;
 }

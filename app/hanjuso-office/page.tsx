@@ -45,12 +45,12 @@ const features = [
   },
 ];
 
-const exampleReviews = [
-  "문의가 들어오면 바로 확인할 수 있어 응대가 빨라지는 모습을 보여주는 예시입니다.",
-  "고객 상담 이력을 한곳에서 이어 보는 사용 장면을 설명하는 예시입니다.",
-  "직원 휴가 신청과 승인을 한곳에서 처리하는 장면을 보여주는 예시입니다.",
-  "공지와 자료를 커뮤니티에서 공유하는 사용 장면을 설명하는 예시입니다.",
-  "매출과 경비 증빙을 정리해 월말 확인이 쉬워지는 장면을 보여주는 예시입니다.",
+const usageScenes = [
+  { title: "문의 응대", flow: "문의 접수 → 담당자 답장", desc: "홈페이지 문의가 들어오면 메일함에서 바로 확인하고 담당자가 답장합니다. 문의와 답변이 한곳에 남아 다시 찾기 쉽습니다." },
+  { title: "상담 이력", flow: "고객별 상담 기록", desc: "통화·방문·메일 상담 내용을 고객별로 남겨 두면, 다음 담당자도 이전 맥락을 보고 이어서 응대할 수 있습니다." },
+  { title: "휴가 승인", flow: "휴가 신청 → 승인", desc: "직원이 휴가를 신청하면 관리자가 승인하고 팀 일정에 반영됩니다. 겹치는 휴가가 없는지 미리 확인할 수 있습니다." },
+  { title: "공지 공유", flow: "공지 · 자료 공유", desc: "중요한 공지와 자료를 한곳에 올려 전 직원과 공유합니다. 필요한 사람이 단톡방을 뒤지지 않고 바로 찾아볼 수 있습니다." },
+  { title: "월말 정산", flow: "매출·지출 정리", desc: "한 달 동안 쌓인 매출과 경비 증빙을 모아 월말 정산 자료로 정리합니다. 엑셀로 내려받아 세무 자료로도 쓸 수 있습니다." },
 ];
 
 const steps = [
@@ -159,15 +159,15 @@ export default function HanjusoOfficePage() {
         </div>
       </section>
 
-      <section style={{ background: "#fffbeb", padding: "64px 20px" }}>
+      <section style={{ background: "#eff6ff", padding: "64px 20px" }}>
         <div style={{ maxWidth: 1080, margin: "0 auto" }}>
-          <p style={{ color: "#b45309", fontWeight: 800 }}>예시 후기</p>
-          <h2 style={{ fontSize: 32, margin: "8px 0 12px" }}>사용 장면을 예시로 보여드립니다</h2>
+          <p style={{ color: "#2563eb", fontWeight: 800 }}>사용 장면</p>
+          <h2 style={{ fontSize: 32, margin: "8px 0 12px" }}>이런 장면에서 이렇게 씁니다</h2>
           <p style={{ color: "#475569", lineHeight: 1.7 }}>
-            아래 카드는 실제 사용 후기가 아닌 예시 후기입니다. 별점도 예시로 표시했습니다.
+            문의가 들어온 순간부터 월말 정산까지, 하루 업무 흐름 속에서 한주소오피스가 쓰이는 장면입니다.
           </p>
           <div
-            aria-label="예시 후기 카드 목록"
+            aria-label="사용 장면 카드 목록"
             style={{
               display: "flex",
               gap: 16,
@@ -177,30 +177,30 @@ export default function HanjusoOfficePage() {
               WebkitOverflowScrolling: "touch",
             }}
           >
-            {exampleReviews.map((review, index) => (
+            {usageScenes.map((scene, index) => (
               <article
-                key={review}
+                key={scene.title}
                 style={{
                   flex: "0 0 min(82vw, 320px)",
                   scrollSnapAlign: "start",
-                  border: "1px solid #fde68a",
+                  border: "1px solid #bfdbfe",
                   borderRadius: 20,
                   padding: 24,
                   background: "#ffffff",
                 }}
               >
-                <p style={{ display: "inline-block", background: "#fef3c7", color: "#92400e", borderRadius: 999, padding: "5px 12px", fontSize: 13, fontWeight: 800, margin: 0 }}>
-                  예시 후기 {index + 1}
+                <p style={{ display: "inline-block", background: "#dbeafe", color: "#1d4ed8", borderRadius: 999, padding: "5px 12px", fontSize: 13, fontWeight: 800, margin: 0 }}>
+                  장면 {index + 1}
                 </p>
-                <p aria-label="별점 예시 5점 만점에 5점" style={{ color: "#b45309", fontWeight: 800, fontSize: 18 }}>
-                  ★★★★★ <span style={{ fontSize: 14 }}>별점 예시</span>
+                <p style={{ fontSize: 20, fontWeight: 800, margin: "14px 0 8px" }}>
+                  {scene.title}
                 </p>
-                <p style={{ color: "#334155", lineHeight: 1.7 }}>{review}</p>
-                <p style={{ color: "#64748b", fontSize: 14, fontWeight: 600 }}>실제 고객 후기가 아닌 예시 문구입니다.</p>
+                <p style={{ color: "#334155", lineHeight: 1.7 }}>{scene.desc}</p>
+                <p style={{ color: "#64748b", fontSize: 14, fontWeight: 600 }}>{scene.flow}</p>
               </article>
             ))}
           </div>
-          <p style={{ color: "#64748b", fontSize: 14, fontWeight: 600 }}>카드를 옆으로 밀어 예시 후기 5개를 확인할 수 있습니다.</p>
+          <p style={{ color: "#64748b", fontSize: 14, fontWeight: 600 }}>카드를 옆으로 밀어 사용 장면 카드 5개를 확인할 수 있습니다.</p>
         </div>
       </section>
 

@@ -1,20 +1,48 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CtaBand, PageHero } from "../../components/site-shell";
-import { site } from "../../data/site";
 
 export const metadata: Metadata = {
-  title: "한주소오피스 | 홈페이지·메일·영업관리를 한 주소에서",
-  description: "홈페이지, 회사 메일, 영업관리, 인사 시스템, 커뮤니티, 회계·경리 시스템을 한 주소에서 운영하세요.",
+  title: "한주소오피스 | 홈페이지·메일·영업관리를 한 주소에서 | 애드블스",
+  description:
+    "홈페이지, 회사 메일, 영업관리, 인사 시스템, 커뮤니티, 회계·경리 시스템을 한 주소에서 운영하세요. 한주소오피스는 작은 회사가 반복 업무를 줄이고 고객 응대를 빠르게 하도록 돕습니다.",
 };
 
 const features = [
-  { title: "회사 홈페이지", desc: "회사 소개, 상품·서비스, 문의 폼을 갖춘 공식 웹사이트를 만듭니다.", points: ["모바일 최적화", "문의·예약 접수", "검색 노출 기본 설정"] },
-  { title: "회사 메일", desc: "회사 도메인으로 메일을 주고받아 신뢰감 있는 응대를 합니다.", points: ["직원별 계정", "스팸 필터", "모바일 메일 연동"] },
-  { title: "영업관리", desc: "문의 고객, 상담 이력, 견적과 계약 진행을 한곳에서 봅니다.", points: ["고객 이력", "다음 연락 일정", "담당자 배정"] },
-  { title: "인사 시스템", desc: "직원 정보와 근태·휴가를 한곳에서 관리해 인사 업무를 줄입니다.", points: ["직원 명부와 조직도", "출퇴근·휴가 신청과 승인", "급여 자료와 인사 서류 관리"] },
-  { title: "커뮤니티", desc: "공지와 업무 공유를 한 공간에서 확인해 소통이 빨라집니다.", points: ["회사 공지와 게시판", "부서·프로젝트별 공유", "자료실과 댓글·알림"] },
-  { title: "회계·경리 시스템", desc: "매출·지출과 증빙을 정리해 돈의 흐름을 놓치지 않습니다.", points: ["매출·매입과 입출금 관리", "경비·영수증 증빙 보관", "세금계산서와 월별 정산 확인"] },
+  {
+    icon: "🏠",
+    title: "회사 홈페이지",
+    desc: "회사 소개, 상품·서비스, 문의 폼을 갖춘 공식 웹사이트를 만듭니다.",
+    points: ["모바일 최적화", "문의·예약 접수", "검색 노출 기본 설정"],
+  },
+  {
+    icon: "✉️",
+    title: "회사 메일",
+    desc: "회사 도메인으로 메일을 주고받아 신뢰감 있는 응대를 합니다.",
+    points: ["직원별 계정", "스팸 필터", "모바일 메일 연동"],
+  },
+  {
+    icon: "🤝",
+    title: "영업·고객 관리",
+    desc: "문의 고객, 상담 이력, 견적과 계약 진행을 한곳에서 봅니다.",
+    points: ["고객 상담 이력", "다음 연락 일정", "담당자 배정"],
+  },
+  {
+    icon: "🧑‍💼",
+    title: "인사 시스템",
+    desc: "직원 정보와 근태·휴가를 한곳에서 관리해 인사 업무를 줄입니다.",
+    points: ["직원 명부와 조직도", "출퇴근·휴가 신청과 승인", "급여 자료와 인사 서류 관리"],
+  },
+  {
+    icon: "💬",
+    title: "커뮤니티",
+    desc: "공지와 업무 공유를 한 공간에서 확인해 소통이 빨라집니다.",
+    points: ["회사 공지와 게시판", "부서·프로젝트별 공유", "자료실과 댓글·알림"],
+  },
+  {
+    icon: "🧾",
+    title: "회계·경리 시스템",
+    desc: "매출·지출과 증빙을 정리해 돈의 흐름을 놓치지 않습니다.",
+    points: ["매출·매입과 입출금 관리", "경비·영수증 증빙 보관", "세금계산서와 월별 정산 확인"],
+  },
 ];
 
 const exampleReviews = [
@@ -25,47 +53,105 @@ const exampleReviews = [
   "매출과 경비 증빙을 정리해 월말 확인이 쉬워지는 장면을 보여주는 예시입니다.",
 ];
 
-const flow = [
-  ["01", "고객이 홈페이지에서 문의", "상품을 보고 남긴 문의가 바로 접수됩니다."],
-  ["02", "회사 메일로 답변", "담당자가 회사 주소로 빠르고 정확하게 응대합니다."],
-  ["03", "영업관리에 이력 저장", "상담 내용과 다음 연락 일정을 놓치지 않습니다."],
-  ["04", "회사 업무까지 연결", "인사·공지·경리 자료를 같은 주소에서 확인합니다."],
+const steps = [
+  { title: "상담", desc: "현재 쓰는 홈페이지, 메일, 고객관리 방식을 확인합니다." },
+  { title: "구성 제안", desc: "필요한 기능만 골라 초기 구성과 운영 방식을 제안합니다." },
+  { title: "세팅", desc: "도메인, 메일, 기본 화면과 관리자 계정을 준비합니다." },
+  { title: "운영 시작", desc: "직원 사용법을 안내하고 문의 응대 흐름을 점검합니다." },
 ];
 
 const faqs = [
-  ["기존 홈페이지가 있어도 가능한가요?", "가능합니다. 기존 주소와 메일 사용 현황을 확인한 뒤 이전 또는 연결 방식을 제안합니다."],
-  ["직원이 적어도 필요한가요?", "직원 수가 적을수록 한 사람이 여러 일을 맡기 때문에 문의와 고객 이력을 한곳에 모으는 효과가 큽니다."],
-  ["모바일에서도 볼 수 있나요?", "네. 고객 화면과 주요 관리자 화면은 모바일에서도 확인하기 쉽게 구성합니다."],
+  {
+    q: "기존 홈페이지가 있어도 가능한가요?",
+    a: "가능합니다. 기존 주소와 메일 사용 현황을 확인한 뒤 이전 또는 연결 방식을 제안합니다.",
+  },
+  {
+    q: "직원이 적어도 필요한가요?",
+    a: "직원 수가 적을수록 한 사람이 여러 일을 맡기 때문에 문의와 고객 이력을 한곳에 모으는 효과가 큽니다.",
+  },
+  {
+    q: "모바일에서도 볼 수 있나요?",
+    a: "네. 고객 화면과 주요 관리자 화면은 모바일에서도 확인하기 쉽게 구성합니다.",
+  },
 ];
 
 export default function HanjusoOfficePage() {
   return (
-    <>
-      <PageHero
-        eyebrow="한주소오피스"
-        title="홈페이지·메일·영업관리를 한 주소에서"
-        description="고객이 찾는 주소와 직원이 일하는 공간을 연결합니다. 문의 접수부터 상담 이력, 인사와 회계·경리까지 회사에서 자주 쓰는 중요한 기능을 한곳에서 정리하세요."
-      >
-        <div className="hero-actions">
-          <Link className="btn btn-primary" style={{ color: "#ffffff" }} href="/contact">무료 상담 신청</Link>
-          <a className="btn btn-secondary" style={{ color: "#123a7a" }} href="#products">상품 카드 보기</a>
-        </div>
-      </PageHero>
-
-      <section className="section" id="products">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">상품 구성</p>
-            <h2>회사에서 많이 쓰는 중요한 기능부터 골랐습니다</h2>
-            <p>어려운 영어 이름 대신, 매일 쓰는 업무 이름으로 정리했습니다. 필요한 기능만 골라 시작할 수 있습니다.</p>
+    <main style={{ fontFamily: "system-ui, -apple-system, 'Malgun Gothic', sans-serif", color: "#0f172a" }}>
+      <section style={{ background: "#f8fafc", padding: "72px 20px" }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <p style={{ color: "#2563eb", fontWeight: 700, marginBottom: 12 }}>한주소오피스</p>
+          <h1 style={{ fontSize: 42, lineHeight: 1.2, margin: "0 0 16px" }}>
+            홈페이지, 메일, 영업관리를 한 주소에서
+          </h1>
+          <p style={{ fontSize: 18, lineHeight: 1.7, color: "#334155", maxWidth: 760 }}>
+            고객이 찾는 주소와 직원이 일하는 공간을 연결합니다. 문의 접수부터 상담 이력, 인사와 회계·경리까지 회사에서 자주 쓰는 중요한 기능을 한곳에서 정리하세요.
+          </p>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 28 }}>
+            <a
+              href="/contact"
+              style={{
+                background: "#1d4ed8",
+                color: "#ffffff",
+                padding: "13px 24px",
+                borderRadius: 999,
+                fontWeight: 800,
+                textDecoration: "none",
+              }}
+            >
+              무료 상담 신청
+            </a>
+            <a
+              href="#products"
+              style={{
+                background: "#ffffff",
+                color: "#1e3a8a",
+                border: "1px solid #bfdbfe",
+                padding: "13px 24px",
+                borderRadius: 999,
+                fontWeight: 800,
+                textDecoration: "none",
+              }}
+            >
+              상품 카드 보기
+            </a>
           </div>
-          <div className="card-grid">
+        </div>
+      </section>
+
+      <section id="products" style={{ padding: "64px 20px" }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <p style={{ color: "#2563eb", fontWeight: 700 }}>상품 구성</p>
+          <h2 style={{ fontSize: 32, margin: "8px 0 12px" }}>회사에서 많이 쓰는 중요한 기능부터 골랐습니다</h2>
+          <p style={{ color: "#475569", lineHeight: 1.7 }}>
+            어려운 영어 이름 대신, 매일 쓰는 업무 이름으로 정리했습니다. 필요한 기능만 골라 시작할 수 있습니다.
+          </p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: 16,
+              marginTop: 28,
+            }}
+          >
             {features.map((feature) => (
-              <article className="card" key={feature.title}>
-                <h3>{feature.title}</h3>
-                <p>{feature.desc}</p>
-                <ul>
-                  {feature.points.map((point) => <li key={point}>{point}</li>)}
+              <article
+                key={feature.title}
+                style={{
+                  border: "1px solid #e2e8f0",
+                  borderRadius: 20,
+                  padding: 24,
+                  background: "#ffffff",
+                  boxShadow: "0 8px 24px rgba(15, 23, 42, 0.05)",
+                }}
+              >
+                <div aria-hidden="true" style={{ fontSize: 30 }}>{feature.icon}</div>
+                <h3 style={{ fontSize: 21, margin: "14px 0 8px" }}>{feature.title}</h3>
+                <p style={{ color: "#475569", lineHeight: 1.7, margin: 0 }}>{feature.desc}</p>
+                <ul style={{ margin: "16px 0 0", padding: "16px 0 0 18px", borderTop: "1px solid #f1f5f9", color: "#1e293b", fontWeight: 600, lineHeight: 1.9 }}>
+                  {feature.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
                 </ul>
               </article>
             ))}
@@ -73,64 +159,104 @@ export default function HanjusoOfficePage() {
         </div>
       </section>
 
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">예시 후기</p>
-            <h2>사용 장면을 예시로 보여드립니다</h2>
-            <p>아래 카드는 실제 사용 후기가 아닌 예시 후기입니다. 별점도 예시로 표시했습니다.</p>
-          </div>
-          <div aria-label="예시 후기 카드 목록" style={{ display: "flex", gap: "16px", overflowX: "auto", paddingBottom: "16px", scrollSnapType: "x mandatory" }}>
+      <section style={{ background: "#fffbeb", padding: "64px 20px" }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <p style={{ color: "#b45309", fontWeight: 800 }}>예시 후기</p>
+          <h2 style={{ fontSize: 32, margin: "8px 0 12px" }}>사용 장면을 예시로 보여드립니다</h2>
+          <p style={{ color: "#475569", lineHeight: 1.7 }}>
+            아래 카드는 실제 사용 후기가 아닌 예시 후기입니다. 별점도 예시로 표시했습니다.
+          </p>
+          <div
+            aria-label="예시 후기 카드 목록"
+            style={{
+              display: "flex",
+              gap: 16,
+              overflowX: "auto",
+              padding: "8px 2px 18px",
+              scrollSnapType: "x mandatory",
+              WebkitOverflowScrolling: "touch",
+            }}
+          >
             {exampleReviews.map((review, index) => (
-              <article className="card" key={review} style={{ flex: "0 0 min(80vw, 320px)", scrollSnapAlign: "start" }}>
-                <p className="eyebrow">예시 후기 {index + 1}</p>
-                <p aria-label="별점 예시 5점 만점에 5점" style={{ color: "#b45309", fontWeight: 800 }}>★★★★★ 별점 예시</p>
-                <p>{review}</p>
-                <p>실제 고객 후기가 아닌 예시 문구입니다.</p>
+              <article
+                key={review}
+                style={{
+                  flex: "0 0 min(82vw, 320px)",
+                  scrollSnapAlign: "start",
+                  border: "1px solid #fde68a",
+                  borderRadius: 20,
+                  padding: 24,
+                  background: "#ffffff",
+                }}
+              >
+                <p style={{ display: "inline-block", background: "#fef3c7", color: "#92400e", borderRadius: 999, padding: "5px 12px", fontSize: 13, fontWeight: 800, margin: 0 }}>
+                  예시 후기 {index + 1}
+                </p>
+                <p aria-label="별점 예시 5점 만점에 5점" style={{ color: "#b45309", fontWeight: 800, fontSize: 18 }}>
+                  ★★★★★ <span style={{ fontSize: 14 }}>별점 예시</span>
+                </p>
+                <p style={{ color: "#334155", lineHeight: 1.7 }}>{review}</p>
+                <p style={{ color: "#64748b", fontSize: 14, fontWeight: 600 }}>실제 고객 후기가 아닌 예시 문구입니다.</p>
               </article>
             ))}
           </div>
-          <p>카드를 옆으로 밀어 예시 후기 5개를 확인할 수 있습니다.</p>
+          <p style={{ color: "#64748b", fontSize: 14, fontWeight: 600 }}>카드를 옆으로 밀어 예시 후기 5개를 확인할 수 있습니다.</p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">업무 흐름</p>
-            <h2>문의가 들어온 뒤의 일이 끊기지 않습니다</h2>
-          </div>
-          <div className="flow-grid">
-            {flow.map(([num, title, desc]) => (
-              <article className="flow-card" key={num}>
-                <span>{num}</span>
-                <h3>{title}</h3>
-                <p>{desc}</p>
+      <section style={{ background: "#f8fafc", padding: "64px 20px" }}>
+        <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+          <h2 style={{ fontSize: 32, marginTop: 0 }}>시작 방법</h2>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: 16,
+            }}
+          >
+            {steps.map((step, index) => (
+              <article key={step.title} style={{ background: "#fff", borderRadius: 16, padding: 22 }}>
+                <strong style={{ color: "#2563eb" }}>{index + 1}단계</strong>
+                <h3>{step.title}</h3>
+                <p style={{ color: "#475569", lineHeight: 1.7 }}>{step.desc}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section-alt">
-        <div className="container narrow">
-          <div className="section-head">
-            <p className="eyebrow">자주 묻는 질문</p>
-            <h2>궁금한 점을 먼저 확인하세요</h2>
+      <section style={{ padding: "64px 20px" }}>
+        <div style={{ maxWidth: 860, margin: "0 auto" }}>
+          <h2 style={{ fontSize: 32, marginTop: 0 }}>자주 묻는 질문</h2>
+          {faqs.map((faq) => (
+            <article key={faq.q} style={{ borderBottom: "1px solid #e2e8f0", padding: "18px 0" }}>
+              <h3 style={{ margin: "0 0 8px" }}>{faq.q}</h3>
+              <p style={{ color: "#475569", lineHeight: 1.7, margin: 0 }}>{faq.a}</p>
+            </article>
+          ))}
+          <div style={{ background: "#1d4ed8", borderRadius: 24, padding: 32, marginTop: 36, textAlign: "center" }}>
+            <h2 style={{ color: "#ffffff", marginTop: 0 }}>우리 회사에 맞는 구성인지 상담해 보세요</h2>
+            <p style={{ color: "#dbeafe", lineHeight: 1.7 }}>
+              현재 홈페이지와 메일, 고객관리 방식을 알려주시면 필요한 기능만 골라 제안합니다.
+            </p>
+            <a
+              href="/contact"
+              style={{
+                display: "inline-block",
+                background: "#ffffff",
+                color: "#1e3a8a",
+                padding: "13px 24px",
+                borderRadius: 999,
+                fontWeight: 800,
+                textDecoration: "none",
+                marginTop: 8,
+              }}
+            >
+              상담 신청하기
+            </a>
           </div>
-          <div className="faq-list">
-            {faqs.map(([question, answer]) => (
-              <details key={question}>
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-          <p className="contact-note">상담 전화: <a href={`tel:${site.phone}`}>{site.phone}</a></p>
         </div>
       </section>
-
-      <CtaBand />
-    </>
+    </main>
   );
 }

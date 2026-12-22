@@ -121,7 +121,7 @@ export default function HanjusoOfficePage() {
 
       <section id="products" style={{ padding: "64px 20px" }}>
         <div style={{ maxWidth: 1080, margin: "0 auto" }}>
-          <p style={{ color: "#2563eb", fontWeight: 700 }}>상품 구성</p>
+          <figure style={{ aspectRatio: "16 / 9", margin: "0 0 32px", width: "100%" }}><iframe src="https://www.youtube-nocookie.com/embed/eTS7IhDkrcQ?autoplay=1&mute=1&playsinline=1&rel=0" title="한주소오피스 소개 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{ width: "100%", height: "100%", border: 0, display: "block", borderRadius: 16 }} /></figure><p style={{ color: "#2563eb", fontWeight: 700 }}>상품 구성</p>
           <h2 style={{ fontSize: 32, margin: "8px 0 12px" }}>회사에서 많이 쓰는 중요한 기능부터 골랐습니다</h2>
           <p style={{ color: "#475569", lineHeight: 1.7 }}>
             어려운 영어 이름 대신, 매일 쓰는 업무 이름으로 정리했습니다. 필요한 기능만 골라 시작할 수 있습니다.

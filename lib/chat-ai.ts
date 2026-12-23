@@ -2,6 +2,7 @@
 // 비밀값(Cloudflare Workers 비밀값): ANTHROPIC_API_KEY, GEMINI_API_KEY
 // 선택: CHAT_PROVIDER=gemini 로 두면 Gemini 를 먼저 쓴다. CHAT_CLAUDE_MODEL / CHAT_GEMINI_MODEL 로 모델을 바꿀 수 있다.
 import { CHATBOT, buildSystemPrompt } from "./chatbot-knowledge";
+import { publishedFacts } from "./chatbot-store";
 import { serverEnv } from "./server-env";
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
@@ -63,7 +64,7 @@ function tidy(raw: string) {
 }
 
 export async function answer(turns: ChatTurn[], page?: string): Promise<ChatAnswer> {
-  const system = buildSystemPrompt(page);
+  const system = buildSystemPrompt(page, await publishedFacts());
   const order = serverEnv("CHAT_PROVIDER") === "gemini" ? ["gemini", "claude"] : ["claude", "gemini"];
   for (const p of order) {
     try {

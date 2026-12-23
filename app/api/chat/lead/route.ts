@@ -1,4 +1,4 @@
-// Ai애디 '담당자와 직접 상담' 접수. 담당자 메일(CHAT_LEAD_TO, 기본 contact@adbles.com)로 대화 내용과 함께 보낸다.
+// Ai애디 '담당자와 직접 상담' 접수. 담당자 메일(CHAT_LEAD_TO, 기본 contact@adbles.com+adbleseddy@muse.ai)로 대화 요약·내용과 함께 보낸다.
 import { clientIp, json, limited, originAllowed } from "../../../../lib/chat-guard";
 import { mailReady, sendLeadMail } from "../../../../lib/chat-mail";
 
@@ -44,8 +44,11 @@ export async function POST(request: Request) {
   // 파트너 링크(partner.adbles.com/r/...)로 들어온 손님이면 영업코드를 같이 적는다. 계약되면 그룹웨어 > 파트너 관리에서 이 코드로 주문을 등록한다.
   const refCode = (/(?:^|;\s*)adb_ref=(ad[a-z0-9]{5})(?:;|$)/i.exec(request.headers.get("cookie") || "")?.[1] || "").toLowerCase();
   const who = [name || "이름 없음", contact.phone || contact.email].join(" · ") + (refCode ? ` · 파트너 ${refCode}` : "");
+  const firstAsk = transcript.find((m) => m.who === "손님")?.text || message || "-";
+  const summary = `상담 요약: ${firstAsk.slice(0, 160)}${transcript.length ? ` (대화 ${transcript.length}건)` : ""}`;
   const lines = [
     "애드블스 Ai애디에서 연락처가 접수됐습니다.",
+    summary,
     "",
     `이름: ${name || "-"}`,
     `연락처: ${contact.phone || contact.email}`,

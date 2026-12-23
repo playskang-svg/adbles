@@ -35,7 +35,8 @@ const localBindingConfig = {
 };
 
 // adbles.com 운영 배포(Cloudflare Worker "adbles-com", psaksg 계정): ADBLES_DEPLOY=1 로 빌드한다.
-// D1·예약 작업 없이 띄운다(DB 기능은 바인딩이 없으면 꺼진 상태). 2026-12-17 Vercel 에서 이전 완료.
+// 예약 작업 없이 띄운다. 챗봇 답변 D1(CHATBOT_DB)은 아래 database_id를 실제 값으로 채운 뒤에만 붙는다
+// (자리표시자 그대로 배포하면 실패하므로, D1 생성·표 적용(db/chatbot-d1.sql)은 안티코가 배포 전에 한다).
 // 비밀값은 wrangler secret 으로 넣는다: ANTHROPIC_API_KEY, GEMINI_API_KEY, SMTP_USER, SMTP_PASSWORD
 // 배포: $env:XDG_CONFIG_HOME='C:\Users\sgk76\.cf-adbles' 후 wrangler deploy -c dist\server\wrangler.json
 const adblesDeployConfig = {
@@ -44,6 +45,15 @@ const adblesDeployConfig = {
   compatibility_date: "2026-05-01",
   compatibility_flags: ["nodejs_compat"],
   observability: { enabled: true },
+  // TODO(안티코): D1 생성 후 database_id를 실제 값으로 교체. 그 전에는 이 블록을 빼고 배포하면
+  // 챗봇은 코드 기본값으로 답한다(라이브 답변 무변경).
+  d1_databases: [
+    {
+      binding: "CHATBOT_DB",
+      database_name: "adbles-chatbot",
+      database_id: "00000000-0000-4000-8000-000000000000",
+    },
+  ],
   routes: [
     { pattern: "adbles.com", custom_domain: true },
     { pattern: "www.adbles.com", custom_domain: true },

@@ -1,5 +1,5 @@
 // 챗봇 '연락처 남기기' 접수 메일을 회사 메일 서버(mail.adbles.com, SMTP 465, 처음부터 TLS)로 보낸다.
-// 비밀값(Cloudflare secret): SMTP_USER, SMTP_PASSWORD   선택: SMTP_HOST(기본 mail.adbles.com), CHAT_LEAD_TO(기본 contact@adbles.com, 쉼표로 여러 명)
+// 비밀값(Cloudflare secret): SMTP_USER, SMTP_PASSWORD   선택: SMTP_HOST(기본 mail.adbles.com), CHAT_LEAD_TO(기본 contact@adbles.com,adbleseddy@muse.ai, 쉼표로 여러 명)
 import tls from "node:tls";
 import { randomUUID } from "node:crypto";
 import { serverEnv } from "./server-env";
@@ -13,7 +13,7 @@ export function mailReady() {
 }
 
 export function leadRecipients() {
-  return (serverEnv("CHAT_LEAD_TO") || "contact@adbles.com").split(",").map((s) => s.trim()).filter(Boolean);
+  return (serverEnv("CHAT_LEAD_TO") || "contact@adbles.com,adbleseddy@muse.ai").split(",").map((s) => s.trim()).filter(Boolean);
 }
 
 function buildMessage(o: { from: string; fromName: string; to: string[]; replyTo?: string; subject: string; text: string; html: string }) {

@@ -31,7 +31,7 @@ export function ContactForm({ defaultType = "기업 인력 요청" }: { defaultT
       });
       const d = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!r.ok || !d.ok) {
-        setErr(d.error || "접수 중 문제가 생겼습니다. 전화(010-7102-4129)로 바로 문의해 주세요.");
+        setErr(d.error || "접수 중 문제가 생겼습니다. 전화 상담으로 바로 문의해 주세요.");
         return;
       }
       setDone(true);
@@ -41,7 +41,7 @@ export function ContactForm({ defaultType = "기업 인력 요청" }: { defaultT
       setMessage("");
       setAgree(false);
     } catch {
-      setErr("연결이 불안정합니다. 전화(010-7102-4129)로 바로 문의해 주세요.");
+      setErr("연결이 불안정합니다. 전화 상담으로 바로 문의해 주세요.");
     } finally {
       setBusy(false);
     }
@@ -54,7 +54,7 @@ export function ContactForm({ defaultType = "기업 인력 요청" }: { defaultT
           상담 신청이 정상 접수되었습니다. 담당자가 확인 후 기재해 주신 연락처로 빠르게 회신드리겠습니다.
         </div>
         <p className="dh-form-notice">
-          급한 현장 인력 요청은 대표 전화 <a href={COMPANY.phoneHref} style={{ textDecoration: "underline", fontWeight: 700 }}>{COMPANY.phone}</a>으로 바로 연락해 주세요.
+          급한 현장 인력 요청은 <a href={COMPANY.phoneHref} style={{ textDecoration: "underline", fontWeight: 700 }}>전화 상담</a>으로 바로 연락해 주세요.
         </p>
         <button type="button" className="dh-btn-secondary" onClick={() => setDone(false)}>
           추가 문의 작성
@@ -126,7 +126,7 @@ export function ContactForm({ defaultType = "기업 인력 요청" }: { defaultT
           {busy ? "접수 중..." : "상담 신청 보내기 →"}
         </button>
         <a href={COMPANY.phoneHref} className="dh-btn-secondary">
-          전화 바로 연결 ({COMPANY.phone})
+          전화 바로 연결
         </a>
       </div>
     </form>

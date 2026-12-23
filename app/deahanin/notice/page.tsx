@@ -57,7 +57,7 @@ export default function DeahaninNoticePage() {
             상담 신청 <span>↗</span>
           </Link>
           <a href={DEAHANIN.phoneHref} className="dh-line-btn">
-            전화 {DEAHANIN.phone} <span>→</span>
+            전화 상담 <span>→</span>
           </a>
         </div>
       </section>

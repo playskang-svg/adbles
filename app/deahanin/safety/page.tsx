@@ -76,7 +76,7 @@ export default function DeahaninSafetyPage() {
               현장 안전·인력 상담 <span>↗</span>
             </Link>
             <a href={DEAHANIN.phoneHref} className="dh-line-btn">
-              전화 {DEAHANIN.phone} <span>→</span>
+              전화 상담 <span>→</span>
             </a>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { DEAHANIN, RECRUIT_ROLES } from "../../../lib/deahanin-data";
 export const metadata: Metadata = {
   title: "채용 안내 · 구직 상담",
   description:
-    "천안·충남 생산직, 건설현장(신호수·보조), 환경관리, 일반노무, 사무지원 구직 상담을 상시 접수합니다. 대한인력 주식회사 010-7102-4129.",
+    "천안·충남 생산직, 건설현장(신호수·보조), 환경관리, 일반노무, 사무지원 구직 상담을 상시 접수합니다.",
   alternates: { canonical: "/deahanin/recruit" },
 };
 
@@ -52,7 +52,7 @@ export default function DeahaninRecruitPage() {
           </p>
           <div className="dh-close-actions" style={{ marginTop: 22 }}>
             <a href={DEAHANIN.phoneHref} className="dh-solid-btn">
-              전화로 구직 상담 ({DEAHANIN.phone}) <span>↗</span>
+              전화로 구직 상담 <span>↗</span>
             </a>
             <Link href="/deahanin/contact?type=recruit" className="dh-line-btn">
               온라인 구직 문의 <span>→</span>

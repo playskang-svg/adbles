@@ -52,7 +52,7 @@ export function DeahaninMapSection({ compact = false }: { compact?: boolean }) {
   }, [clientId]);
 
   return (
-    <section className="dh-location dh-shell dh-reveal" aria-labelledby="dh-location-title">
+    <section className="dh-location" aria-labelledby="dh-location-title">
       <div className="dh-map-box" aria-label="대한인력 주식회사 위치 안내 지도">
         {clientId ? (
           <div
@@ -94,7 +94,7 @@ export function DeahaninMapSection({ compact = false }: { compact?: boolean }) {
       </div>
 
       <div className="dh-location-info">
-        <p className="dh-section-no">{compact ? "06 / 오시는 길" : "본사 위치 안내"}</p>
+        <p className="dh-section-no">{compact ? "본사 위치 안내" : "본사 위치 안내"}</p>
         <h2 id="dh-location-title">
           충청남도 천안시 서북구
           <br />
@@ -106,10 +106,10 @@ export function DeahaninMapSection({ compact = false }: { compact?: boolean }) {
             <dd>{DEAHANIN.stationGuide}</dd>
           </div>
           <div>
-            <dt>대표전화</dt>
+            <dt>전화 상담</dt>
             <dd>
               <a href={DEAHANIN.phoneHref} style={{ fontWeight: 700, color: "var(--dh-ink)" }}>
-                {DEAHANIN.phone}
+                전화 바로 연결 ↗
               </a>
             </dd>
           </div>

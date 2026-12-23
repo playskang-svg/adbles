@@ -4,7 +4,6 @@ export const COMPANY = {
   tagline: "현장에 꼭 맞는 사람, 끝까지 책임지는 관리.",
   lead: "대한인력은 건설·공공기관·기업의 환경관리와 인력 아웃소싱을 인증을 바탕으로 운영하는 전문 기업입니다.",
   subCopy: "현장 중심의 인력 운영과 세심한 현장 케어로, 발주처와 근로자 모두에게 든든한 파트너가 되겠습니다.",
-  phone: "010-7102-4129",
   phoneHref: "tel:010-7102-4129",
   fax: "0504-265-8549",
   zip: "31008",
@@ -94,7 +93,7 @@ export const PROCESS_STEPS = [
   {
     no: "01",
     title: "상담 접수",
-    desc: "전화(010-7102-4129) 또는 온라인 폼으로 현장 위치, 필요 직종, 투입 시기를 확인합니다.",
+    desc: "전화 상담 또는 온라인 폼으로 현장 위치, 필요 직종, 투입 시기를 확인합니다.",
   },
   {
     no: "02",
@@ -190,7 +189,6 @@ export function buildLocalBusinessJsonLd() {
     alternateName: COMPANY.shortName,
     description: COMPANY.lead,
     url: COMPANY.siteUrl,
-    telephone: "+82-10-7102-4129",
     faxNumber: "+82-504-265-8549",
     address: {
       "@type": "PostalAddress",

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | 대한인력 주식회사",
   },
   description:
-    "건설·공공기관·기업의 환경관리와 인력 아웃소싱, 고용 연계를 인증을 바탕으로 운영하는 충남 천안 대한인력 주식회사입니다. 성환역 도보 5분, 상담 010-7102-4129.",
+    "건설·공공기관·기업의 환경관리와 인력 아웃소싱, 고용 연계를 인증을 바탕으로 운영하는 충남 천안 대한인력 주식회사입니다. 성환역 도보 5분.",
   keywords: [...DEAHANIN.keywords],
   alternates: { canonical: "/deahanin" },
   openGraph: {

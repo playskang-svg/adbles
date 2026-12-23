@@ -6,7 +6,7 @@ import { DeahaninMapSection } from "../components/DeahaninMapSection";
 export const metadata: Metadata = {
   title: "오시는 길",
   description:
-    "대한인력 주식회사 오시는 길 — 충청남도 천안시 서북구 성환읍 성환1로 267-1, 1층 (1호선 성환역 1번 출구 도보 약 5분). 전화 010-7102-4129.",
+    "대한인력 주식회사 오시는 길 — 충청남도 천안시 서북구 성환읍 성환1로 267-1, 1층 (1호선 성환역 1번 출구 도보 약 5분).",
   alternates: { canonical: "/deahanin/location" },
 };
 
@@ -26,7 +26,7 @@ export default function DeahaninLocationPage() {
           <em>대한인력 주식회사로 오시는 길</em>
         </h1>
         <p className="dh-subhero-lead">
-          방문 상담 및 구직 문의 전 대표번호({DEAHANIN.phone})로 미리 연락해 주시면 대기 없이
+          방문 상담 및 구직 문의 전 전화 상담로 미리 연락해 주시면 대기 없이
           원활하게 안내해 드립니다.
         </p>
       </header>
@@ -54,7 +54,7 @@ export default function DeahaninLocationPage() {
           <b>03</b>
           <h3>현장 방문 미팅</h3>
           <p>
-            건설 현장이나 사업장 실사가 필요한 경우 전화({DEAHANIN.phone}) 또는 온라인 상담으로
+            건설 현장이나 사업장 실사가 필요한 경우 전화 상담 또는 온라인 상담으로
             일정을 잡아 주시면 담당자가 직접 방문합니다.
           </p>
         </article>

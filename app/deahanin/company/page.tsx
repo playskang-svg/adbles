@@ -86,7 +86,7 @@ export default function DeahaninCompanyPage() {
               <dd>
                 <b>05</b>
                 <span>
-                  전화 {DEAHANIN.phone} · 팩스 {DEAHANIN.fax}
+                  전화 상담 · 팩스 {DEAHANIN.fax}
                 </span>
               </dd>
             </div>

@@ -36,7 +36,7 @@ export function DeahaninShell({ children }: { children: ReactNode }) {
           </nav>
 
           <div className="dh-header-actions">
-            <a className="dh-header-tel" href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+            <a className="dh-header-tel" href={COMPANY.phoneHref}>전화 상담</a>
             <Link className="dh-header-cta" href="/deahanin/contact">상담 신청</Link>
             <button
               type="button"
@@ -69,7 +69,7 @@ export function DeahaninShell({ children }: { children: ReactNode }) {
             </nav>
           </div>
           <div className="dh-drawer-foot">
-            <a className="dh-btn-yellow" href={COMPANY.phoneHref}>전화 상담 {COMPANY.phone}</a>
+            <a className="dh-btn-yellow" href={COMPANY.phoneHref}>전화 상담</a>
             <Link className="dh-btn-outline" href="/deahanin/contact" onClick={() => setMenuOpen(false)}>인력·환경관리 상담 신청</Link>
           </div>
         </div>
@@ -117,7 +117,7 @@ export function DeahaninShell({ children }: { children: ReactNode }) {
             <div>
               <h3>상담·연락처</h3>
               <ul>
-                <li><a href={COMPANY.phoneHref}>전화: {COMPANY.phone}</a></li>
+                <li><a href={COMPANY.phoneHref}>전화 상담</a></li>
                 <li>팩스: {COMPANY.fax}</li>
                 <li><Link href="/deahanin/contact">온라인 상담 신청 →</Link></li>
                 <li>
@@ -137,7 +137,7 @@ export function DeahaninShell({ children }: { children: ReactNode }) {
       </footer>
 
       <div className="dh-mobile-bar" role="navigation" aria-label="모바일 빠른 상담">
-        <a className="dh-mb-tel" href={COMPANY.phoneHref}>전화 {COMPANY.phone}</a>
+        <a className="dh-mb-tel" href={COMPANY.phoneHref}>전화 상담</a>
         <Link className="dh-mb-cta" href="/deahanin/contact">상담 신청</Link>
       </div>
     </div>

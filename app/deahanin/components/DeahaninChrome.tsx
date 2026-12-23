@@ -6,52 +6,84 @@ import { useEffect, useState } from "react";
 import { DEAHANIN } from "../../../lib/deahanin-data";
 
 const MAIN_NAV = [
+  { href: "/deahanin", label: "홈" },
   { href: "/deahanin/company", label: "회사소개" },
-  { href: "/deahanin/business", label: "사업분야" },
+  { href: "/deahanin/business", label: "사업 분야" },
   { href: "/deahanin/cases", label: "현장사례" },
   { href: "/deahanin/safety", label: "안전관리" },
-  { href: "/deahanin/recruit", label: "채용안내" },
+  { href: "/deahanin/recruit", label: "채용 안내" },
   { href: "/deahanin/location", label: "오시는 길" },
 ];
 
 export function DeahaninChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/deahanin";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [stickyOn, setStickyOn] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
+  // 템플릿 pv-js: 스크롤로 펼쳐지는 영상 장면 + 영상 재생/일시정지
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
-
-  // Scroll reveal observer for all .dh-reveal elements
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".dh-reveal"));
-    if (!els.length) return;
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-visible"));
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const vs = Array.from(document.querySelectorAll<HTMLVideoElement>("video[data-pv]"));
+    const sc = Array.from(document.querySelectorAll<HTMLElement>(".pv-scene"));
+    if (rm) {
+      vs.forEach((v) => {
+        v.removeAttribute("autoplay");
+        try {
+          v.pause();
+        } catch {}
+      });
+      sc.forEach((s) => s.style.setProperty("--p", "1"));
       return;
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let io: IntersectionObserver | null = null;
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) {
+              const p = v.play();
+              if (p && p.catch) p.catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        },
+        { threshold: 0.05 },
+      );
+      vs.forEach((v) => io?.observe(v));
+    }
+    const tick = () => {
+      const h = window.innerHeight;
+      sc.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        const run = (r.height - h) * 0.75;
+        const p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 1;
+        s.style.setProperty("--p", p.toFixed(3));
+      });
+      setStickyOn(window.scrollY > 480);
+    };
+    let q = false;
+    const onScroll = () => {
+      if (q) return;
+      q = true;
+      requestAnimationFrame(() => {
+        tick();
+        q = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", tick);
+    tick();
+    return () => {
+      io?.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", tick);
+    };
   }, [pathname]);
 
   const isCurrent = (href: string) => {
@@ -61,23 +93,31 @@ export function DeahaninChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="dh-site">
-      <a className="dh-skip" href="#dh-main">
+      <a className="skip" href="#dh-main">
         본문 바로가기
       </a>
-
-      <header className="dh-header">
-        <div className="dh-shell dh-nav">
-          <Link href="/deahanin" className="dh-brand" aria-label="대한인력 주식회사 홈">
-            <span className="dh-brand-mark" aria-hidden="true">
+      <header className="hd">
+        <div className="wrap">
+          <Link href="/deahanin" className="logo" aria-label="대한인력 주식회사 홈">
+            <span className="mk" aria-hidden="true">
               대
             </span>
-            <span className="dh-brand-text">
-              <strong>대한인력</strong>
-              <small>DAEHAN MANPOWER</small>
+            <span>
+              대한인력
+              <small>인력 아웃소싱 · 환경관리 · 고용 연계</small>
             </span>
           </Link>
-
-          <nav className="dh-nav-links" aria-label="주요 메뉴">
+          <button
+            className="mt"
+            type="button"
+            aria-controls="gnb"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "메뉴 닫기" : "메뉴 열기"}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span />
+          </button>
+          <nav className={`gnb${menuOpen ? " open" : ""}`} id="gnb" aria-label="주 메뉴">
             {MAIN_NAV.map((item) => (
               <Link
                 key={item.href}
@@ -87,154 +127,45 @@ export function DeahaninChrome({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+            <a href={DEAHANIN.phoneHref}>전화 상담</a>
+            <Link href="/deahanin/contact" className="cta" aria-current={isCurrent("/deahanin/contact") ? "page" : undefined}>
+              상담 신청
+            </Link>
           </nav>
-
-          <Link href="/deahanin/contact" className="dh-nav-cta">
-            상담 신청
-          </Link>
-
-          <a href={DEAHANIN.phoneHref} className="dh-nav-phone">
-            {DEAHANIN.phone}
-          </a>
-
-
-          <button
-            type="button"
-            className="dh-nav-btn"
-            aria-expanded={menuOpen}
-            aria-controls="dh-drawer"
-            onClick={() => setMenuOpen(true)}
-          >
-            메뉴 ＋
-          </button>
         </div>
       </header>
 
-      {menuOpen && (
-        <nav id="dh-drawer" className="dh-drawer" aria-label="전체 페이지 안내">
-          <div className="dh-shell">
-            <div className="dh-drawer-head">
-              <Link href="/deahanin" className="dh-brand">
-                <span className="dh-brand-mark" aria-hidden="true">
-                  대
-                </span>
-                <span className="dh-brand-text">
-                  <strong>대한인력 주식회사</strong>
-                  <small>충남 천안 인력공급 · 환경관리</small>
-                </span>
+      <main id="dh-main">{children}</main>
+
+      <footer className="ft">
+        <div className="wrap">
+          <b style={{ fontSize: 18 }}>대한인력 주식회사</b>
+          <nav aria-label="바닥 메뉴">
+            {MAIN_NAV.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
               </Link>
-              <button type="button" onClick={() => setMenuOpen(false)}>
-                닫기 ×
-              </button>
-            </div>
-
-            <div className="dh-drawer-grid">
-              <div className="dh-drawer-col">
-                <h3>회사소개</h3>
-                <Link href="/deahanin/company" aria-current={isCurrent("/deahanin/company") ? "page" : undefined}>
-                  회사소개 · 핵심가치
-                </Link>
-                <Link href="/deahanin/location" aria-current={isCurrent("/deahanin/location") ? "page" : undefined}>
-                  오시는 길 (성환역 도보 5분)
-                </Link>
-              </div>
-              <div className="dh-drawer-col">
-                <h3>사업분야</h3>
-                <Link href="/deahanin/business" aria-current={pathname === "/deahanin/business" ? "page" : undefined}>
-                  사업분야 전체
-                </Link>
-                <Link href="/deahanin/business/outsourcing">인력 아웃소싱</Link>
-                <Link href="/deahanin/business/environment">환경관리</Link>
-                <Link href="/deahanin/business/employment">고용 연계</Link>
-                <Link href="/deahanin/business/field-care">현장 케어</Link>
-              </div>
-              <div className="dh-drawer-col">
-                <h3>현장 · 안전</h3>
-                <Link href="/deahanin/cases" aria-current={isCurrent("/deahanin/cases") ? "page" : undefined}>
-                  현장 운영 사례
-                </Link>
-                <Link href="/deahanin/safety" aria-current={isCurrent("/deahanin/safety") ? "page" : undefined}>
-                  안전관리 · 교육
-                </Link>
-              </div>
-              <div className="dh-drawer-col">
-                <h3>상담 · 채용</h3>
-                <Link href="/deahanin/contact" aria-current={isCurrent("/deahanin/contact") ? "page" : undefined}>
-                  인력·환경관리 상담 신청
-                </Link>
-                <Link href="/deahanin/recruit" aria-current={isCurrent("/deahanin/recruit") ? "page" : undefined}>
-                  채용 안내 (구직 상담)
-                </Link>
-                <Link href="/deahanin/notice" aria-current={isCurrent("/deahanin/notice") ? "page" : undefined}>
-                  공지사항
-                </Link>
-                <a href={DEAHANIN.phoneHref}>전화 상담 {DEAHANIN.phone}</a>
-              </div>
-            </div>
-          </div>
-        </nav>
-      )}
-
-      <main id="dh-main" className="dh-main">
-        {children}
-      </main>
-
-      <footer className="dh-footer">
-        <div className="dh-shell dh-footer-main">
-          <div className="dh-footer-lead">
-            <p>신뢰 · 책임 · 상생</p>
-            <h2>
-              현장에 꼭 맞는 사람,
-              <br />
-              끝까지 책임지는 관리.
-            </h2>
-            <Link href="/deahanin/contact">
-              인력·환경관리 상담 시작 <span>↗</span>
-            </Link>
-          </div>
-
-          <div className="dh-footer-directory">
-            <div>
-              <b>사업분야</b>
-              <Link href="/deahanin/business">사업분야 전체</Link>
-              <Link href="/deahanin/business/outsourcing">인력 아웃소싱</Link>
-              <Link href="/deahanin/business/environment">환경관리</Link>
-              <Link href="/deahanin/business/employment">고용 연계</Link>
-              <Link href="/deahanin/business/field-care">현장 케어</Link>
-            </div>
-            <div>
-              <b>회사 · 현장</b>
-              <Link href="/deahanin/company">회사소개</Link>
-              <Link href="/deahanin/cases">현장 운영 사례</Link>
-              <Link href="/deahanin/safety">안전관리 · 교육</Link>
-              <Link href="/deahanin/location">오시는 길</Link>
-            </div>
-            <div>
-              <b>상담 · 연락처</b>
-              <Link href="/deahanin/contact">상담 신청</Link>
-              <Link href="/deahanin/recruit">채용 안내</Link>
-              <Link href="/deahanin/notice">공지사항</Link>
-              <a href={DEAHANIN.phoneHref}>대표전화 {DEAHANIN.phone}</a>
-              <span>팩스 {DEAHANIN.fax}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="dh-shell dh-footer-bottom">
+            ))}
+            <Link href="/deahanin/notice">공지사항</Link>
+            <Link href="/deahanin/contact">상담 신청</Link>
+            <a href={DEAHANIN.phoneHref}>전화 상담</a>
+          </nav>
           <p>
-            {DEAHANIN.name} · {DEAHANIN.address} (우 {DEAHANIN.postalCode}) · {DEAHANIN.stationGuide}
+            {DEAHANIN.address} · {DEAHANIN.stationGuide}
           </p>
-          <p>© {new Date().getFullYear()} {DEAHANIN.name}. ALL RIGHTS RESERVED.</p>
+          <p>
+            대한인력 주식회사 · 인력공급 · 고용알선 · 환경관리 · 인력 아웃소싱 · 팩스 {DEAHANIN.fax}
+          </p>
+          <p>신뢰 · 책임 · 상생 — 현장에 꼭 맞는 사람, 끝까지 책임지는 관리.</p>
         </div>
       </footer>
 
-      {/* Mobile Fixed Bottom Call & Consult Bar */}
-      <div className="dh-mobile-bar" role="region" aria-label="빠른 연락 및 상담">
+      <div className={`sticky-cta${stickyOn ? " on" : ""}`} role="navigation" aria-label="모바일 빠른 상담">
         <a href={DEAHANIN.phoneHref} className="is-call">
           전화 상담
         </a>
         <Link href="/deahanin/contact" className="is-consult">
-          상담 신청 ↗
+          상담 신청
         </Link>
       </div>
     </div>

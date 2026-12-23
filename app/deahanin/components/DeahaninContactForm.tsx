@@ -81,12 +81,12 @@ export function DeahaninContactForm({ defaultType = "인력 아웃소싱" }: { d
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
-        setError(data.error || `접수 중 오류가 발생했습니다. 대표번호(${DEAHANIN.phone})로 바로 연락해 주세요.`);
+        setError(data.error || `접수 중 오류가 발생했습니다. 전화 상담으로 바로 연락해 주세요.`);
         return;
       }
       setDone(true);
     } catch {
-      setError(`연결이 불안정합니다. 대표번호(${DEAHANIN.phone})로 바로 연락해 주세요.`);
+      setError(`연결이 불안정합니다. 전화 상담으로 바로 연락해 주세요.`);
     } finally {
       setBusy(false);
     }
@@ -104,7 +104,7 @@ export function DeahaninContactForm({ defaultType = "인력 아웃소싱" }: { d
         </p>
         <div className="dh-close-actions">
           <a href={DEAHANIN.phoneHref} className="dh-solid-btn">
-            대표전화 바로 연결 ({DEAHANIN.phone}) <span>↗</span>
+            전화 바로 연결 <span>↗</span>
           </a>
           <button
             type="button"
@@ -275,7 +275,7 @@ export function DeahaninContactForm({ defaultType = "인력 아웃소싱" }: { d
             {busy ? "접수하는 중..." : "상담 신청 접수"} <span>↗</span>
           </button>
           <a href={DEAHANIN.phoneHref} className="dh-line-btn">
-            전화로 바로 상담 ({DEAHANIN.phone}) <span>→</span>
+            전화로 바로 상담 <span>→</span>
           </a>
         </div>
       </div>

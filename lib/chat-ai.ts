@@ -10,8 +10,9 @@ export type ChatAnswer = { reply: string; contact: boolean; provider: string };
 const claudeModel = () => serverEnv("CHAT_CLAUDE_MODEL") || "claude-haiku-4-5";
 const geminiModels = () => {
   const custom = serverEnv("CHAT_GEMINI_MODEL")?.trim();
-  const defaults = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
-  return custom ? [custom, ...defaults.filter((m) => m !== custom)] : defaults;
+  // 신규 Google AI Studio 프로젝트는 2.5 시리즈가 404이므로 3.5 계열로 폴백하고, 일시적 503 대비 1회 재시도한다.
+  const defaults = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
+  return custom ? [custom, ...defaults] : defaults;
 };
 const MAX_TOKENS = 700;
 const TIMEOUT_MS = 15_000;

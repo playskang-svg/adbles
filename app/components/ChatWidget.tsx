@@ -166,7 +166,7 @@ export function ChatWidget() {
     }
   };
 
-  if (path.startsWith("/admin")) return null;
+  if (path.startsWith("/admin") || path.startsWith("/dahanin")) return null;
   const onlyGreeting = msgs.length === 1;
 
   return (

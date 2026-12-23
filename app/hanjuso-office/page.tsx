@@ -3,9 +3,9 @@ import { Brand, PortalNav, SiteFooter } from "../components/SiteChrome";
 import { MobileMenu } from "../components/MobileMenu";
 
 export const metadata: Metadata = {
-  title: "한주소오피스 | 홈페이지·메일·영업관리를 한 주소에서",
+  title: "한주소오피스 | 손님이 들어오는 문과 회사가 일하는 방, 같은 주소에",
   description:
-    "홈페이지, 회사 메일, 영업관리, 인사 시스템, 커뮤니티, 회계·경리 시스템을 한 주소에서 운영하세요. 웹사이트 기본형 월 29,900원부터, 개발비 0원. 한주소오피스는 작은 회사가 반복 업무를 줄이고 고객 응대를 빠르게 하도록 돕습니다.",
+    "홈페이지 따로, 메일 따로, 영업 따로 하지 마세요. 손님이 남긴 문의가 상담·계약까지 이어지도록 홈페이지 안에 회사를 엽니다. 웹사이트 기본형 월 29,900원부터, 개발비 0원.",
   alternates: { canonical: "/hanjuso-office" },
 };
 
@@ -143,19 +143,19 @@ export default function HanjusoOfficePage() {
         <section style={{ background: "#f8fafc", padding: "56px 20px 64px" }}>
           <div className="hj-hero">
             <div>
-              <p style={{ color: "#2563eb", fontWeight: 700, marginBottom: 12 }}>한주소오피스</p>
+              <p style={{ color: "#2563eb", fontWeight: 700, marginBottom: 12 }}>한주소오피스 · 홈페이지 안의 회사</p>
               <h1 style={{ fontSize: 42, lineHeight: 1.2, margin: "0 0 16px" }}>
-                홈페이지, 메일, 영업관리를 한 주소에서
+                손님이 들어오는 문과 회사가 일하는 방, 같은 주소에 엽니다
               </h1>
               <p style={{ fontSize: 18, lineHeight: 1.7, color: "#334155" }}>
-                고객이 찾는 주소와 직원이 일하는 공간을 연결합니다. 문의 접수부터 상담 이력, 인사와 회계·경리까지 회사에서 자주 쓰는 중요한 기능을 한곳에서 정리하세요.
+                홈페이지는 간판으로 끝나면 안 됩니다. 손님이 남긴 문의가 개인 메일함에 묻히지 않고 담당자에게 바로 닿고, 상담과 계약까지 같은 자리에 남아야 매출로 이어집니다. 한주소오피스는 홈페이지 안에 메일·영업관리·인사·회계를 붙여, 대표가 없어도 누가 맡았는지 보이는 회사를 만듭니다.
               </p>
               <p style={{ fontSize: 16, lineHeight: 1.7, color: "#1e3a8a", fontWeight: 700 }}>
                 웹사이트 기본형 월 29,900원부터 · 개발비 0원
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
                 <a href="/contact" style={{ background: "#1d4ed8", color: "#ffffff", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none" }}>
-                  무료 상담 신청
+                  우리 회사, 어디서 새는지 점검받기
                 </a>
                 <a href="#pricing" style={{ background: "#ffffff", color: "#1e3a8a", border: "1px solid #bfdbfe", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none" }}>
                   가격 기준 보기
@@ -171,6 +171,32 @@ export default function HanjusoOfficePage() {
                 allowFullScreen
               />
             </figure>
+          </div>
+        </section>
+
+
+        <section style={{ padding: "64px 20px 8px" }}>
+          <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+            <p style={{ color: "#2563eb", fontWeight: 800 }}>왜 따로 만들면 새는가</p>
+            <h2 style={{ fontSize: 32, margin: "8px 0 12px" }}>고객이 사는 건 홈페이지가 아니라, 끊기지 않는 길입니다</h2>
+            <p style={{ color: "#475569", lineHeight: 1.7 }}>
+              간판은 만들었는데 문의 받을 그릇이 없으면 첫 손님부터 놓칩니다. 상담이 담당자 머릿속에만 있으면 사람이 바뀔 때 고객이 처음부터 다시 설명합니다. 공지와 정산이 단톡방과 엑셀에 흩어져 있으면 대표가 없을 때 일이 멈춥니다. 다른 방식은 손님 보는 홈페이지와 직원 쓰는 도구가 별도 주소로 갈라지지만, 한주소는 홈페이지 안에 회사를 붙입니다. 쓰던 노션 템플릿의 일하는 방식도 상담에서 범위를 확인한 뒤 ERP로 옮겨 구현할 수 있습니다.
+            </p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16, marginTop: 28 }}>
+              {[
+                { t: "1. 문 여는 패키지", d: "홈페이지 + 회사 메일 + 문의 접수. 손님이 들어오고, 문의가 담당자에게 바로 닿는 상태까지 엽니다." },
+                { t: "2. 영업 패키지", d: "고객·상담·견적·계약 기록을 붙입니다. 문의가 사라지지 않고 매출로 이어지는 길을 만듭니다." },
+                { t: "3. 운영 패키지", d: "인사·공지·회계·경리까지 붙입니다. 대표가 자리를 비워도 누가 맡았는지 보이는 회사로 굴러갑니다." },
+              ].map((x) => (
+                <article key={x.t} style={{ border: "1px solid #e2e8f0", borderRadius: 20, padding: 24, background: "#ffffff" }}>
+                  <h3 style={{ fontSize: 20, margin: "0 0 8px" }}>{x.t}</h3>
+                  <p style={{ color: "#475569", lineHeight: 1.7, margin: 0 }}>{x.d}</p>
+                </article>
+              ))}
+            </div>
+            <p style={{ color: "#64748b", lineHeight: 1.7, marginTop: 20 }}>
+              어디서 새는지 모르겠다면 AI 업무자동화 진단 199,000원부터 시작하세요. 본 구축을 진행하면 진단비는 차감됩니다. 매출을 보장한다고 말하지 않습니다. 대신 문의가 사라지지 않고, 상담이 끊기지 않는 구조를 만듭니다.
+            </p>
           </div>
         </section>
 

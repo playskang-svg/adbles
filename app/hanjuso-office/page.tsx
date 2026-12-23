@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/hanjuso-office/og.jpg",
+        url: "/hanjuso-office/og.jpg?v=20261223-real",
         width: 1200,
         height: 630,
         alt: "한주소오피스 — 손님이 들어오는 문과 회사가 일하는 방, 같은 주소에",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "한주소오피스 | 손님이 들어오는 문과 회사가 일하는 방, 같은 주소에",
     description:
       "흩어진 메일·엑셀·메신저를 한 주소로. 일이 느린 게 아니라, 같은 일을 두 번 하고 있습니다.",
-    images: ["/hanjuso-office/og.jpg"],
+    images: ["/hanjuso-office/og.jpg?v=20261223-real"],
   },
 };
 

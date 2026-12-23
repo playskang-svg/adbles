@@ -112,7 +112,7 @@ const generalFaq: [string, string][] = [
 // 메인 팝업: 한주소오피스 안내 (2026-12-23 대표님 지시). 새 안내를 띄우려면 id 를 바꿔 넣는다.
 const POPUP_ON = true;
 const popupDocs: PopupDoc[] = [{
-  id: "hanjuso-office-og-2026-12-23",
+  id: "hanjuso-office-og-real-2026-12-23",
   emoji: "🏠",
   title: "한주소오피스, 새로 열었습니다",
   image: "/hanjuso-office/og.jpg",

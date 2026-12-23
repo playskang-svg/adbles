@@ -109,21 +109,24 @@ const generalFaq: [string, string][] = [
   ["상담은 어떻게 신청하나요?", "무료 상담 요청 페이지에 지금 상황을 남기시거나 오른쪽 아래 Ai애디에서 '담당자와 직접 상담'을 눌러 연락처를 남겨 주세요. 첫 진단은 무료입니다."],
 ];
 
-// 메인 팝업: 솔루션 데이터(lib/solutions.ts)에서 그대로 가져온다. 새 안내를 띄우려면 id 를 바꿔 넣는다.
-const POPUP_ON = false;
-const homepageSolution = solutions.find(s => s.slug === "homepage");
-const popupDocs: PopupDoc[] = homepageSolution ? [{
-  id: "homepage-groupware-2026-12b",
-  emoji: "🖥️",
-  title: "검색형 홈페이지·맞춤형 그룹웨어, 애드블스가 만듭니다",
-  image: "/article-thumbnails/solution-homepage.webp?v=20261217",
-  imageAlt: homepageSolution.imageAlt,
-  heading: "검색 데이터로 고객을 늘리고, 회사 시스템과 하나로 돌아가는 사이트",
-  lead: homepageSolution.summary,
-  points: [0, 1, 3, 4, 5].map(n => homepageSolution.includes[n]).filter(Boolean).map(i => `${i.title}: ${i.body.split(". ")[0].replace(/\.$/, "")}.`),
-  more: { href: "/solutions/homepage", label: "「웹사이트 제작」 솔루션 페이지" },
-  cta: { href: "https://web.adbles.com/#contact", label: "무료 상담 요청하기" },
-}] : [];
+// 메인 팝업: 한주소오피스 안내 (2026-12-23 대표님 지시). 새 안내를 띄우려면 id 를 바꿔 넣는다.
+const POPUP_ON = true;
+const popupDocs: PopupDoc[] = [{
+  id: "hanjuso-office-2026-12-23",
+  emoji: "🏠",
+  title: "한주소오피스, 새로 열었습니다",
+  image: "https://i.ytimg.com/vi/eTS7IhDkrcQ/hqdefault.jpg",
+  imageAlt: "한주소오피스 소개 영상",
+  heading: "손님이 들어오는 문과 회사가 일하는 방, 같은 주소에 엽니다",
+  lead: "홈페이지 안에 메일·영업관리·업무를 붙여, 문의가 사라지지 않고 상담·계약으로 이어지게 합니다.",
+  points: [
+    "일이 느린 게 아니라, 같은 일을 두 번 하고 있습니다 — 문의가 상담 기록으로 이어져 다시 입력하지 않습니다.",
+    "메일·공지·업무가 한 주소라 찾는 시간과 확인 전화가 줄어듭니다.",
+    "기본형 월 29,900원부터, AI 업무자동화 진단 199,000원(본 구축 시 차감).",
+  ],
+  more: { href: "/hanjuso-office", label: "「한주소오피스」 페이지" },
+  cta: { href: "/hanjuso-office", label: "한주소오피스 보기" },
+}];
 
 export default async function Home() {
   const allPosts = await getPublishedPosts();
@@ -414,7 +417,7 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      {/* 2026-12-18 사용자 지시: 첫 화면 질문을 가리지 않게 메인 팝업은 끈다. 다시 켜려면 POPUP_ON 을 true 로. */}
+      {/* 2026-12-23 대표님 지시: 한주소오피스 팝업 표시. 끄려면 POPUP_ON 을 false 로. */}
       {POPUP_ON && <SitePopup docs={popupDocs} />}
       <Reveal />
 

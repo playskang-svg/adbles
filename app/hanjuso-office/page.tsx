@@ -7,6 +7,28 @@ export const metadata: Metadata = {
   description:
     "홈페이지 따로, 메일 따로, 영업 따로 하지 마세요. 손님이 남긴 문의가 상담·계약까지 이어지도록 홈페이지 안에 회사를 엽니다. 웹사이트 기본형 월 29,900원부터, 개발비 0원.",
   alternates: { canonical: "/hanjuso-office" },
+  openGraph: {
+    title: "한주소오피스 | 손님이 들어오는 문과 회사가 일하는 방, 같은 주소에",
+    description:
+      "홈페이지 따로, 메일 따로, 영업 따로 하지 마세요. 손님이 남긴 문의가 상담·계약까지 이어지도록 홈페이지 안에 회사를 엽니다.",
+    url: "/hanjuso-office",
+    type: "website",
+    images: [
+      {
+        url: "/hanjuso-office/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "한주소오피스 — 손님이 들어오는 문과 회사가 일하는 방, 같은 주소에",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "한주소오피스 | 손님이 들어오는 문과 회사가 일하는 방, 같은 주소에",
+    description:
+      "흩어진 메일·엑셀·메신저를 한 주소로. 일이 느린 게 아니라, 같은 일을 두 번 하고 있습니다.",
+    images: ["/hanjuso-office/og.jpg"],
+  },
 };
 
 const features = [

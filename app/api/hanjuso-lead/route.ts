@@ -19,8 +19,8 @@ export async function POST(req: Request) {
   const memo = s("memo", 500);
   const website = s("website", 100); // 허니팟
   if (website) return NextResponse.json({ ok: true });
-  if (!company || !name || !phone) {
-    return NextResponse.json({ error: "회사명, 담당자, 연락처를 적어 주세요." }, { status: 400 });
+  if (!company || !name || !phone || !email) {
+    return NextResponse.json({ error: "회사명, 담당자, 연락처, 이메일을 적어 주세요." }, { status: 400 });
   }
   if (!/^[0-9+\-\s]{9,20}$/.test(phone)) {
     return NextResponse.json({ error: "연락처 형식을 확인해 주세요." }, { status: 400 });
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   try {
     const r = await fetch("https://web.adbles.com/api/lead", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json", referer: "https://web.adbles.com/", origin: "https://web.adbles.com" },
       body: JSON.stringify({ name, phone, email, message, page: "adbles.com/hanjuso-office/apply", website: "" }),
     });
     const data = await r.json().catch(() => ({}));

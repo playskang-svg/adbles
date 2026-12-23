@@ -29,7 +29,7 @@ export default function HanjusoApply() {
     <main style={{ maxWidth: 640, margin: "0 auto", padding: "48px 20px 80px", fontFamily: "system-ui, sans-serif", color: "#0f172a", lineHeight: 1.6 }}>
       <p style={{ color: "#1d4ed8", fontWeight: 700 }}>한주소오피스 상담 신청</p>
       <h1 style={{ fontSize: 30, lineHeight: 1.3 }}>우리 회사, 어디서 새는지부터 봅니다</h1>
-      <p>회사명과 연락처만 적어 주셔도 됩니다. 지금 쓰는 방식과 가장 새는 지점을 적어 주시면, 상담 때 그 지점부터 확인합니다. 웹사이트 기본형 월 29,900원부터, 개발비 0원입니다.</p>
+      <p>회사명·담당자·연락처·이메일 네 가지만 적어 주시면 됩니다. 지금 쓰는 방식과 가장 새는 지점을 적어 주시면, 상담 때 그 지점부터 확인합니다. 웹사이트 기본형 월 29,900원부터, 개발비 0원입니다.</p>
       {state === "done" ? (
         <div style={{ background: "#ecfdf5", border: "1px solid #6ee7b7", borderRadius: 12, padding: 20, marginTop: 24 }}>
           <strong>상담 신청이 접수됐습니다.</strong>
@@ -59,6 +59,10 @@ export default function HanjusoApply() {
           <textarea name="memo" rows={3} style={input} />
           <input name="website" tabIndex={-1} autoComplete="off" style={{ position: "absolute", left: -9999 }} aria-hidden="true" />
           {state === "error" && <p role="alert" style={{ color: "#b91c1c" }}>{msg}</p>}
+          <label style={{ display: "flex", gap: 10, alignItems: "flex-start", marginTop: 20, fontSize: 15 }}>
+            <input type="checkbox" name="privacyAgree" value="yes" required style={{ marginTop: 4, width: 18, height: 18, flex: "0 0 auto" }} />
+            <span>개인정보 수집·이용에 동의합니다. (필수) 수집 항목: 회사명·담당자·연락처·이메일과 적어 주신 상담 내용, 이용 목적: 상담 연락과 가격·일정 안내, 보유 기간: 상담 종료 후 1년. 자세한 내용은 <a href="/privacy" target="_blank" rel="noreferrer">개인정보처리방침</a>에서 확인해 주세요.</span>
+          </label>
           <button type="submit" disabled={state === "busy"} style={{ marginTop: 24, width: "100%", padding: "14px", background: "#1d4ed8", color: "#fff", border: 0, borderRadius: 10, fontSize: 17, fontWeight: 700, cursor: "pointer" }}>
             {state === "busy" ? "보내는 중입니다…" : "상담 신청 보내기"}
           </button>

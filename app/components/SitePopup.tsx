@@ -63,10 +63,10 @@ export function SitePopup({ docs }: { docs: PopupDoc[] }) {
         <p>{current.lead}</p>
         <ul>{current.points.map(p => <li key={p}>{p}</li>)}</ul>
         <p className="site-popup-more">자세한 내용은 <a href={current.more.href}>{current.more.label}</a>에서 확인해 주세요.</p>
-        <a className="site-popup-cta" href={current.cta.href}>👉 {current.cta.label}</a>
       </div>
       <footer>
         <button type="button" className="site-popup-week" onClick={closeWeek}>7일간 표시하지 않기</button>
+        <a className="site-popup-cta" href={current.cta.href}>👉 {current.cta.label}</a>
         <div>{queue.length > 1 && <span>다음 안내 {queue.length - 1}개</span>}<button type="button" className="site-popup-close" onClick={close}>닫기</button></div>
       </footer>
     </section>

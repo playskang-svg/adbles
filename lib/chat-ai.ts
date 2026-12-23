@@ -1,6 +1,6 @@
-// 챗봇상담 AI 호출. Claude(기본) → 실패하면 Gemini(예비) 순서로 답을 받는다.
-// 비밀값(Cloudflare Workers 비밀값): ANTHROPIC_API_KEY, GEMINI_API_KEY
-// 선택: CHAT_PROVIDER=gemini 로 두면 Gemini 를 먼저 쓴다. CHAT_CLAUDE_MODEL / CHAT_GEMINI_MODEL 로 모델을 바꿀 수 있다.
+// 챗봇상담 AI 호출. Gemini(기본, 다중 모델 폴백) → 실패하면 Claude(예비) 순서로 답을 받는다.
+// 비밀값(Cloudflare Workers 비밀값): GEMINI_API_KEY, ANTHROPIC_API_KEY
+// 선택: CHAT_PROVIDER=claude 로 두면 Claude 를 먼저 쓴다. CHAT_GEMINI_MODEL / CHAT_CLAUDE_MODEL 로 모델을 바꿀 수 있다.
 import { CHATBOT, buildSystemPrompt } from "./chatbot-knowledge";
 import { serverEnv } from "./server-env";
 
@@ -8,9 +8,13 @@ export type ChatTurn = { role: "user" | "assistant"; content: string };
 export type ChatAnswer = { reply: string; contact: boolean; provider: string };
 
 const claudeModel = () => serverEnv("CHAT_CLAUDE_MODEL") || "claude-haiku-4-5";
-const geminiModel = () => serverEnv("CHAT_GEMINI_MODEL") || "gemini-3.5-flash-lite";
+const geminiModels = () => {
+  const custom = serverEnv("CHAT_GEMINI_MODEL")?.trim();
+  const defaults = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
+  return custom ? [custom, ...defaults.filter((m) => m !== custom)] : defaults;
+};
 const MAX_TOKENS = 700;
-const TIMEOUT_MS = 20_000;
+const TIMEOUT_MS = 15_000;
 
 async function askClaude(system: string, turns: ChatTurn[]) {
   const key = serverEnv("ANTHROPIC_API_KEY");
@@ -27,10 +31,8 @@ async function askClaude(system: string, turns: ChatTurn[]) {
   return text;
 }
 
-async function askGemini(system: string, turns: ChatTurn[]) {
-  const key = serverEnv("GEMINI_API_KEY");
-  if (!key) throw new Error("GEMINI_API_KEY 없음");
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${geminiModel()}:generateContent`, {
+async function askGeminiModel(model: string, key: string, system: string, turns: ChatTurn[]) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
@@ -45,15 +47,31 @@ async function askGemini(system: string, turns: ChatTurn[]) {
     error?: { message?: string };
   };
   const text = (d.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("").trim();
-  if (!r.ok || !text) throw new Error(`gemini ${r.status} ${d.error?.message || ""}`.slice(0, 200));
+  if (!r.ok || !text) throw new Error(`gemini(${model}) ${r.status} ${d.error?.message || ""}`.slice(0, 200));
   return text;
+}
+
+async function askGemini(system: string, turns: ChatTurn[]) {
+  const key = serverEnv("GEMINI_API_KEY");
+  if (!key) throw new Error("GEMINI_API_KEY 없음");
+  let lastError: unknown;
+  for (const model of geminiModels()) {
+    try {
+      const text = await askGeminiModel(model, key, system, turns);
+      return { text, model };
+    } catch (e) {
+      lastError = e;
+      console.error("[chat] gemini 모델 실패", model, String(e).slice(0, 200));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error("gemini 모든 모델 실패");
 }
 
 // 답 끝의 [연락처] 표시를 떼고, 마크다운 굵게·제목 기호를 지운다.
 function tidy(raw: string) {
-  const contact = raw.includes("[연락처]") || raw.includes(CHATBOT.contactMessage);
+  const contact = /\[연락처(?:\s*남기기)?\]/.test(raw) || raw.includes(CHATBOT.contactMessage);
   const reply = raw
-    .replace(/\s*\[연락처\]\s*/g, "\n")
+    .replace(/\s*\[연락처(?:\s*남기기)?\]\s*/g, "\n")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/^\s*#{1,6}\s+/gm, "")
     .replace(/\n{3,}/g, "\n\n")
@@ -64,11 +82,15 @@ function tidy(raw: string) {
 
 export async function answer(turns: ChatTurn[], page?: string): Promise<ChatAnswer> {
   const system = buildSystemPrompt(page);
-  const order = serverEnv("CHAT_PROVIDER") === "gemini" ? ["gemini", "claude"] : ["claude", "gemini"];
+  const order = serverEnv("CHAT_PROVIDER") === "claude" ? ["claude", "gemini"] : ["gemini", "claude"];
   for (const p of order) {
     try {
-      const raw = p === "claude" ? await askClaude(system, turns) : await askGemini(system, turns);
-      return { ...tidy(raw), provider: p };
+      if (p === "gemini") {
+        const { text, model } = await askGemini(system, turns);
+        return { ...tidy(text), provider: `gemini:${model}` };
+      }
+      const raw = await askClaude(system, turns);
+      return { ...tidy(raw), provider: "claude" };
     } catch (e) {
       console.error("[chat] ai 실패", p, String(e).slice(0, 200));
     }

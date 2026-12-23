@@ -200,6 +200,32 @@ export default function HanjusoOfficePage() {
           </div>
         </section>
 
+        <section id="efficiency" style={{ padding: "64px 20px 8px" }}>
+          <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+            <p style={{ color: "#2563eb", fontWeight: 800 }}>업무 효율</p>
+            <h2 style={{ fontSize: 32, margin: "8px 0 12px" }}>일이 느린 게 아니라, 같은 일을 두 번 하고 있습니다</h2>
+            <p style={{ color: "#475569", lineHeight: 1.7 }}>
+              문의 내용을 메일에서 엑셀로 다시 옮기고, 공지를 찾으려 단톡방을 뒤지고, 담당자가 누구인지 전화로 확인합니다. 한주소는 흩어진 일을 한 주소에 모아, 다시 입력하고 다시 묻는 시간을 줄입니다.
+            </p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 16, marginTop: 28 }}>
+              {[
+                { t: "다시 입력하지 않습니다", d: "문의가 들어오면 고객 정보가 그대로 상담 기록으로 이어집니다. 메일에서 엑셀로, 엑셀에서 메신저로 같은 내용을 옮겨 적지 않습니다." },
+                { t: "찾는 시간이 줄어듭니다", d: "메일·공지·업무가 한 주소에 있으니 필요한 자료를 묻지 않고 바로 찾습니다. 전달이 누락됐는지도 같은 자리에서 확인합니다." },
+                { t: "확인 전화가 줄어듭니다", d: "대표가 자리를 비워도 누가 맡았는지, 어디까지 됐는지 보입니다. 진행 상황을 묻는 전화와 답장을 기다리는 시간이 줄어듭니다." },
+                { t: "인수인계가 쉬워집니다", d: "엑셀·메신저·메일로 흩어진 일을 한곳에서 봅니다. 담당자가 바뀌어도 기록이 회사에 남아 처음부터 다시 설명하지 않습니다." },
+              ].map((x) => (
+                <article key={x.t} style={{ border: "1px solid #e2e8f0", borderRadius: 20, padding: 24, background: "#f8fafc" }}>
+                  <h3 style={{ fontSize: 19, margin: "0 0 8px" }}>{x.t}</h3>
+                  <p style={{ color: "#475569", lineHeight: 1.7, margin: 0 }}>{x.d}</p>
+                </article>
+              ))}
+            </div>
+            <p style={{ color: "#64748b", lineHeight: 1.7, marginTop: 20 }}>
+              어디서 시간이 새는지부터 보고 싶다면 AI 업무자동화 진단 199,000원으로 점검하세요. 반복 입력과 확인이 많은 곳부터 우선순위를 정해 드립니다. 본 구축을 진행하면 진단비는 차감됩니다.
+            </p>
+          </div>
+        </section>
+
         <section id="products" style={{ padding: "64px 20px" }}>
           <div style={{ maxWidth: 1080, margin: "0 auto" }}>
             <p style={{ color: "#2563eb", fontWeight: 700 }}>상품 구성</p>

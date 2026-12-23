@@ -43,8 +43,8 @@ export default function HanjusoApply() {
           <input name="name" required style={input} placeholder="이름" />
           <label style={label}>연락처 *</label>
           <input name="phone" required inputMode="tel" style={input} placeholder="010-0000-0000" />
-          <label style={label}>이메일</label>
-          <input name="email" type="email" style={input} placeholder="선택 입력" />
+          <label style={label}>이메일 *</label>
+          <input name="email" type="email" required style={input} placeholder="답장 받을 이메일" />
           <label style={label}>지금 홈페이지·메일·고객관리는 어떻게 하고 계세요?</label>
           <textarea name="current" rows={3} style={input} placeholder="예: 홈페이지는 없고, 메일은 개인 메일, 고객은 엑셀로 관리합니다" />
           <label style={label}>가장 새는 지점</label>

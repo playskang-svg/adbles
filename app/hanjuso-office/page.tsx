@@ -154,7 +154,7 @@ export default function HanjusoOfficePage() {
                 웹사이트 기본형 월 29,900원부터 · 개발비 0원
               </p>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
-                <a href="https://web.adbles.com/?plan=gw#contact" style={{ background: "#1d4ed8", color: "#ffffff", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none" }}>
+                <a href="/hanjuso-office/apply" style={{ background: "#1d4ed8", color: "#ffffff", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none" }}>
                   우리 회사, 어디서 새는지 점검받기
                 </a>
                 <a href="#pricing" style={{ background: "#ffffff", color: "#1e3a8a", border: "1px solid #bfdbfe", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none" }}>
@@ -282,7 +282,7 @@ export default function HanjusoOfficePage() {
               ))}
             </div>
             <p style={{ marginTop: 24 }}>
-              <a href="https://web.adbles.com/?plan=gw#contact" style={{ display: "inline-block", background: "#1d4ed8", color: "#ffffff", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none" }}>
+              <a href="/hanjuso-office/apply" style={{ display: "inline-block", background: "#1d4ed8", color: "#ffffff", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none" }}>
                 우리 회사 구성 상담하기
               </a>
             </p>
@@ -340,7 +340,7 @@ export default function HanjusoOfficePage() {
               <p style={{ color: "#dbeafe", lineHeight: 1.7 }}>
                 현재 홈페이지와 메일, 고객관리 방식을 알려주시면 필요한 기능만 골라 제안합니다. 웹사이트 기본형 월 29,900원부터, 개발비 0원입니다.
               </p>
-              <a href="https://web.adbles.com/?plan=gw#contact" style={{ display: "inline-block", background: "#ffffff", color: "#1e3a8a", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none", marginTop: 8 }}>
+              <a href="/hanjuso-office/apply" style={{ display: "inline-block", background: "#ffffff", color: "#1e3a8a", padding: "13px 24px", borderRadius: 999, fontWeight: 800, textDecoration: "none", marginTop: 8 }}>
                 상담 신청하기
               </a>
             </div>

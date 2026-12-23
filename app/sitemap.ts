@@ -21,19 +21,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/official-info",
     "/ai-build",
     "/hanjuso-office",
-    "/dahanin",
-    "/dahanin/company",
-    "/dahanin/business",
-    "/dahanin/business/outsourcing",
-    "/dahanin/business/environment",
-    "/dahanin/business/employment",
-    "/dahanin/business/field-care",
-    "/dahanin/cases",
-    "/dahanin/safety",
-    "/dahanin/recruit",
-    "/dahanin/contact",
-    "/dahanin/location",
-    "/dahanin/notice",
+    "/deahanin",
+    "/deahanin/company",
+    "/deahanin/business",
+    "/deahanin/business/outsourcing",
+    "/deahanin/business/environment",
+    "/deahanin/business/employment",
+    "/deahanin/business/field-care",
+    "/deahanin/cases",
+    "/deahanin/safety",
+    "/deahanin/recruit",
+    "/deahanin/contact",
+    "/deahanin/location",
+    "/deahanin/notice",
     "/ai-build/recipe-website",
     "/ai-build/recipe-landing",
     "/ai-build/recipe-detail",
@@ -64,14 +64,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticPages.map((path, index) => ({
       url: `${SITE_URL}${path}`,
-      lastModified: new Date(path.startsWith("/dahanin") ? "2026-12-23" : "2026-12-17"),
-      changeFrequency: (index === 0 || path === "/dahanin" ? "weekly" : "monthly") as "weekly" | "monthly",
+      lastModified: new Date(path.startsWith("/deahanin") ? "2026-12-23" : "2026-12-17"),
+      changeFrequency: (index === 0 || path === "/deahanin" ? "weekly" : "monthly") as "weekly" | "monthly",
       priority:
         index === 0
           ? 1
-          : ["/solutions", "/ai-build", "/hanjuso-office", "/dahanin", "/tools", "/pricing"].includes(path)
+          : ["/solutions", "/ai-build", "/hanjuso-office", "/deahanin", "/tools", "/pricing"].includes(path)
             ? 0.9
-            : path.startsWith("/dahanin/") || path.includes("/tools/")
+            : path.startsWith("/deahanin/") || path.includes("/tools/")
               ? 0.8
               : 0.6,
     })),

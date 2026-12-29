@@ -115,7 +115,7 @@ const popupDocs: PopupDoc[] = [{
   id: "hanjuso-office-branding-2026-12-29",
   emoji: "🏠",
   title: "월 29,900원부터 우리 회사 안에 전산팀을 두세요",
-  image: "/hanjuso-office/og.jpg?v=real1",
+  image: "/2D7EEE3B-AEA4-4927-91AA-0E91CD4119A8-photo-F46428C0-D283-4C1D-9AD8-FB294F14C94D.jpg",
   imageAlt: "월 29,900원부터 우리 회사 안에 전산팀을 두세요 — 한주소오피스",
   heading: "",
   lead: "",

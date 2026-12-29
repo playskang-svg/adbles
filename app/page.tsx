@@ -220,7 +220,7 @@ export default async function Home() {
         </section>
 
         {/* 2. 핵심 가치 */}
-        <section className="hx-youtube" aria-label="한주소 오피스 소개 영상" style={{maxWidth:"960px",margin:"0 auto",padding:"24px 20px 8px"}}><div style={{position:"relative",aspectRatio:"16 / 9",borderRadius:"20px",overflow:"hidden",background:"#000"}}><iframe src="https://www.youtube-nocookie.com/embed/eTS7IhDkrcQ?autoplay=1&mute=1&loop=1&playlist=eTS7IhDkrcQ&playsinline=1&rel=0" title="한주소 오피스 | 홈페이지 안의 회사" style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" /></div></section><section className="hx-values" aria-labelledby="values-title">
+        <section className="hx-youtube" aria-label="한주소 오피스 소개 영상" style={{maxWidth:"960px",margin:"0 auto",padding:"24px 20px 8px"}}><div style={{position:"relative",aspectRatio:"16 / 9",borderRadius:"20px",overflow:"hidden",background:"#000"}}><iframe src="https://www.youtube-nocookie.com/embed/eTS7IhDkrcQ?autoplay=1&mute=1&loop=1&playlist=eTS7IhDkrcQ&playsinline=1&cc_load_policy=0&rel=0" title="한주소 오피스 | 홈페이지 안의 회사" style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" /></div></section><section className="hx-values" aria-labelledby="values-title">
           <div className="hx-wrap">
             <p className="hx-eyebrow light">// CORE VALUES</p>
             <h2 id="values-title">보이는 것보다, 문의로 이어지는 구조</h2>

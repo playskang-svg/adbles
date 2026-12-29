@@ -14,6 +14,7 @@ import { siteNodes } from "../lib/site-map";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "../lib/site";
 import { solutions } from "../lib/solutions";
 import { blogTopics, SOLUTION_CATEGORY, topicHref } from "../lib/blog";
+import popupImage from "../public/2D7EEE3B-AEA4-4927-91AA-0E91CD4119A8-photo-F46428C0-D283-4C1D-9AD8-FB294F14C94D.jpg";
 
 // 메인 구조는 회사 홈페이지 흐름(개요 → 가치 → 서비스 → 고객 → 이용 안내 → 소식 → FAQ → 문의)을 따르고,
 // 디자인은 웹솔루션 회사답게 어두운 남색 + 청록 포인트 + 코드/대시보드 느낌으로 맞춘다.
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 const values = [
   { code: "SEARCH", title: "검색을 먼저 설계합니다", body: "어떤 검색어로 고객이 찾아오는지부터 정하고, 홈페이지와 글을 그 검색어에 맞춰 만듭니다." },
@@ -115,7 +116,7 @@ const popupDocs: PopupDoc[] = [{
   id: "hanjuso-office-branding-2026-12-29",
   emoji: "🏠",
   title: "월 29,900원부터 우리 회사 안에 전산팀을 두세요",
-  image: "/2D7EEE3B-AEA4-4927-91AA-0E91CD4119A8-photo-F46428C0-D283-4C1D-9AD8-FB294F14C94D.jpg",
+  image: popupImage.src,
   imageAlt: "월 29,900원부터 우리 회사 안에 전산팀을 두세요 — 한주소오피스",
   heading: "",
   lead: "",

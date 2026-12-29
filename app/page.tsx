@@ -112,19 +112,19 @@ const generalFaq: [string, string][] = [
 // 메인 팝업: 한주소오피스 안내 (2026-12-23 대표님 지시). 새 안내를 띄우려면 id 를 바꿔 넣는다.
 const POPUP_ON = true;
 const popupDocs: PopupDoc[] = [{
-  id: "hanjuso-office-og-real1-2026-12-23",
+  id: "hanjuso-office-branding-2026-12-29",
   emoji: "🏠",
-  title: "한주소오피스, 새로 열었습니다",
+  title: "월 29,900원부터 우리 회사 안에 전산팀을 두세요",
   image: "/hanjuso-office/og.jpg?v=real1",
-  imageAlt: "한주소오피스 — 손님이 들어오는 문과 회사가 일하는 방, 같은 주소에",
-  heading: "손님이 들어오는 문과 회사가 일하는 방, 같은 주소에 엽니다",
-  lead: "홈페이지 안에 메일·영업관리·업무를 붙여, 문의가 사라지지 않고 상담·계약으로 이어지게 합니다.",
+  imageAlt: "월 29,900원부터 우리 회사 안에 전산팀을 두세요 — 한주소오피스",
+  heading: "",
+  lead: "",
   points: [
-    "일이 느린 게 아니라, 같은 일을 두 번 하고 있습니다 — 문의가 상담 기록으로 이어져 다시 입력하지 않습니다.",
-    "메일·공지·업무가 한 주소라 찾는 시간과 확인 전화가 줄어듭니다.",
-    "기본형 월 29,900원부터, AI 업무자동화 진단 199,000원(본 구축 시 차감).",
+    "",
+    "",
+    "",
   ],
-  more: { href: "/hanjuso-office", label: "「한주소오피스」 페이지" },
+  more: { href: "/hanjuso-office", label: "" },
   cta: { href: "/hanjuso-office", label: "한주소오피스 보기" },
 }];
 
@@ -219,7 +219,7 @@ export default async function Home() {
         </section>
 
         {/* 2. 핵심 가치 */}
-        <section className="hx-values" aria-labelledby="values-title">
+        <section className="hx-youtube" aria-label="한주소 오피스 소개 영상" style={{maxWidth:"960px",margin:"0 auto",padding:"24px 20px 8px"}}><div style={{position:"relative",aspectRatio:"16 / 9",borderRadius:"20px",overflow:"hidden",background:"#000"}}><iframe src="https://www.youtube-nocookie.com/embed/eTS7IhDkrcQ?autoplay=1&mute=1&loop=1&playlist=eTS7IhDkrcQ&playsinline=1&rel=0" title="한주소 오피스 | 홈페이지 안의 회사" style={{position:"absolute",inset:0,width:"100%",height:"100%",border:0}} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" /></div></section><section className="hx-values" aria-labelledby="values-title">
           <div className="hx-wrap">
             <p className="hx-eyebrow light">// CORE VALUES</p>
             <h2 id="values-title">보이는 것보다, 문의로 이어지는 구조</h2>

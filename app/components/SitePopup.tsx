@@ -58,11 +58,11 @@ export function SitePopup({ docs }: { docs: PopupDoc[] }) {
         <button ref={closeRef} type="button" onClick={close} aria-label="팝업 닫기">×</button>
       </header>
       <div className="site-popup-body">
-        <img src={current.image} alt={current.imageAlt} width="960" height="540" />
-        <h3>{current.heading}</h3>
-        <p>{current.lead}</p>
-        <ul>{current.points.map(p => <li key={p}>{p}</li>)}</ul>
-        <p className="site-popup-more">자세한 내용은 <a href={current.more.href}>{current.more.label}</a>에서 확인해 주세요.</p>
+        <a href={current.cta.href} aria-label={current.imageAlt}><img src={current.image} alt={current.imageAlt} width="960" height="540" /></a>
+        {current.heading && <h3>{current.heading}</h3>}
+        {current.lead && <p>{current.lead}</p>}
+        {current.points.some(Boolean) && <ul>{current.points.filter(Boolean).map(p => <li key={p}>{p}</li>)}</ul>}
+        {current.more.label && <p className="site-popup-more">자세한 내용은 <a href={current.more.href}>{current.more.label}</a>에서 확인해 주세요.</p>}
       </div>
       <footer>
         <button type="button" className="site-popup-week" onClick={closeWeek}>7일간 표시하지 않기</button>

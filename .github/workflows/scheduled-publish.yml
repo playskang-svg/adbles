@@ -58,7 +58,7 @@ jobs:
         env:
           # 예전 비밀값 CLOUDFLARE_API_TOKEN 은 어느 계정 것인지 확실하지 않아 쓰지 않는다.
           CLOUDFLARE_API_TOKEN: ${{ secrets.ADBLES_CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: f9e7f4b4cb05d4a2eabba48d801d6871
+          CLOUDFLARE_ACCOUNT_ID: 46e32ce3c5a1842cb57082e1abaf8a05
           ADBLES_DEPLOY: "1"
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then

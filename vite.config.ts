@@ -34,19 +34,23 @@ const localBindingConfig = {
     : [],
 };
 
-// adbles.com 운영 배포(Cloudflare Worker "adbles-com", psaksg 계정): ADBLES_DEPLOY=1 로 빌드한다.
+// adbles.com 운영 배포(Cloudflare Worker "adbles-com", playskang 계정 46e32ce3c5a1842cb57082e1abaf8a05): ADBLES_DEPLOY=1 로 빌드한다.
 // D1·예약 작업 없이 띄운다(DB 기능은 바인딩이 없으면 꺼진 상태). 2026-12-17 Vercel 에서 이전 완료.
 // 비밀값은 wrangler secret 으로 넣는다: ANTHROPIC_API_KEY, GEMINI_API_KEY, SMTP_USER, SMTP_PASSWORD
-// 배포: $env:XDG_CONFIG_HOME='C:\Users\sgk76\.cf-adbles' 후 wrangler deploy -c dist\server\wrangler.json
+// 배포: $env:CLOUDFLARE_ACCOUNT_ID='46e32ce3c5a1842cb57082e1abaf8a05' 후 wrangler deploy -c dist\server\wrangler.json
 const adblesDeployConfig = {
   name: "adbles-com",
   main: "./worker/index.ts",
   compatibility_date: "2026-05-01",
   compatibility_flags: ["nodejs_compat"],
   observability: { enabled: true },
+  assets: { run_worker_first: ["/robots.txt"] },
   routes: [
     { pattern: "adbles.com", custom_domain: true },
     { pattern: "www.adbles.com", custom_domain: true },
+    { pattern: "work.adbles.com", custom_domain: true },
+    { pattern: "interior.adbles.com", custom_domain: true },
+    { pattern: "move.adbles.com", custom_domain: true },
   ],
 };
 const isAdblesDeploy = process.env.ADBLES_DEPLOY === "1";

@@ -6,6 +6,9 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { CHATBOT } from "../../lib/chatbot-knowledge";
+import { STAFF_COMPANY_SLUGS } from "../../lib/staff-companies";
+import { INTERIOR_COMPANY_SLUGS } from "../../lib/interior-companies";
+import { MOVING_COMPANY_SLUGS } from "../../lib/moving-companies";
 import "./ChatWidget.css";
 
 type Msg = { role: "user" | "assistant"; content: string; contact?: boolean };
@@ -166,7 +169,8 @@ export function ChatWidget() {
     }
   };
 
-  if (path.startsWith("/admin") || path.startsWith("/deahanin")) return null;
+  const firstSeg = path.replace(/^\/+/, "").split("/")[0] || "";
+  if (path.startsWith("/admin") || path.startsWith("/deahanin") || path.startsWith("/interior/") || path.startsWith("/moving/") || STAFF_COMPANY_SLUGS.has(firstSeg) || INTERIOR_COMPANY_SLUGS.has(firstSeg) || MOVING_COMPANY_SLUGS.has(firstSeg)) return null;
   const onlyGreeting = msgs.length === 1;
 
   return (

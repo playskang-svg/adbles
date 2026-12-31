@@ -38,7 +38,7 @@ export function SiteFooter() {
         <p>애드블스는 웹사이트 제작(검색형 홈페이지·랜딩·상세페이지·맞춤형 그룹웨어)과 업무 자동화 컨설팅을 제공하는 웹솔루션 회사입니다. 블로그에서는 퇴직 후 생활비·지원제도·새 수입 정보를 공식 자료로 정리합니다.</p>
         <div className="footer-contact" aria-label="사이트 운영 및 문의 정보">
           <p><span>관리자</span><strong>어썸라이프</strong></p>
-          <p><span>이메일 문의</span><a href="mailto:contact@adbles.com">contact@adbles.com</a></p>
+          <p><span>협업문의</span><a href="mailto:contact@adbles.com">contact@adbles.com</a></p>
           <p><span>운영사</span><strong>{COMPANY_NAME}</strong><a href={COMPANY_URL} target="_blank" rel="noreferrer">Adbles.com <span aria-hidden="true">↗</span></a></p>
         </div>
         <div style={{marginTop:30}}>

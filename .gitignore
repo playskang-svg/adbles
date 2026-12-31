@@ -44,3 +44,8 @@ wrangler.json
 *.bak_*
 _company/_shared/launch-*.md
 _company/_shared/sites.json
+
+# 전국 업체 수집 원본 데이터(대용량/로컬 캐시, 배포에는 lib/*-companies.ts 만 필요)
+data/inryuk/
+data/interior/
+data/moving/

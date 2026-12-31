@@ -139,12 +139,13 @@ const worker = {
       }
     }
 
+    const isJkProxy = request.headers.get("x-jk-proxy") === "1";
     const REDIRECT_HOSTS: Record<string, string> = {
       [WORK_HOST]: "work.jeakyung.com",
       [INTERIOR_HOST]: "interior.jeakyung.com",
       [MOVE_HOST]: "move.jeakyung.com",
     };
-    if (REDIRECT_HOSTS[url.hostname]) {
+    if (REDIRECT_HOSTS[url.hostname] && !isJkProxy) {
       return Response.redirect(
         `https://${REDIRECT_HOSTS[url.hostname]}${url.pathname}${url.search}`,
         301,

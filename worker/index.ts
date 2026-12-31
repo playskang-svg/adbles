@@ -139,6 +139,18 @@ const worker = {
       }
     }
 
+    const REDIRECT_HOSTS: Record<string, string> = {
+      [WORK_HOST]: "work.jeakyung.com",
+      [INTERIOR_HOST]: "interior.jeakyung.com",
+      [MOVE_HOST]: "move.jeakyung.com",
+    };
+    if (REDIRECT_HOSTS[url.hostname]) {
+      return Response.redirect(
+        `https://${REDIRECT_HOSTS[url.hostname]}${url.pathname}${url.search}`,
+        301,
+      );
+    }
+
     if (url.hostname === WORK_HOST) {
       if (url.pathname === "/" || url.pathname === "") {
         return Response.redirect("https://adbles.com", 302);
